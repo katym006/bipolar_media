@@ -1,6 +1,15 @@
 require "application_system_test_case"
 
 class PolarMiniTest < ApplicationSystemTestCase
+  setup do
+    @previous_forgery_protection = ActionController::Base.allow_forgery_protection
+    ActionController::Base.allow_forgery_protection = true
+  end
+
+  teardown do
+    ActionController::Base.allow_forgery_protection = @previous_forgery_protection
+  end
+
   test "an unsigned visitor cannot save a mood entry from the mobile demo" do
     visit "/polar-mini/index.html"
 
