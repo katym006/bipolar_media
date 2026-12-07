@@ -15,9 +15,6 @@ Rails.application.routes.draw do
 
   resources :mood_entries
   resources :articles
-  resources :trusted_contacts, only: [:index]
-  resources :test_attempts, only: [:index, :show]
-  resources :recommendations, only: [:index]
   resources :screening_tests
   resources :specialists
   get "about", to: "home#about", as: :about

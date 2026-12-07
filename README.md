@@ -4,7 +4,7 @@
 
 ## Требования
 
-- Ruby **3.4.3** (версия указана в `.ruby-version`)
+- Ruby **3.4.13** (версия указана в `.ruby-version`)
 - Bundler
 - SQLite 3
 
