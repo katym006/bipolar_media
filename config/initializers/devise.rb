@@ -14,7 +14,7 @@ Devise.setup do |config|
   # confirmation, reset password and unlock tokens in the database.
   # Devise will use the `secret_key_base` as its `secret_key`
   # by default. You can change it below and use your own secret key.
-  # config.secret_key = '0d9593730561b3b0600b1b95d9dadf28dfd2a5b6e2e370553c51e5c40269369938e316fefb7572a5bf7669148d631721695555855152bd7f839e79b49e898d34'
+  # If you set a custom secret_key, load it from Rails credentials.
 
   # ==> Controller configuration
   # Configure the parent class to the devise controllers.
@@ -24,7 +24,7 @@ Devise.setup do |config|
   # Configure the e-mail address which will be shown in Devise::Mailer,
   # note that it will be overwritten if you use your own mailer class
   # with default "from" parameter.
-  config.mailer_sender = "please-change-me-at-config-initializers-devise@example.com"
+  config.mailer_sender = ENV.fetch("POLAR_MAIL_FROM", "Polar <no-reply@example.test>")
 
   # Configure the class responsible to send e-mails.
   # config.mailer = 'Devise::Mailer'
@@ -126,7 +126,7 @@ Devise.setup do |config|
   config.stretches = Rails.env.test? ? 1 : 12
 
   # Set up a pepper to generate the hashed password.
-  # config.pepper = 'be50193e48adc7583e28c0207d95ce853e89ac0fc400eb91c2b8a210f4ccfc1186b3de45d370aba2a9b7ef9f5d6b101b39ad85a7dd24682e1c715851eef813a3'
+  # If you set a custom pepper, load it from Rails credentials.
 
   # Send a notification to the original email when the user's email is changed.
   # config.send_email_changed_notification = false
