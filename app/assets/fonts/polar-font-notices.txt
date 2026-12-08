@@ -1,0 +1,41 @@
+involve-regular.otf
+Involve. Copyright (c) 2024 by Stefan Peev.
+Evolventa. Copyright (c) 2016 by Alex I. Kuznetsov.
+URW Gothic L. Copyright (c) 1996 by URW.
+Context Ltd.
+Stefan Peev
+SIL Open Font license v.1.1. for Involve.
+
+GPLv2 and LPPL for Evolventa. Copyright (c) 2016 by Alex I. Kuznetsov.
+
+This font is free software. You are allowed to distribute and/or modify it under the terms of either (or both) of the following two licenses (your choice):
+
+1) GNU General Public License version 2 (https://gnu.org/licenses/old-licenses/gpl-2.0.txt)
+2) The LaTeX Project Public License version 1.3c or (at your option) any later version (http://www.latex-project.org/lppl.txt)
+
+Contains work kindly released to the open source community by URW++ Design and Development GmbH as "URW Gothic L" (version 001.005) with the following copyright notice: Copyright URW Software, Copyright 1996 by URW.
+
+Original URW fonts can be obtained at the Evolventa website (https://evolventa.github.io).
+
+http://scripts.sil.org/OFL
+
+tt-norms-pro-regular.ttf
+Copyright (c) 2016–2025 by TypeType. All rights reserved. Special version for HSE by TT (26 sept 2025).
+TypeType
+Designed by Pavel Emelyanov, Ivan Gladkikh. Technical designers Yulia Gonina, Marina Khodak, Anna Tikhonova, Eugene Tantsurin, Antonina Zhulkova, Radik Tukhvatullin, Vika Usmanova, Olexa Volochay, Nadyr Rakhimov, Kirill Maslov, Yuriy Nakonechnyi, Victor Rubenko, Anastasia Pogorelova, Lada Sobchenko, Anastasia Vrublevskaya, Stanislav Tikhonov, Alina Gabidulova, Antonina Samokhina, Roman Avdiushkin, Elizabeth Ostrovskaya.
+TypeType educational license intended for use only by educators and their students within an institution to which the license is granted. This font software may not be used for commercial or personal purposes. Special version for HSE by TT (26 sept 2025).
+https://typetype.org/licensing/
+
+tt-norms-pro-normal.ttf
+Copyright (c) 2016–2025 by TypeType. All rights reserved. Special version for HSE by TT (26 sept 2025).
+TypeType
+Designed by Pavel Emelyanov, Ivan Gladkikh. Technical designers Yulia Gonina, Marina Khodak, Anna Tikhonova, Eugene Tantsurin, Antonina Zhulkova, Radik Tukhvatullin, Vika Usmanova, Olexa Volochay, Nadyr Rakhimov, Kirill Maslov, Yuriy Nakonechnyi, Victor Rubenko, Anastasia Pogorelova, Lada Sobchenko, Anastasia Vrublevskaya, Stanislav Tikhonov, Alina Gabidulova, Antonina Samokhina, Roman Avdiushkin, Elizabeth Ostrovskaya.
+TypeType educational license intended for use only by educators and their students within an institution to which the license is granted. This font software may not be used for commercial or personal purposes. Special version for HSE by TT (26 sept 2025).
+https://typetype.org/licensing/
+
+tt-norms-pro-medium.ttf
+Copyright (c) 2016–2025 by TypeType. All rights reserved. Special version for HSE by TT (26 sept 2025).
+TypeType
+Designed by Pavel Emelyanov, Ivan Gladkikh. Technical designers Yulia Gonina, Marina Khodak, Anna Tikhonova, Eugene Tantsurin, Antonina Zhulkova, Radik Tukhvatullin, Vika Usmanova, Olexa Volochay, Nadyr Rakhimov, Kirill Maslov, Yuriy Nakonechnyi, Victor Rubenko, Anastasia Pogorelova, Lada Sobchenko, Anastasia Vrublevskaya, Stanislav Tikhonov, Alina Gabidulova, Antonina Samokhina, Roman Avdiushkin, Elizabeth Ostrovskaya.
+TypeType educational license intended for use only by educators and their students within an institution to which the license is granted. This font software may not be used for commercial or personal purposes. Special version for HSE by TT (26 sept 2025).
+https://typetype.org/licensing/

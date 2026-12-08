@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_05_210139) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_190000) do
   create_table "article_tags", force: :cascade do |t|
     t.integer "article_id", null: false
     t.integer "tag_id", null: false
@@ -53,6 +53,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_05_210139) do
     t.datetime "updated_at", null: false
     t.index ["profile_id", "entry_date"], name: "index_mood_entries_on_profile_id_and_entry_date", unique: true
     t.index ["profile_id"], name: "index_mood_entries_on_profile_id"
+  end
+
+  create_table "newsletter_subscriptions", force: :cascade do |t|
+    t.string "email", null: false
+    t.datetime "consented_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_newsletter_subscriptions_on_email", unique: true
   end
 
   create_table "profiles", force: :cascade do |t|

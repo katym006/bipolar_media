@@ -17,6 +17,7 @@ Rails.application.routes.draw do
   resources :articles
   resources :screening_tests
   resources :specialists
+  resources :newsletter_subscriptions, only: :create
   get "about", to: "home#about", as: :about
   root "home#index"
 end

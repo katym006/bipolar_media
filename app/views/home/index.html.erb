@@ -1,69 +1,160 @@
+<header class="polar-header polar-container">
+  <%= link_to root_path, class: "polar-brand", aria: { label: "Polar — главная" } do %>
+    <%= image_tag "polar/brand-symbol.svg", width: 77.078, height: 48.906, alt: "" %>
+  <% end %>
+  <nav class="polar-navigation" aria-label="Основная навигация">
+    <%= link_to "О нас", about_path %>
+    <%= link_to "Опросники", screening_tests_path %>
+    <%= link_to "Публикации", articles_path %>
+    <%= link_to "Трекер состояния", mood_entries_path %>
+  </nav>
+  <%= link_to(user_signed_in? ? "Личный кабинет" : "Вход/Регистрация", user_signed_in? ? mood_entries_path : new_user_session_path, class: "polar-button polar-header__account") %>
+  <details class="polar-menu">
+    <summary aria-label="Меню"><span></span><span></span></summary>
+    <nav aria-label="Мобильная навигация">
+      <%= link_to "О нас", about_path %>
+      <%= link_to "Опросники", screening_tests_path %>
+      <%= link_to "Публикации", articles_path %>
+      <%= link_to "Трекер состояния", mood_entries_path %>
+      <%= link_to(user_signed_in? ? "Личный кабинет" : "Вход/Регистрация", user_signed_in? ? mood_entries_path : new_user_session_path, class: "polar-button") %>
+    </nav>
+  </details>
+</header>
 
-<main class="home-page">
-        <h1 class="home-hero__logo">polar</h1>
-  <section class="home-hero">
-<div class="home-hero__visual">
-  <%= image_tag "home/ball.png",
-      alt: "Декоративная светящаяся сфера",
-      class: "home-hero__image" %>
-</div>
-</section>
-
-    <p class="home-hero__subtitle">
-      Понимай себя. Найди поддержку.<br>
-      Живи в своём ритме.
-    </p>
-
-  <section class="home-features"
-           aria-label="Возможности сервиса">
-    <article class="home-feature">
-      <h2>Проверенные материалы</h2>
-      <p>Понятно о диагнозе и жизни с БАР</p>
-    </article>
-
-    <article class="home-feature">
-      <h2>Тесты и опросники</h2>
-      <p>Помогают лучше понять своё состояние</p>
-    </article>
-
-    <article class="home-feature">
-      <h2>Трекер настроения</h2>
-      <p>Замечайте изменения и свой ритм</p>
-    </article>
+<main id="main" tabindex="-1">
+  <section class="polar-top" aria-label="Polar">
+    <div class="polar-hero polar-container">
+      <h1 class="polar-hero__wordmark"><%= image_tag "polar/wordmark.svg", width: 465.4465, height: 187.9443, alt: "Polar" %></h1>
+      <div class="polar-hero__description">
+        <p>Всё, что нужно знать о&nbsp;биполярном аффективном расстройстве</p>
+        <a class="polar-button" href="#start">Начать исследование</a>
+      </div>
+    </div>
   </section>
 
-  <section class="home-subscribe">
-    <p class="home-subscribe__intro">
-      Скоро здесь появятся новые материалы.<br>
-      Подпишись на рассылку, чтобы не пропустить запуск.
-    </p>
+  <section class="polar-intro" aria-labelledby="polar-intro-title">
+    <span class="polar-ring polar-ring--top" aria-hidden="true"></span>
+    <div class="polar-intro__content polar-container">
+      <h2 id="polar-intro-title">Кто мы?</h2>
+      <p>Polar — медиасервис для&nbsp;людей с&nbsp;биполярным расстройством, и&nbsp;всех, кто&nbsp;как-то с&nbsp;ним&nbsp;связан. Мы&nbsp;делимся проверенной информацией и&nbsp;помогаем справляться с&nbsp;этим диагнозом.</p>
+    </div>
+    <span class="polar-ring polar-ring--bottom" aria-hidden="true"></span>
+  </section>
 
-    <form class="home-subscribe__form"
-          action="#"
-          method="get">
-      <label for="home-email">Оставьте свой e-mail:</label>
-
-      <div class="home-subscribe__controls">
-        <input
-          id="home-email"
-          name="email"
-          type="email"
-          placeholder="example@mail.ru"
-          autocomplete="email"
-          required>
-
-        <button type="submit">
-          Подписаться на нас
-        </button>
+  <section id="start" class="polar-start" aria-labelledby="polar-start-title">
+    <div class="polar-container">
+      <h2 id="polar-start-title" class="polar-heading">С чего начать?</h2>
+      <div class="polar-start__cards">
+        <article class="polar-start-card">
+          <div>
+            <h3>Мне недавно поставили диагноз</h3>
+            <p>Что это значит, что делать в&nbsp;первые недели и&nbsp;как&nbsp;говорить с&nbsp;врачом</p>
+          </div>
+          <%= link_to "Первые шаги", articles_path(audience: "patient", content_kind: "guide"), class: "polar-button polar-button--secondary" %>
+        </article>
+        <article class="polar-start-card">
+          <div>
+            <h3>У моего близкого расстройство</h3>
+            <p>Как поддержать и&nbsp;не&nbsp;выгореть: что&nbsp;не&nbsp;следует и&nbsp;следует говорить</p>
+          </div>
+          <%= link_to "Для близких", articles_path(audience: "relative"), class: "polar-button polar-button--secondary" %>
+        </article>
+        <article class="polar-start-card">
+          <div>
+            <h3>Я подозреваю, что&nbsp;у&nbsp;меня есть&nbsp;расстройство</h3>
+            <p>Пройдите скрининговые тесты и&nbsp;решите, нужно&nbsp;ли&nbsp;вам&nbsp;к&nbsp;врачу</p>
+          </div>
+          <%= link_to "Прояснить ситуацию", screening_tests_path, class: "polar-button polar-button--secondary polar-start-card__wide-button" %>
+        </article>
       </div>
+    </div>
+  </section>
 
-      <label class="home-subscribe__consent">
-        <input type="checkbox" required>
-        <span>
-          Я даю согласие на обработку персональных данных
-        </span>
-      </label>
-    </form>
+  <section class="polar-publications polar-container" aria-labelledby="polar-publications-title">
+    <div class="polar-section-header">
+      <div class="polar-publications__heading">
+        <h2 id="polar-publications-title" class="polar-heading">Публикации</h2>
+        <p>Выберите, что вам ближе и&nbsp;мы&nbsp;подберём материалы</p>
+      </div>
+      <%= link_to "Смотреть все", articles_path, class: "polar-button" %>
+    </div>
+    <div class="polar-publications__cards">
+      <article class="polar-article">
+        <%= image_tag "polar/sleep.webp", width: 789, height: 428, class: "polar-article__image", alt: "Девушка спит под оранжевым одеялом", loading: "lazy" %>
+        <div class="polar-article__content">
+          <div>
+            <ul class="polar-article__tags" aria-label="Темы публикации"><li>О диагнозе</li><li>Жизнь с БАР</li><li>Для близких</li></ul>
+            <h3>Почему сон очень важен<br class="polar-desktop-break"> и как его правильно наладить</h3>
+            <p>Расскажем, какие методы наиболее эффективны чтобы наладить режим.</p>
+          </div>
+          <%= link_to "Читать", @sleep_article ? article_path(@sleep_article) : articles_path, class: "polar-button polar-button--secondary", aria: { label: "Читать публикации о сне" } %>
+        </div>
+      </article>
+      <article class="polar-article">
+        <%= image_tag "polar/episodes.webp", width: 789, height: 428, class: "polar-article__image", alt: "Девушка записывает наблюдения в дневник за рабочим столом", loading: "lazy" %>
+        <div class="polar-article__content">
+          <div>
+            <ul class="polar-article__tags" aria-label="Темы публикации"><li>Жизнь с БАР</li><li>Мания</li><li>Депрессия</li></ul>
+            <h3>Как заметить приближение нового эпизода</h3>
+            <p>Как научиться замечать изменения своего состояния, распознавать индивидуальные триггеры и вовремя обращаться за помощью.</p>
+          </div>
+          <%= link_to "Читать", @episode_article ? article_path(@episode_article) : articles_path, class: "polar-button polar-button--secondary", aria: { label: "Читать публикации об эпизодах" } %>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="polar-tracker polar-container" aria-labelledby="polar-tracker-title">
+    <div class="polar-section-header">
+      <h2 id="polar-tracker-title" class="polar-heading">Отслеживай своё<br> состояние</h2>
+      <%= link_to "Начать вести трекер", mood_entries_path, class: "polar-button" %>
+    </div>
+    <ol class="polar-tracker__steps">
+      <li class="polar-step polar-step--one"><span class="polar-step__number" aria-hidden="true">01</span><span>Зарегистрируйся</span></li>
+      <li class="polar-step polar-step--two"><span class="polar-step__number" aria-hidden="true">02</span><span>Сделай запись в дневнике</span></li>
+      <li class="polar-step polar-step--three"><span class="polar-step__number" aria-hidden="true">03</span><span>Получи персональные рекомендации материалов</span></li>
+    </ol>
+    <%= image_tag "polar/journal.webp", width: 433, height: 433, class: "polar-tracker__journal", alt: "", loading: "lazy" %>
+  </section>
+
+  <section id="subscribe" class="polar-subscribe polar-container" aria-labelledby="polar-subscribe-title">
+    <div class="polar-subscribe__content">
+      <h2 id="polar-subscribe-title" class="polar-heading">Справляться проще<br> вместе с Polar.</h2>
+      <p>Мы стараемся сделать вашу жизнь комфортнее. Подпишитесь, чтобы не пропустить новую информацию.</p>
+      <%= form_with url: newsletter_subscriptions_path, scope: :newsletter_subscription, class: "polar-subscribe__form", data: { turbo: false } do |form| %>
+        <div class="polar-subscribe__controls">
+          <%= form.label :email, "Ваш e-mail", class: "polar-visually-hidden" %>
+          <%= form.email_field :email, placeholder: "example@gmail.com", autocomplete: "email", required: true, maxlength: 254, value: flash[:subscription_email], aria: { describedby: "subscription-feedback" } %>
+          <%= form.submit "Подписаться", class: "polar-button" %>
+        </div>
+        <label class="polar-subscribe__consent">
+          <%= form.check_box :consent, { required: true }, "1", "0" %>
+          <span>Я даю <span class="polar-subscribe__consent-text">согласие на обработку персональных данных</span></span>
+        </label>
+        <p id="subscription-feedback" class="polar-subscribe__feedback" role="status"><%= flash[:subscription_notice] || flash[:subscription_error] %></p>
+      <% end %>
+    </div>
+    <%= image_tag "polar/balance.webp", width: 477, height: 477, class: "polar-subscribe__image", alt: "", loading: "lazy" %>
   </section>
 </main>
 
+<footer class="polar-footer">
+  <div class="polar-footer__content polar-container">
+    <div class="polar-footer__top">
+      <%= link_to root_path, aria: { label: "Polar — главная" } do %>
+        <%= image_tag "polar/brand-symbol-light.svg", width: 75.42, height: 47.85, alt: "" %>
+      <% end %>
+      <nav aria-label="Навигация в подвале">
+        <%= link_to "О нас", about_path %>
+        <%= link_to "Опросники", screening_tests_path %>
+        <%= link_to "Публикации", articles_path %>
+        <%= link_to "Трекер состояния", mood_entries_path %>
+      </nav>
+    </div>
+    <%= image_tag "polar/wordmark-light.svg", width: 895, height: 361.395, class: "polar-footer__wordmark", alt: "Polar", loading: "lazy" %>
+    <div class="polar-footer__legal">
+      <p>2026 polar. Все права<br> защищены</p>
+      <span>Политика конфиденциальности</span>
+    </div>
+  </div>
+</footer>

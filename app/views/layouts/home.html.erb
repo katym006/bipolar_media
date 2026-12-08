@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <title>Polar — медиасервис о биполярном расстройстве</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Всё, что нужно знать о биполярном аффективном расстройстве: публикации, опросники и трекер состояния Polar.">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= favicon_link_tag "/icon.svg", type: "image/svg+xml" %>
+    <%= stylesheet_link_tag "polar_home", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="polar-home">
+    <a class="polar-skip" href="#main">Перейти к содержимому</a>
+    <%= yield %>
+  </body>
+</html>
