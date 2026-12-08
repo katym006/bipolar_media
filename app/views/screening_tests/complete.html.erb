@@ -1,0 +1,8 @@
+<% content_for :title, "Опросник завершён — Polar" %>
+<section class="pm-container pm-questionnaire pm-questionnaire__result">
+  <%= render "heading" %>
+  <h2>Опросник завершён</h2>
+  <p><%= user_signed_in? ? "Ваши ответы сохранены." : "Вы ответили на все вопросы." %> Автоматическая оценка для этого опросника пока не настроена.</p>
+  <dl><% @questions.each do |question| %><dt><%= question.text %></dt><dd><%= @screening_test.response_options[@answers.fetch(question.id.to_s).to_i] %></dd><% end %></dl>
+  <%= link_to "К опросникам", screening_tests_path, class: "pm-button" %>
+</section>

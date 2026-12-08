@@ -1,11 +1,11 @@
 class ScreeningTestsController < ApplicationController
   include Paginatable
 
-  before_action :authenticate_user!, except: %i[index show]
-  before_action :set_screening_test, only: %i[show edit update destroy]
+  before_action :authenticate_user!, except: %i[index show take complete]
+  before_action :set_screening_test, only: %i[show edit update destroy take complete]
 
   def index
-    screening_tests = ScreeningTest.order(created_at: :desc)
+    screening_tests = ScreeningTest.includes(:test_questions).order(created_at: :desc, id: :asc)
 
     query = params[:q].to_s.strip
     if query.present?
@@ -20,11 +20,32 @@ class ScreeningTestsController < ApplicationController
       screening_tests = screening_tests.where(kind: params[:kind])
     end
 
-    @screening_tests = paginate(screening_tests)
+    if %w[depression mania anxiety].include?(params[:category])
+      screening_tests = screening_tests.where("category LIKE ?", "%#{params[:category]}%")
+    end
+    @screening_tests = paginate(screening_tests, per_page: 4)
   end
 
   def show
     @questions = @screening_test.test_questions.order(:position)
+  end
+
+  def take
+    @questions = @screening_test.test_questions.order(:position)
+    redirect_to @screening_test if @questions.empty?
+  end
+
+  def complete
+    @questions = @screening_test.test_questions.order(:position)
+    return redirect_to @screening_test if @questions.empty?
+
+    @answers = params.fetch(:answers, ActionController::Parameters.new).permit(*@questions.map { |q| q.id.to_s }).to_h
+    allowed = @screening_test.response_options.each_index.map(&:to_s)
+    unless @questions.all? { |q| allowed.include?(@answers[q.id.to_s]) }
+      flash.now[:alert] = "Ответьте на все вопросы."
+      return render :take, status: :unprocessable_content
+    end
+    current_user.test_attempts.create!(screening_test: @screening_test, answers: @answers, completed_at: Time.current) if user_signed_in?
   end
 
   def new

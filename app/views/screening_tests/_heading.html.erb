@@ -1,0 +1,2 @@
+<nav class="pm-breadcrumb" aria-label="Хлебные крошки"><%= link_to "Опросники", screening_tests_path %><span aria-hidden="true">/</span><span><%= @screening_test.title %></span></nav>
+<h1><%= @screening_test.short_name == "STAI" ? "Шкала тревоги Спилбергера (STAI)" : @screening_test.title %></h1>

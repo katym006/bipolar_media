@@ -1,6 +1,6 @@
-<h1><%= @screening_test.title %></h1>
-<p><%= @screening_test.description %></p>
-<ol><% @questions.each do |q| %><li><%= q.text %></li><% end %></ol>
-<% if can?(:update, @screening_test) %><p><%= link_to "Редактировать", edit_screening_test_path(@screening_test) %></p><% end %>
-<% if can?(:destroy, @screening_test) %><%= button_to "Удалить тест", @screening_test, method: :delete, form: { data: { turbo_confirm: "Удалить тест?" } } %><% end %>
-<p><%= link_to "← Все тесты", screening_tests_path %></p>
+<% content_for :title, "#{@screening_test.title} — Polar" %>
+<section class="pm-container pm-questionnaire">
+  <%= render "heading" %>
+  <div class="pm-questionnaire__intro"><%= simple_format @screening_test.description %><p>Отвечайте так, как чувствуете сейчас. Это инструмент самонаблюдения, а не диагноз.</p></div>
+  <% if @questions.any? %><%= link_to "Начать", take_screening_test_path(@screening_test), class: "pm-button pm-questionnaire__start" %><% else %><p class="pm-notice">Вопросы ещё готовятся к публикации. Вы можете вернуться к каталогу и выбрать доступный опросник.</p><%= link_to "К опросникам", screening_tests_path, class: "pm-button pm-questionnaire__start" %><% end %>
+</section>

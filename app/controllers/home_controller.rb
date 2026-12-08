@@ -11,5 +11,6 @@ class HomeController < ApplicationController
   end
 
   def about
+    render layout: "polar"
   end
 end

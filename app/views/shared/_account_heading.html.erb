@@ -1,0 +1,9 @@
+<div class="pm-account-heading">
+  <h1>Личный кабинет</h1>
+  <p>Аккаунт, записи о состоянии и ваши публикации.</p>
+  <nav class="pm-account-tabs" aria-label="Личный кабинет">
+    <%= link_to "Аккаунт", account_path, class: ("is-active" if local_assigns[:active] == :account), aria: { current: ("page" if local_assigns[:active] == :account) } %>
+    <%= link_to "Трекер состояния", mood_entries_path, class: ("is-active" if local_assigns[:active] == :tracker), aria: { current: ("page" if local_assigns[:active] == :tracker) } %>
+    <%= link_to "Создать публикацию", new_article_path, class: ("is-active" if local_assigns[:active] == :article), aria: { current: ("page" if local_assigns[:active] == :article) } %>
+  </nav>
+</div>

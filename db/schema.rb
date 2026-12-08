@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_190000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_000000) do
   create_table "article_tags", force: :cascade do |t|
     t.integer "article_id", null: false
     t.integer "tag_id", null: false
@@ -32,6 +32,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_190000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "author_id"
+    t.string "cover"
+    t.string "submission_status", default: "draft", null: false
     t.index ["author_id"], name: "index_articles_on_author_id"
   end
 
@@ -51,6 +53,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_190000) do
     t.text "note"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "anxiety_level"
     t.index ["profile_id", "entry_date"], name: "index_mood_entries_on_profile_id_and_entry_date", unique: true
     t.index ["profile_id"], name: "index_mood_entries_on_profile_id"
   end
@@ -61,6 +64,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_190000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_newsletter_subscriptions_on_email", unique: true
+  end
+
+  create_table "pending_registrations", force: :cascade do |t|
+    t.string "email", null: false
+    t.string "encrypted_password", null: false
+    t.string "code_digest", null: false
+    t.datetime "expires_at", null: false
+    t.integer "attempts", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["expires_at"], name: "index_pending_registrations_on_expires_at"
   end
 
   create_table "profiles", force: :cascade do |t|
@@ -94,6 +108,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_190000) do
     t.string "kind"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "category"
+    t.string "short_name"
+    t.json "answer_options"
   end
 
   create_table "specialists", force: :cascade do |t|

@@ -1,15 +1,27 @@
-<%= form_with model: article do |f| %>
-  <% if article.errors.any? %>
-    <div role="alert">
-      <h2>Не удалось сохранить статью:</h2>
-      <ul><% article.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+<%= render "shared/polar_errors", record: article %>
+<%= form_with model: article, class: "pm-editor", data: { controller: "publication" } do |f| %>
+  <div class="pm-editor__main">
+    <div class="pm-editor__content">
+      <div class="pm-editor__intro"><h2><%= article.persisted? ? "Редактировать публикацию" : "Создать публикацию" %></h2><p>Поделитесь опытом, который может помочь другим.</p></div>
+      <div class="pm-editor__fields">
+        <div class="pm-field"><%= f.label :title, "Заголовок" %><%= f.text_field :title, required: true, placeholder: "Название вашей публикации", data: { publication_target: "title" } %></div>
+        <div class="pm-field"><%= f.label :summary, "Краткое описание" %><%= f.text_field :summary, placeholder: "О чем этот материал, буквально в одном предложении", data: { publication_target: "summary" } %></div>
+        <div class="pm-field"><%= f.label :body, "Текст публикации" %><%= f.text_area :body, required: true, placeholder: "Расскажите свою историю...", data: { publication_target: "body" } %></div>
+      </div>
     </div>
-  <% end %>
-  <p><%= f.label :title, "Заголовок" %><br><%= f.text_field :title, required: true %></p>
-  <p><%= f.label :summary, "Краткое описание" %><br><%= f.text_field :summary %></p>
-  <p><%= f.label :body, "Текст статьи" %><br><%= f.text_area :body, rows: 12, required: true %></p>
-  <p><%= f.label :content_kind, "Тип материала" %><br><%= f.select :content_kind, [["Пост", "post"], ["Миф", "myth"], ["Руководство", "guide"]], include_blank: "Выберите тип", required: true %></p>
-  <p><%= f.label :audience, "Аудитория" %><br><%= f.select :audience, [["Пациентам", "patient"], ["Близким", "relative"], ["Всем", "both"]], include_blank: "Выберите аудиторию", required: true %></p>
-  <p><%= f.label :published_at, "Дата публикации" %><br><%= f.datetime_local_field :published_at %></p>
-  <p><%= f.submit "Сохранить" %></p>
+    <div class="pm-editor__submission">
+      <label class="pm-check"><%= f.check_box :publication_consent, data: { publication_target: "consent", action: "change->publication#clearConsent" } %><span>Я согласен с <button type="button" class="pm-text-button" data-action="publication#rules">правилами публикации материалов</button></span></label>
+      <div class="pm-editor__actions"><div class="pm-actions"><button type="button" class="pm-button pm-button--secondary" data-action="publication#preview">Предпросмотр</button><%= f.button "Сохранить черновик", name: "publication_action", value: "draft", class: "pm-button pm-button--secondary", data: { action: "publication#clearConsent" } %></div><%= f.button "Отправить на модерацию", name: "publication_action", value: "submit", class: "pm-button", data: { action: "publication#validateConsent" } %></div>
+    </div>
+  </div>
+  <aside class="pm-editor__aside">
+    <section class="pm-panel"><h2>Оформление</h2>
+      <div class="pm-field"><%= f.label :cover, "Обложка" %><div class="pm-upload"><%= f.file_field :cover, accept: "image/jpeg,image/png", data: { action: "publication#image", publication_target: "file" } %><small>JPG или PNG, до 10 МБ</small><img class="pm-cover-preview" alt="Предпросмотр обложки" hidden data-publication-target="image"></div><% if article.cover.present? %><%= image_tag article.cover.url, class: "pm-cover-preview", alt: "Текущая обложка" %><% end %></div>
+      <div class="pm-field"><span id="article-tags-label">Теги</span><details class="pm-tag-picker"><summary aria-labelledby="article-tags-label">Добавить теги</summary><%= f.collection_check_boxes :tag_ids, Tag.order(:name), :id, :name do |tag| %><%= tag.label { tag.check_box + tag.text } %><% end %></details></div>
+      <% if current_user.access_role_editor? || current_user.access_role_admin? %><div class="pm-field"><%= f.label :published_at, "Дата публикации" %><%= f.datetime_local_field :published_at %></div><% end %>
+    </section>
+    <section class="pm-panel"><h2>Перед отправкой</h2><p>Дайте материалу понятный заголовок и выберите тему.</p><p>После отправки редакция проверит публикацию. Статус можно посмотреть в личном кабинете.</p></section>
+  </aside>
+  <dialog class="pm-dialog" data-publication-target="preview"><button type="button" class="pm-icon-button pm-dialog__close" aria-label="Закрыть предпросмотр" data-action="publication#close">×</button><h2 data-publication-target="previewTitle"></h2><p data-publication-target="previewSummary"></p><p data-publication-target="previewBody"></p></dialog>
+  <dialog class="pm-dialog" data-publication-target="rules"><button type="button" class="pm-icon-button pm-dialog__close" aria-label="Закрыть правила" data-action="publication#closeRules">×</button><h2>Правила публикации</h2><p>Публикуйте свои материалы или тексты, на использование которых у вас есть разрешение. Не раскрывайте чужие личные данные без согласия.</p><p>Уважайте опыт других людей. Отделяйте личный опыт от медицинских рекомендаций и указывайте источники. Материал станет общедоступным после проверки редакцией.</p></dialog>
 <% end %>

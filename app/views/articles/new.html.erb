@@ -1,3 +1,2 @@
-<h1>Новая статья</h1>
-<%= render "form", article: @article %>
-<p><%= link_to "← Все статьи", articles_path %></p>
+<% content_for :title, "Создать публикацию — Polar" %>
+<div class="pm-container"><%= render "shared/account_heading", active: :article %><div class="pm-account-body"><%= render "form", article: @article %></div></div>

@@ -10,6 +10,10 @@ class Ability
 
     return unless user.present?
 
+    can :create, Article
+    can :read, Article, author_id: user.id
+    can :update, Article, author_id: user.id, published_at: nil
+
     if user.access_role_author?
       can :create, Article
       can :update, Article, author_id: user.id

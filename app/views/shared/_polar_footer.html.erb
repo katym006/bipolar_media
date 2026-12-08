@@ -1,0 +1,17 @@
+<footer class="pm-footer">
+  <div class="pm-container">
+    <div class="pm-footer__top">
+      <%= link_to root_path, class: "pm-footer__brand", aria: { label: "Polar — главная" } do %><span aria-hidden="true"></span><% end %>
+      <nav aria-label="Навигация в подвале">
+        <%= link_to "О нас", about_path %>
+        <%= link_to "Опросники", screening_tests_path %>
+        <%= link_to "Публикации", articles_path %>
+        <%= link_to "Трекер состояния", mood_entries_path %>
+      </nav>
+    </div>
+    <div class="pm-footer__bottom">
+      <p>2026 polar. Все права защищены</p>
+      <span>Политика конфиденциальности</span>
+    </div>
+  </div>
+</footer>

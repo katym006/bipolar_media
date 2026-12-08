@@ -1,0 +1,17 @@
+:root {
+  --polar-surface: #fff6ee;
+  --polar-card: #fffdfb;
+  --polar-ink: #271a0f;
+  --polar-muted: #a7a19a;
+  --polar-orange: #fea24d;
+  --polar-apricot: #feb775;
+  --polar-light: #fffdfc;
+  --polar-secondary: #ffefdf;
+  --polar-secondary-ink: #cf5500;
+  --polar-border: #d2cdc8;
+  --polar-accent-text: #f1841f;
+  --polar-strong-accent: #d16c0e;
+  --polar-page-link: #9c460a;
+  --polar-brand-ink: #4d3723;
+  --polar-transparent: transparent;
+}

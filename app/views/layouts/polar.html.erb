@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <title><%= content_for(:title).presence || "Polar" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= favicon_link_tag "/icon.svg", type: "image/svg+xml" %>
+    <%= stylesheet_link_tag "polar_tokens", "polar_fonts", "polar_pages", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="polar-pages <%= content_for(:page_class) %>">
+    <a class="pm-skip" href="#main">Перейти к содержимому</a>
+    <%= render "shared/polar_header" %>
+    <main id="main" class="pm-main <%= content_for(:main_class) %>">
+      <% if notice.present? || alert.present? %>
+        <div class="pm-flash" role="<%= alert.present? ? "alert" : "status" %>" data-controller="dismiss">
+          <span><%= notice || alert %></span>
+          <button type="button" class="pm-icon-button" aria-label="Закрыть сообщение" data-action="dismiss#close">×</button>
+        </div>
+      <% end %>
+      <%= yield %>
+    </main>
+    <%= render "shared/polar_footer" %>
+  </body>
+</html>

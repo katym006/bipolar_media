@@ -1,0 +1,10 @@
+<% content_for :title, "Подтверждение регистрации — Polar" %>
+<% content_for :main_class, "pm-auth-main" %>
+<section class="pm-auth">
+  <h1>Подтверждение<br>регистрации</h1>
+  <p class="pm-auth__intro">Введите код, отправленный на вашу почту.</p>
+  <%= form_with url: registration_verification_path, class: "pm-stack" do |f| %>
+    <div class="pm-field"><%= f.label :code, "Код подтверждения", class: "pm-sr-only" %><%= f.text_field :code, required: true, inputmode: "numeric", autocomplete: "one-time-code", pattern: "[0-9]{6}", maxlength: 6, placeholder: "000000", class: "pm-auth__code" %></div>
+    <div class="pm-actions"><%= f.submit "Подтвердить", class: "pm-button" %><%= link_to "Начать заново", new_user_registration_path, class: "pm-forgot" %></div>
+  <% end %>
+</section>

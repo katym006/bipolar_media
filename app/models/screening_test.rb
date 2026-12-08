@@ -1,4 +1,7 @@
 class ScreeningTest < ApplicationRecord
+  def response_options
+    answer_options.presence || [ "Нет", "Да" ]
+  end
     has_many :test_questions, dependent: :destroy
 has_many :test_attempts, dependent: :restrict_with_error
 

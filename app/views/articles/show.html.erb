@@ -1,6 +1,13 @@
-<h1><%= @article.title %></h1>
-<p><small><%= @article.tags.map(&:name).join(", ") %></small></p>
-<%= simple_format(@article.body) %>
-<% if can?(:update, @article) %><p><%= link_to "Редактировать", edit_article_path(@article) %></p><% end %>
-<% if can?(:destroy, @article) %><%= button_to "Удалить", @article, method: :delete, form: { data: { turbo_confirm: "Удалить статью?" } } %><% end %>
-<p><%= link_to "← Все статьи", articles_path %></p>
+<% content_for :title, "#{@article.title} — Polar" %>
+<article class="pm-container pm-article" data-controller="share">
+  <nav class="pm-breadcrumb" aria-label="Хлебные крошки"><%= link_to "Публикации", articles_path %><span aria-hidden="true">/</span><span><%= @article.title %></span></nav>
+  <h1><%= @article.title %></h1>
+  <div class="pm-tags pm-article__tags"><% @article.tags.each do |tag| %><%= link_to tag.name, articles_path(tag: tag.id), class: "pm-tag" %><% end %></div>
+  <p class="pm-article__summary"><%= @article.summary %></p>
+  <div class="pm-article__meta"><p class="pm-small"><%= @article.author&.name.presence || "Polar" %><% if @article.published_at %> · <%= @article.published_at.strftime("%d.%m.%Y") %><% else %> · Черновик<% end %> · <%= [(@article.body.to_s.split.size / 150.0).ceil, 1].max %> мин чтения</p><button class="pm-button pm-button--secondary" type="button" data-action="share#copy">Поделиться</button><span class="pm-sr-only" role="status" data-share-target="status"></span></div>
+  <div class="pm-article__body">
+    <% if @article.cover.present? %><%= image_tag @article.cover.url, alt: "", class: "pm-article__cover" %><% end %>
+    <%= simple_format @article.body %>
+  </div>
+  <% if can? :update, @article %><%= link_to "Редактировать", edit_article_path(@article), class: "pm-button pm-button--secondary" %><% end %>
+</article>

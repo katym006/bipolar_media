@@ -1,0 +1,20 @@
+<header class="pm-header pm-container">
+  <%= link_to "polar", root_path, class: "pm-header__brand", aria: { label: "Polar — главная" } %>
+  <nav class="pm-header__nav" aria-label="Основная навигация">
+    <%= link_to "О нас", about_path %>
+    <%= link_to "Опросники", screening_tests_path %>
+    <%= link_to "Публикации", articles_path %>
+    <%= link_to "Трекер состояния", mood_entries_path %>
+  </nav>
+  <%= link_to(user_signed_in? ? "Личный кабинет" : "Вход/Регистрация", user_signed_in? ? account_path : new_user_session_path, class: "pm-header__account") %>
+  <details class="pm-menu">
+    <summary aria-label="Открыть меню"><span></span><span></span><span></span></summary>
+    <nav aria-label="Мобильная навигация">
+      <%= link_to "О нас", about_path %>
+      <%= link_to "Опросники", screening_tests_path %>
+      <%= link_to "Публикации", articles_path %>
+      <%= link_to "Трекер состояния", mood_entries_path %>
+      <%= link_to(user_signed_in? ? "Личный кабинет" : "Вход/Регистрация", user_signed_in? ? account_path : new_user_session_path) %>
+    </nav>
+  </details>
+</header>

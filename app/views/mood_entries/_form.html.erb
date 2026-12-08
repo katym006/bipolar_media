@@ -1,12 +1,14 @@
-<%= form_with model: mood_entry do |f| %>
-  <% if mood_entry.errors.any? %>
-    <div role="alert"><ul><% mood_entry.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul></div>
-  <% end %>
-  <p><%= f.label :entry_date, "Дата" %><br><%= f.date_field :entry_date, required: true %></p>
-  <p><%= f.label :mood_level, "Настроение (1–10)" %><br><%= f.number_field :mood_level, in: 1..10, required: true %></p>
-  <p><%= f.label :energy_level, "Энергия (1–10)" %><br><%= f.number_field :energy_level, in: 1..10, required: true %></p>
-  <p><%= f.label :sleep_hours, "Сон, часов" %><br><%= f.number_field :sleep_hours, step: 0.5, in: 0..24, required: true %></p>
-  <p><%= f.label :emotions, "Эмоции" %><br><%= f.text_field :emotions %></p>
-  <p><%= f.label :note, "Заметка" %><br><%= f.text_area :note %></p>
-  <p><%= f.submit "Сохранить" %></p>
+<%= render "shared/polar_errors", record: mood_entry %>
+<%= form_with model: mood_entry, class: "pm-mood-form" do |f| %>
+  <div class="pm-field"><%= f.label :entry_date, "Дата" %><div class="pm-date"><%= f.date_field :entry_date, required: true %></div></div>
+  <div class="pm-metrics">
+    <% [[:mood_level, "Настроение", 10, "/ 10", 1], [:anxiety_level, "Тревога", 10, "/ 10", 1], [:sleep_hours, "Часы сна", 24, "ч", 0.5]].each do |field, label, max, suffix, step| %>
+      <div class="pm-metric" data-controller="stepper">
+        <%= f.label field, label %>
+        <div class="pm-stepper"><button type="button" aria-label="Уменьшить: <%= label %>" data-action="stepper#decrease">−</button><div class="pm-stepper__value"><%= f.number_field field, min: 0, max: max, step: step, required: true, data: { stepper_target: "input" } %><span aria-hidden="true"><%= suffix %></span></div><button type="button" aria-label="Увеличить: <%= label %>" data-action="stepper#increase">+</button></div>
+      </div>
+    <% end %>
+  </div>
+  <div class="pm-field"><%= f.label :note, "Заметка" %><%= f.text_area :note, placeholder: "Необязательно", rows: 3 %></div>
+  <%= f.submit "Сохранить запись", class: "pm-button" %>
 <% end %>

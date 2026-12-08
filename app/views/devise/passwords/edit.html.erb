@@ -1,0 +1,12 @@
+<% content_for :title, "Новый пароль — Polar" %>
+<% content_for :main_class, "pm-auth-main" %>
+<section class="pm-auth">
+  <h1>Новый пароль</h1>
+  <%= render "shared/polar_errors", record: resource %>
+  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put, class: "pm-stack" }) do |f| %>
+    <%= f.hidden_field :reset_password_token %>
+    <div class="pm-field"><%= f.label :password, "Пароль" %><%= f.password_field :password, autocomplete: "new-password", required: true, minlength: @minimum_password_length %></div>
+    <div class="pm-field"><%= f.label :password_confirmation, "Повторите пароль" %><%= f.password_field :password_confirmation, autocomplete: "new-password", required: true %></div>
+    <%= f.submit "Сохранить пароль", class: "pm-button" %>
+  <% end %>
+</section>

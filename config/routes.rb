@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
-  devise_for :users
+  devise_for :users, controllers: { registrations: "users/registrations" }
+  resource :account, only: :show
+  resource :registration_verification, only: %i[show create]
 
   namespace :admin do
     root to: "dashboard#show"
@@ -15,7 +17,12 @@ Rails.application.routes.draw do
 
   resources :mood_entries
   resources :articles
-  resources :screening_tests
+  resources :screening_tests do
+    member do
+      get :take
+      post :complete
+    end
+  end
   resources :specialists
   resources :newsletter_subscriptions, only: :create
   get "about", to: "home#about", as: :about

@@ -1,0 +1,6 @@
+<% if record.errors.any? %>
+  <div class="pm-errors" role="alert">
+    <p>Проверьте заполненные поля:</p>
+    <ul><% record.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+  </div>
+<% end %>

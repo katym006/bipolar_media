@@ -1,0 +1,10 @@
+<% if @total_pages > 1 %>
+  <nav class="pm-pagination" aria-label="Страницы">
+    <div class="pm-pagination__numbers">
+      <% ([1, @page - 1, @page, @page + 1, @total_pages].select { |page| page.between?(1, @total_pages) }.uniq.sort).each do |page| %>
+        <%= link_to page, url_for(request.query_parameters.merge(page: page)), class: ("is-active" if page == @page), aria: { current: ("page" if page == @page), label: "Страница #{page}" } %>
+      <% end %>
+    </div>
+    <% if @page < @total_pages %><%= link_to "Следующая", url_for(request.query_parameters.merge(page: @page + 1)), class: "pm-button" %><% end %>
+  </nav>
+<% end %>

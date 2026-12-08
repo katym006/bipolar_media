@@ -1,44 +1,5 @@
-/* Figma: polar / 571:3274. Desktop reference: 1440 × 4264. */
-@font-face {
-  font-family: "Polar Involve";
-  src: url("involve-regular.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Polar TT Norms";
-  src: url("tt-norms-pro-regular.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Polar TT Norms";
-  src: url("tt-norms-pro-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 450;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Polar TT Norms";
-  src: url("tt-norms-pro-medium.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
+/* Homepage — Figma 571:3274. Shared values live in polar_tokens.css. */
 .polar-home {
-  --polar-surface: #fff6ee;
-  --polar-card: #fffdfb;
-  --polar-ink: #271a0f;
-  --polar-muted: #a7a19a;
-  --polar-orange: #fea24d;
-  --polar-apricot: #feb775;
-  --polar-light: #fffdfc;
-  --polar-secondary: #ffefdf;
-  --polar-secondary-ink: #cf5500;
-  --polar-border: #d2cdc8;
   margin: 0;
   background: var(--polar-surface);
   color: var(--polar-ink);
@@ -110,7 +71,7 @@
   align-items: flex-start;
   gap: 24px;
 }
-.polar-hero__description p { width: 440.958px; color: #f1841f; font: 400 24px/32px "Polar Involve", sans-serif; }
+.polar-hero__description p { width: 440.958px; color: var(--polar-accent-text); font: 400 24px/32px "Polar Involve", sans-serif; }
 .polar-home .polar-hero__description .polar-button { width: 225px; }
 .polar-intro { position: relative; height: 338.946px; }
 .polar-intro::before {
@@ -161,7 +122,7 @@
 .polar-subscribe__controls input[type="email"] { width: 407px; min-width: 0; height: 52px; padding: 12px; border: 1px solid var(--polar-border); border-radius: 10px; background: var(--polar-card); color: var(--polar-ink); }
 .polar-subscribe__controls input::placeholder { color: var(--polar-muted); opacity: 1; }
 .polar-subscribe__consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; font-size: 16px; font-weight: 450; line-height: 20px; cursor: pointer; }
-.polar-subscribe__consent input { appearance: none; flex: 0 0 19.695px; width: 19.695px; height: 19.695px; margin: 0; border: 1px solid var(--polar-border); border-radius: 5px; background: transparent; cursor: pointer; }
+.polar-subscribe__consent input { appearance: none; flex: 0 0 19.695px; width: 19.695px; height: 19.695px; margin: 0; border: 1px solid var(--polar-border); border-radius: 5px; background: var(--polar-transparent); cursor: pointer; }
 .polar-subscribe__consent input:checked { background: var(--polar-orange); border-color: var(--polar-secondary-ink); }
 .polar-subscribe__consent input:checked::after { content: ""; display: block; width: 6px; height: 10px; margin: 2px 6px; border: solid var(--polar-ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .polar-subscribe__consent-text { color: var(--polar-secondary-ink); }

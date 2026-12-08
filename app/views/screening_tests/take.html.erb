@@ -1,0 +1,13 @@
+<% content_for :title, "#{@screening_test.title} — Polar" %>
+<section class="pm-container pm-questionnaire">
+  <%= render "heading" %>
+  <%= form_with url: complete_screening_test_path(@screening_test), data: { controller: "questionnaire", action: "submit->questionnaire#submit" } do %>
+    <div class="pm-questionnaire__progress" data-questionnaire-target="progress"><p aria-live="polite">Вопрос <span data-questionnaire-target="number">1</span> из <%= @questions.size %></p><progress value="1" max="<%= @questions.size %>" aria-label="Прогресс опросника" data-questionnaire-target="bar"></progress></div>
+    <% @questions.each_with_index do |question, index| %>
+      <fieldset class="pm-question" data-questionnaire-target="question"><legend tabindex="-1"><%= question.text %></legend>
+        <% @screening_test.response_options.each_with_index do |answer, value| %><label class="pm-answer"><input type="radio" name="answers[<%= question.id %>]" value="<%= value %>" required <%= "checked" if params.dig(:answers, question.id.to_s) == value.to_s %>><span><%= answer %></span></label><% end %>
+      </fieldset>
+    <% end %>
+    <div class="pm-actions pm-questionnaire__actions"><button type="button" class="pm-button pm-button--secondary" data-questionnaire-target="back" data-action="questionnaire#back" hidden>Назад</button><button type="button" class="pm-button" data-questionnaire-target="next" data-action="questionnaire#next" hidden>Далее</button><button type="submit" class="pm-button" data-questionnaire-target="finish">Завершить</button></div>
+  <% end %>
+</section>

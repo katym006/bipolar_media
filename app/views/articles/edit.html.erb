@@ -1,5 +1,2 @@
-<h1>Редактировать статью</h1>
-
-<%= render "form", article: @article %>
-
-<%= link_to "Назад", @article %>
+<% content_for :title, "Редактировать публикацию — Polar" %>
+<div class="pm-container"><%= render "shared/account_heading", active: :article %><div class="pm-account-body"><%= render "form", article: @article %></div></div>

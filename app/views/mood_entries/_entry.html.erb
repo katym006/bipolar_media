@@ -1,0 +1,4 @@
+<article class="pm-history-card">
+  <dl><div><dt>Дата</dt><dd><%= link_to entry.entry_date.strftime("%d.%m.%Y"), edit_mood_entry_path(entry), aria: { label: "Редактировать запись за #{entry.entry_date.strftime('%d.%m.%Y')}" } %></dd></div><div><dt>Настроение</dt><dd><%= entry.mood_level %>/10</dd></div><div><dt>Тревога</dt><dd><%= entry.anxiety_level.present? ? "#{entry.anxiety_level}/10" : "—" %></dd></div><div><dt>Сон</dt><dd><%= number_with_precision(entry.sleep_hours, precision: 1, strip_insignificant_zeros: true) %> ч</dd></div></dl>
+  <% if entry.note.present? %><p><%= entry.note %></p><% end %>
+</article>

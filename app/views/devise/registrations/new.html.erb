@@ -1,0 +1,14 @@
+<% content_for :title, "Регистрация — Polar" %>
+<% content_for :main_class, "pm-auth-main" %>
+<section class="pm-auth">
+  <h1>Регистрация</h1>
+  <%= render "shared/polar_errors", record: resource %>
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "pm-stack" }) do |f| %>
+    <div class="pm-field"><%= f.label :email, "Email" %><%= f.email_field :email, autocomplete: "email", required: true, placeholder: "example@mail.com" %></div>
+    <div class="pm-field" data-controller="password">
+      <%= f.label :password, "Пароль" %>
+      <div class="pm-password"><%= f.password_field :password, autocomplete: "new-password", minlength: @minimum_password_length, required: true, placeholder: "Не менее #{@minimum_password_length || 6} символов", data: { password_target: "input" } %><button type="button" aria-label="Показать пароль" aria-pressed="false" data-password-target="toggle" data-action="password#toggle"><span class="pm-eye" aria-hidden="true"></span></button></div>
+    </div>
+    <div class="pm-actions"><%= f.submit "Зарегистрироваться", class: "pm-button" %><%= link_to "Войти", new_session_path(resource_name), class: "pm-button pm-button--secondary" %></div>
+  <% end %>
+</section>

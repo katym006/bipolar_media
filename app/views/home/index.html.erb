@@ -8,7 +8,7 @@
     <%= link_to "Публикации", articles_path %>
     <%= link_to "Трекер состояния", mood_entries_path %>
   </nav>
-  <%= link_to(user_signed_in? ? "Личный кабинет" : "Вход/Регистрация", user_signed_in? ? mood_entries_path : new_user_session_path, class: "polar-button polar-header__account") %>
+  <%= link_to(user_signed_in? ? "Личный кабинет" : "Вход/Регистрация", user_signed_in? ? account_path : new_user_session_path, class: "polar-button polar-header__account") %>
   <details class="polar-menu">
     <summary aria-label="Меню"><span></span><span></span></summary>
     <nav aria-label="Мобильная навигация">
@@ -16,7 +16,7 @@
       <%= link_to "Опросники", screening_tests_path %>
       <%= link_to "Публикации", articles_path %>
       <%= link_to "Трекер состояния", mood_entries_path %>
-      <%= link_to(user_signed_in? ? "Личный кабинет" : "Вход/Регистрация", user_signed_in? ? mood_entries_path : new_user_session_path, class: "polar-button") %>
+      <%= link_to(user_signed_in? ? "Личный кабинет" : "Вход/Регистрация", user_signed_in? ? account_path : new_user_session_path, class: "polar-button") %>
     </nav>
   </details>
 </header>

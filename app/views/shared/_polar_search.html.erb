@@ -1,0 +1,6 @@
+<%= form_with url: url, method: :get, class: "pm-search", role: "search" do |f| %>
+  <% filters.each do |key, value| %><%= hidden_field_tag key, value if value.present? %><% end %>
+  <%= f.label :q, label, class: "pm-sr-only" %>
+  <%= f.search_field :q, value: params[:q], placeholder: label %>
+  <button type="submit" aria-label="Найти"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg></button>
+<% end %>

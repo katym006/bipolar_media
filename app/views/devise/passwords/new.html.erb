@@ -1,0 +1,10 @@
+<% content_for :title, "Восстановление пароля — Polar" %>
+<% content_for :main_class, "pm-auth-main" %>
+<section class="pm-auth">
+  <h1>Забыли пароль?</h1>
+  <%= render "shared/polar_errors", record: resource %>
+  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "pm-stack" }) do |f| %>
+    <div class="pm-field"><%= f.label :email, "Email" %><%= f.email_field :email, autocomplete: "email", required: true, placeholder: "example@mail.com" %></div>
+    <div class="pm-actions"><%= f.submit "Восстановить пароль", class: "pm-button" %><%= link_to "Назад", new_session_path(resource_name), class: "pm-button pm-button--secondary" %></div>
+  <% end %>
+</section>

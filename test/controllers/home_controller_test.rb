@@ -24,7 +24,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     get root_url
 
     assert_response :success
-    assert_select "a.polar-header__account[href=?]", mood_entries_path, text: "Личный кабинет"
+    assert_select "a.polar-header__account[href=?]", account_path, text: "Личный кабинет"
   end
 
   test "featured cards link to published articles and never expose drafts" do

@@ -1,0 +1,31 @@
+@font-face {
+  font-family: "Polar Involve";
+  src: url("involve-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Polar TT Norms";
+  src: url("tt-norms-pro-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Polar TT Norms";
+  src: url("tt-norms-pro-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 450;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Polar TT Norms";
+  src: url("tt-norms-pro-medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+
+@font-face { font-family: "Polar Involve"; src: url("involve-medium.woff2") format("woff2"); font-style: normal; font-weight: 500; font-display: swap; }

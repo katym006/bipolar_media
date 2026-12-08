@@ -1,0 +1,6 @@
+<% content_for :title, "Личный кабинет — Polar" %>
+<div class="pm-container">
+<%= render "shared/account_heading", active: :account %>
+<section class="pm-account-body pm-account-details"><h2>Аккаунт</h2><p>Текущая почта</p><p class="pm-account-details__email"><%= current_user.email %></p><%= button_to "Выйти", destroy_user_session_path, method: :delete, class: "pm-button pm-button--secondary" %></section>
+<% if @drafts.any? %><section class="pm-drafts"><h2>Ваши публикации</h2><% @drafts.each do |article| %><%= link_to edit_article_path(article) do %><span><%= article.title %></span><span><%= article.submission_status == "pending" ? "На модерации" : "Черновик" %></span><% end %><% end %></section><% end %>
+</div>

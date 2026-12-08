@@ -1,3 +1,1 @@
-<h1>Редактировать запись</h1>
-<%= render "form", mood_entry: @mood_entry %>
-<p><%= link_to "← К записи", @mood_entry %></p>
+<% content_for :title, "Редактировать запись — Polar" %><div class="pm-container"><%= render "shared/account_heading", active: :tracker %><section class="pm-account-body pm-tracker"><h2>Редактировать запись</h2><%= render "form", mood_entry: @mood_entry %></section></div>

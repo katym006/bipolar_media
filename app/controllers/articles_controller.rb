@@ -1,32 +1,20 @@
 class ArticlesController < ApplicationController
   include Paginatable
-
   before_action :authenticate_user!, except: %i[index show]
   before_action :set_article, only: %i[show edit update destroy]
 
   def index
-    articles = Article.accessible_by(current_ability, :read)
-                      .includes(:tags)
-                      .order(published_at: :desc)
-
+    articles = Article.published.includes(:tags).order(published_at: :desc, id: :desc)
+    @tags = Tag.order(:id)
     query = params[:q].to_s.strip
     if query.present?
       pattern = "%#{Article.sanitize_sql_like(query)}%"
-      articles = articles.where(
-        "articles.title LIKE :query OR articles.summary LIKE :query OR articles.body LIKE :query",
-        query: pattern
-      )
+      articles = articles.where("articles.title LIKE :query OR articles.summary LIKE :query OR articles.body LIKE :query", query: pattern)
     end
-
-    if %w[patient relative both].include?(params[:audience])
-      articles = articles.where(audience: params[:audience])
-    end
-
-    if %w[post myth guide].include?(params[:content_kind])
-      articles = articles.where(content_kind: params[:content_kind])
-    end
-
-    @articles = paginate(articles)
+    articles = articles.where(audience: params[:audience]) if %w[patient relative both].include?(params[:audience])
+    articles = articles.where(content_kind: params[:content_kind]) if %w[post myth guide].include?(params[:content_kind])
+    articles = articles.where(id: ArticleTag.where(tag_id: params[:tag]).select(:article_id)) if params[:tag].present?
+    @articles = paginate(articles, per_page: 4)
   end
 
   def show
@@ -34,21 +22,14 @@ class ArticlesController < ApplicationController
   end
 
   def new
-    @article = Article.new
+    @article = Article.new(content_kind: "post", audience: "both")
     authorize! :create, @article
   end
 
   def create
-    @article = Article.new(article_params)
-    @article.author = current_user
-
+    @article = current_user.articles.new(article_params)
     authorize! :create, @article
-
-    if @article.save
-      redirect_to @article, notice: "Статья создана"
-    else
-      render :new, status: :unprocessable_content
-    end
+    save_article(:new)
   end
 
   def edit
@@ -57,35 +38,34 @@ class ArticlesController < ApplicationController
 
   def update
     authorize! :update, @article
-
-    if @article.update(article_params)
-      redirect_to @article, notice: "Статья обновлена"
-    else
-      render :edit, status: :unprocessable_content
-    end
+    @article.assign_attributes(article_params)
+    save_article(:edit)
   end
 
   def destroy
     authorize! :destroy, @article
     @article.destroy!
-
-    redirect_to articles_path, notice: "Статья удалена"
+    redirect_to articles_path, notice: "Публикация удалена"
   end
 
   private
+
+  def save_article(template)
+    @article.submission_status = params[:publication_action] == "submit" ? "pending" : "draft"
+    if @article.save
+      redirect_to account_path, notice: @article.submission_status == "pending" ? "Публикация отправлена на модерацию." : "Черновик сохранён."
+    else
+      render template, status: :unprocessable_content
+    end
+  end
 
   def set_article
     @article = Article.find(params[:id])
   end
 
   def article_params
-    params.require(:article).permit(
-      :title,
-      :summary,
-      :body,
-      :content_kind,
-      :audience,
-      :published_at
-    )
+    attributes = params.require(:article).permit(:title, :summary, :body, :content_kind, :audience, :cover, :publication_consent, tag_ids: [])
+    attributes[:published_at] = params[:article][:published_at] if current_user.access_role_editor? || current_user.access_role_admin?
+    attributes
   end
 end
