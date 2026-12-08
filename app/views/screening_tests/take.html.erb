@@ -1,7 +1,7 @@
 <% content_for :title, "#{@screening_test.title} — Polar" %>
 <section class="pm-container pm-questionnaire">
   <%= render "heading" %>
-  <%= form_with url: complete_screening_test_path(@screening_test), data: { controller: "questionnaire", action: "submit->questionnaire#submit" } do %>
+  <%= form_with url: complete_screening_test_path(@screening_test), data: { controller: "questionnaire", turbo: false, action: "submit->questionnaire#submit" } do %>
     <div class="pm-questionnaire__progress" data-questionnaire-target="progress"><p aria-live="polite">Вопрос <span data-questionnaire-target="number">1</span> из <%= @questions.size %></p><progress value="1" max="<%= @questions.size %>" aria-label="Прогресс опросника" data-questionnaire-target="bar"></progress></div>
     <% @questions.each_with_index do |question, index| %>
       <fieldset class="pm-question" data-questionnaire-target="question"><legend tabindex="-1"><%= question.text %></legend>
