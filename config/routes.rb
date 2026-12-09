@@ -11,6 +11,8 @@ Rails.application.routes.draw do
 
   namespace :api, defaults: { format: :json } do
     namespace :v1 do
+      resources :articles, only: :index
+      resource :mini_session, only: :show
       resources :mood_entries, only: :create
     end
   end
