@@ -1,14 +1,57 @@
 <%= render "shared/polar_errors", record: mood_entry %>
 <%= form_with model: mood_entry, class: "pm-mood-form" do |f| %>
-  <div class="pm-field"><%= f.label :entry_date, "Дата" %><div class="pm-date"><%= f.date_field :entry_date, required: true %></div></div>
+  <div class="pm-metric" data-controller="entry-date">
+    <%= f.label :entry_date, "Дата" %>
+    <div class="pm-date">
+      <%= f.date_field :entry_date, required: true, data: { entry_date_target: "input", action: "input->entry-date#refresh" } %>
+      <output hidden data-entry-date-target="display"></output>
+      <button hidden type="button" class="pm-button" data-entry-date-target="button" data-action="entry-date#open">Изменить</button>
+    </div>
+  </div>
   <div class="pm-metrics">
-    <% [[:mood_level, "Настроение", 10, "/ 10", 1], [:anxiety_level, "Тревога", 10, "/ 10", 1], [:sleep_hours, "Часы сна", 24, "ч", 0.5]].each do |field, label, max, suffix, step| %>
-      <div class="pm-metric" data-controller="stepper">
+    <% { mood_level: "Настроение", energy_level: "Энергия", anxiety_level: "Тревога" }.each do |field, label| %>
+      <% minimum = mood_entry.scale_max == 5 ? 1 : 0 %>
+      <div class="pm-range" data-controller="metric">
         <%= f.label field, label %>
-        <div class="pm-stepper"><button type="button" aria-label="Уменьшить: <%= label %>" data-action="stepper#decrease">−</button><div class="pm-stepper__value"><%= f.number_field field, min: 0, max: max, step: step, required: true, data: { stepper_target: "input" } %><span aria-hidden="true"><%= suffix %></span></div><button type="button" aria-label="Увеличить: <%= label %>" data-action="stepper#increase">+</button></div>
+        <div class="pm-scale" style="--steps: <%= mood_entry.scale_max - minimum + 1 %>">
+          <div class="pm-ticks" aria-hidden="true">
+            <% (minimum..mood_entry.scale_max).each do |value| %>
+              <span data-metric-target="tick"><%= value %></span>
+            <% end %>
+          </div>
+          <div class="pm-rail"></div>
+          <%= f.range_field field, min: minimum, max: mood_entry.scale_max, step: 1, data: { action: "input->metric#change", metric_target: "slider" } %>
+        </div>
       </div>
     <% end %>
   </div>
-  <div class="pm-field"><%= f.label :note, "Заметка" %><%= f.text_area :note, placeholder: "Необязательно", rows: 3 %></div>
-  <%= f.submit "Сохранить запись", class: "pm-button" %>
+  <div class="pm-metric" data-controller="stepper">
+    <%= f.label :sleep_hours, "Сон, ч" %>
+    <div class="pm-stepper">
+      <button type="button" aria-label="Уменьшить часы сна" data-action="stepper#decrease">−</button>
+      <%= f.number_field :sleep_hours, min: 0, max: 24, step: 0.5, required: true, data: { stepper_target: "input" } %>
+      <button type="button" aria-label="Увеличить часы сна" data-action="stepper#increase">+</button>
+    </div>
+  </div>
+  <div class="pm-field"><%= f.label :note, "Заметка (не обязательно)" %><%= f.text_area :note, placeholder: "Сегодня я…", rows: 3 %></div>
+  <% if mood_entry.new_record? && !current_user.access_role_admin? %>
+    <label class="pm-check"><%= f.check_box :share_requested, class: "pm-share-checkbox", aria: { describedby: "share-info" } %>
+      <span>Поделиться с близким
+        <small id="share-info" class="pm-small">
+          <% if (recipient = trusted_contact_email) %>
+            При сохранении отправим на <%= recipient %> показатели этой записи, без заметки.
+          <% else %>
+            Чтобы отправить письмо, добавьте почту близкого в настройках профиля.
+          <% end %>
+        </small>
+      </span>
+    </label>
+  <% end %>
+  <div class="pm-actions">
+    <% if mood_entry.persisted? && can?(:destroy, mood_entry) %>
+      <button type="button" class="pm-button pm-button--danger" aria-haspopup="dialog" aria-controls="delete-mood-entry" data-action="modal#open">Удалить</button>
+    <% end %>
+    <%= link_to "Отменить", mood_entries_path, class: "pm-button pm-button--secondary" %>
+    <%= f.button class: "pm-button" do %>Сохранить<% if mood_entry.new_record? %><span class="pm-narrow"> запись</span><% end %><% end %>
+  </div>
 <% end %>

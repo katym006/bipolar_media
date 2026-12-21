@@ -1,25 +1,23 @@
 <% content_for :title, "Публикации — Polar" %>
 <div class="pm-container">
   <div class="pm-catalog-heading">
-    <div><h1>Публикации</h1><p>Понятные материалы о биполярном расстройстве,<br class="pm-desktop-break"> повседневной жизни и поддержке.</p></div>
-    <%= link_to "Создать публикацию", new_article_path, class: "pm-button" %>
+    <div><h1>Публикации</h1><p class="pm-warning">Внимание! Все материалы носят информационный характер. Если вы плохо себя чувствуете, обратитесь за&nbsp;помощью к&nbsp;врачу!</p></div>
+    <%= link_to "Добавить публикацию", new_article_path, class: "pm-button" %>
   </div>
-  <div class="pm-filters">
-    <%= render "shared/polar_search", url: articles_path, label: "Поиск публикации", filters: { tag: params[:tag] } %>
-    <nav class="pm-chips" aria-label="Темы публикаций">
-      <%= link_to "Все", articles_path(q: params[:q]), class: "pm-chip #{'is-active' if params[:tag].blank?}", aria: { current: ("page" if params[:tag].blank?) } %>
-      <% @tags.each do |tag| %><%= link_to tag.name, articles_path(q: params[:q], tag: tag.id), class: "pm-chip #{'is-active' if params[:tag].to_s == tag.id.to_s}", aria: { current: ("page" if params[:tag].to_s == tag.id.to_s) } %><% end %>
+  <div class="pm-filters pm-filters--articles">
+    <%= render "shared/polar_search", url: articles_path, label: "Поиск по публикациям", filters: { tag: params[:tag], audience: params[:audience], content_kind: params[:content_kind] } %>
+    <nav class="pm-chips" data-controller="topics" aria-label="Темы публикаций">
+      <% @tags.each do |tag| %>
+        <% selected = params[:tag].to_s == tag.id.to_s %>
+        <%= render "shared/polar_filter", label: tag.name, path: articles_path(audience: params[:audience], content_kind: params[:content_kind], q: params[:q], tag: (tag.id unless selected)), selected: selected, removable: true %>
+      <% end %>
+      <%= render "shared/polar_filter", label: "Все", path: articles_path(audience: params[:audience], content_kind: params[:content_kind], q: params[:q]), selected: params[:tag].blank?, removable: false %>
     </nav>
   </div>
   <% if @articles.any? %>
     <div class="pm-grid">
       <% @articles.each do |article| %>
-        <article class="pm-card">
-          <div class="pm-tags"><% article.tags.each do |tag| %><span class="pm-tag"><%= tag.name %></span><% end %></div>
-          <h2><%= link_to article.title, article %></h2>
-          <p><%= article.summary %></p>
-          <%= link_to "Читать", article, class: "pm-button", aria: { label: "Читать: #{article.title}" } %>
-        </article>
+        <%= render "card", article: article %>
       <% end %>
     </div>
     <%= render "shared/polar_pagination" %>

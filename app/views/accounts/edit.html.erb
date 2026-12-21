@@ -1,0 +1,34 @@
+<% content_for :title, "Редактировать профиль — Polar" %>
+<div class="pm-container">
+  <%= render "shared/account_heading", active: :account %>
+  <section class="pm-account-body pm-personal">
+    <%= link_to "← Назад", account_path %>
+    <h1>Редактировать профиль</h1>
+    <%= render "shared/polar_errors", record: @profile %>
+    <%= form_with model: @profile, url: account_path, method: :patch, class: "pm-personal" do |f| %>
+      <div class="pm-identity">
+        <%= render "shared/avatar" %>
+        <div class="pm-field">
+          <%= f.label :avatar, "Фото профиля" %>
+          <%= f.file_field :avatar, accept: "image/png,image/jpeg" %>
+          <% if @profile.avatar.present? %><label><%= f.check_box :remove_avatar %> Удалить фото</label><% end %>
+        </div>
+      </div>
+      <div class="pm-field"><%= f.label :display_name, "Имя" %><%= f.text_field :display_name, required: true %></div>
+      <% unless current_user.access_role_admin? %>
+      <div class="pm-field"><%= f.label :contact_email, "Контакт близкого" %>
+        <%= f.email_field :contact_email, value: @contact.email, placeholder: "friend@example.com" %>
+        <small>Записи из трекера не отправляются автоматически.</small>
+      </div>
+      <% end %>
+      <div class="pm-actions"><%= f.submit "Готово", class: "pm-button" %><%= link_to "Отменить", account_path, class: "pm-button pm-button--secondary" %></div>
+    <% end %>
+    <div class="pm-field">
+      <p>Почта</p>
+      <p class="pm-small"><%= current_user.email %></p>
+      <%= link_to "Изменить почту или пароль", edit_user_registration_path, class: "pm-button pm-button--secondary" %>
+    </div>
+    <%= render "shared/modal", id: "delete", confirm: true, title: "Вы уверены, что хотите удалить аккаунт?",
+      detail: "Профиль, записи трекера и результаты опросников будут удалены без возможности восстановления." %>
+  </section>
+</div>

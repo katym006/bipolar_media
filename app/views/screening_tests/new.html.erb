@@ -1,3 +1,8 @@
-<h1>Новый тест</h1>
-<%= render "form", screening_test: @screening_test %>
-<p><%= link_to "← Все тесты", screening_tests_path %></p>
+<div class="pm-container">
+  <%= render "shared/account_heading", active: :tests %>
+  <section class="pm-account-body pm-personal">
+    <%= link_to "← Назад", admin_root_path(section: "tests") %>
+    <h1>Новый тест</h1>
+    <%= render "form", screening_test: @screening_test %>
+  </section>
+</div>

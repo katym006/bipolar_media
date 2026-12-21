@@ -1,6 +1,28 @@
 <% content_for :title, "Личный кабинет — Polar" %>
 <div class="pm-container">
-<%= render "shared/account_heading", active: :account %>
-<section class="pm-account-body pm-account-details"><h2>Аккаунт</h2><p>Текущая почта</p><p class="pm-account-details__email"><%= current_user.email %></p><%= button_to "Выйти", destroy_user_session_path, method: :delete, class: "pm-button pm-button--secondary" %></section>
-<% if @drafts.any? %><section class="pm-drafts"><h2>Ваши публикации</h2><% @drafts.each do |article| %><%= link_to edit_article_path(article) do %><span><%= article.title %></span><span><%= article.submission_status == "pending" ? "На модерации" : "Черновик" %></span><% end %><% end %></section><% end %>
+  <% if @articles %>
+    <%= render "shared/account_heading", active: :article %>
+    <section class="pm-account-body pm-personal">
+      <h1>Ваши публикации</h1>
+      <%= link_to "Новая публикация", new_article_path, class: "pm-button" %>
+      <nav class="pm-status" aria-label="Статус публикации">
+        <% { "all" => "Все", "published" => "Опубликовано", "pending" => "На модерации", "draft" => "Черновики" }.each do |key, label| %>
+          <%= link_to "#{label} (#{@counts[key]})", account_path(section: "articles", filter: key), aria: { current: ("page" if @filter == key) } %>
+        <% end %>
+      </nav>
+      <%= render "shared/publications", records: @articles %>
+    </section>
+  <% else %>
+    <%= render "shared/account_heading", active: :account %>
+    <section class="pm-account-body pm-personal">
+      <h1>Добрый день!</h1>
+      <div class="pm-identity"><%= render "shared/avatar" %><div><h3><%= current_user.name %></h3><p class="pm-small"><%= current_user.email %></p></div></div>
+      <div><p>Контакт близкого</p><p class="pm-small"><%= @contact&.email || "Контакт пока не добавлен." %></p></div>
+      <div class="pm-actions">
+        <%= link_to "Редактировать профиль", edit_account_path, class: "pm-button" %>
+        <%= button_to "Выйти", destroy_user_session_path, method: :delete, class: "pm-button pm-button--secondary" %>
+      </div>
+      <% if current_user.access_role_admin? %><%= link_to "Панель администратора", admin_root_path %><% end %>
+    </section>
+  <% end %>
 </div>

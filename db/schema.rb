@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_001000) do
   create_table "article_tags", force: :cascade do |t|
     t.integer "article_id", null: false
     t.integer "tag_id", null: false
@@ -34,7 +34,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_000000) do
     t.integer "author_id"
     t.string "cover"
     t.string "submission_status", default: "draft", null: false
+    t.string "slug"
+    t.json "editorial_metadata", default: {}, null: false
     t.index ["author_id"], name: "index_articles_on_author_id"
+    t.index ["slug"], name: "index_articles_on_slug", unique: true
   end
 
   create_table "cities", force: :cascade do |t|
@@ -54,6 +57,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_000000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "anxiety_level"
+    t.integer "scale_max", default: 10, null: false
+    t.boolean "share_requested", default: false, null: false
     t.index ["profile_id", "entry_date"], name: "index_mood_entries_on_profile_id_and_entry_date", unique: true
     t.index ["profile_id"], name: "index_mood_entries_on_profile_id"
   end
@@ -111,6 +116,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_000000) do
     t.string "category"
     t.string "short_name"
     t.json "answer_options"
+    t.string "publication_status", default: "published", null: false
   end
 
   create_table "specialists", force: :cascade do |t|
@@ -149,6 +155,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_000000) do
     t.integer "position"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.json "answer_options"
     t.index ["screening_test_id"], name: "index_test_questions_on_screening_test_id"
   end
 

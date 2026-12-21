@@ -31,14 +31,9 @@ Rails.application.configure do
   # Store uploaded files on the local file system (see config/storage.yml for options).
   config.active_storage.service = :local
 
-  # Deliver development mail to the local Mailpit inbox by default.
+  # Store and preview local mail without SMTP or launching a browser from WSL.
   config.action_mailer.perform_deliveries = ENV.fetch("POLAR_MAIL_DEMO", "1") == "1"
-  config.action_mailer.delivery_method = :smtp
-  config.action_mailer.smtp_settings = {
-    address: "127.0.0.1",
-    port: 1025,
-    enable_starttls_auto: false
-  }
+  config.action_mailer.delivery_method = :letter_opener_web
   config.action_mailer.raise_delivery_errors = true
   config.action_mailer.perform_caching = false
   config.action_mailer.default_url_options = { host: "localhost", port: 3000 }

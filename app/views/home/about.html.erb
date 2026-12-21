@@ -1,15 +1,113 @@
 <% content_for :title, "О нас — Polar" %>
-<div class="pm-container pm-about">
-  <section class="pm-about__intro"><h1>Справляться проще<br>вместе с Polar</h1><p>Polar — медиасервис для людей с биполярным расстройством и всех, кто с ним связан.<br>Мы делимся понятной информацией и помогаем находить опору в повседневной жизни.</p><%= link_to "Читать публикации", articles_path, class: "pm-button" %></section>
-  <section class="pm-about__values"><h2>Что для нас важно</h2><div class="pm-three">
-    <article class="pm-value"><h3>Понятно</h3><p>Объясняем сложные темы простым языком и помогаем разобраться в терминах.</p></article>
-    <article class="pm-value"><h3>Бережно</h3><p>Учитываем разный опыт и поддерживаем уважительный разговор о психическом здоровье.</p></article>
-    <article class="pm-value"><h3>Проверенно</h3><p>Опираемся на источники, отделяем личный опыт от редакционных материалов.</p></article>
-  </div></section>
-  <section class="pm-about__workflow"><h2>Как мы работаем с материалами</h2><p>От идеи до публикации — чтобы информация оставалась понятной и полезной.</p><div class="pm-three">
-    <article><h3>01 Выбираем тему</h3><p>Слушаем вопросы читателей<br>и ищем то, что помогает<br>в повседневной жизни.</p></article>
-    <article><h3>02 Проверяем</h3><p>Сверяем информацию<br>с источниками и уточняем<br>формулировки.</p></article>
-    <article><h3>03 Объясняем</h3><p>Собираем понятный материал<br>и возвращаемся к нему,<br>когда нужны обновления.</p></article>
-  </div></section>
-  <section class="pm-about__contact"><div><h3>Давайте создавать Polar вместе</h3><p>Предложите тему, поделитесь опытом или расскажите, чего вам не хватает.</p></div><%= link_to "Написать нам", new_article_path, class: "pm-button pm-button--secondary" %></section>
+<% content_for :main_class, "pm-about-main" %>
+<% content_for :page_styles do %>
+  <%= stylesheet_link_tag "polar_about", "data-turbo-track": "reload" %>
+<% end %>
+
+<div class="pm-about-page" data-controller="about-motion">
+  <section class="pm-about-hero" aria-labelledby="about-title">
+    <div class="pm-container pm-about-hero__layout">
+      <div>
+        <h1 id="about-title">Жизнь с&nbsp;БАР<br><span>в&nbsp;своём ритме</span></h1>
+        <p class="pm-about-hero__intro"><span>Polar — медиасервис о биполярном аффективном</span> <span>расстройстве. Здесь мы собираем то, что помогает</span> <span>понимать своё состояние и поддерживать близких.</span></p>
+      </div>
+      <div class="pm-about-hero__art" data-art-slot="about-hero" aria-hidden="true">
+        <% if Rails.application.assets.resolver.resolve("polar/about.png") %>
+          <%= image_tag "polar/about.png", alt: "", width: 400, height: 400, fetchpriority: "high" %>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <div class="pm-about-marquee">
+    <% 2.times do |index| %>
+      <ul class="pm-about-topics" aria-label="Темы Polar" aria-hidden="<%= index.positive? %>">
+        <% %w[Настроение Сон Отношения Поддержка Энергия].each do |topic| %>
+          <li><%= topic %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+
+  <section class="pm-container pm-about-mission" aria-labelledby="about-mission">
+    <h2 id="about-mission">Зачем мы&nbsp;создали Polar</h2>
+    <div>
+      <p class="pm-about-mission__lead">Когда сталкиваешься с БАР, вопросов становится больше, чем ответов. Разбираться в них легче, когда есть на что опереться.</p>
+      <p>Мы хотим, чтобы о расстройстве можно было говорить открыто. Поэтому собираем понятные материалы о диагнозе, повседневной жизни и поддержке в одном месте.</p>
+    </div>
+  </section>
+
+  <section class="pm-about-tools" aria-labelledby="about-tools">
+    <span class="pm-about-track" aria-hidden="true">
+      <span class="pm-about-ring" data-about-motion-target="ring"></span>
+    </span>
+    <div class="pm-container">
+      <h2 id="about-tools">Что есть в&nbsp;Polar</h2>
+      <div class="pm-three">
+        <% [
+          ["publications", "Публикации", "О сне, отношениях и других сторонах жизни с БАР. Выбери тему, которая волнует тебя сейчас.", "К материалам", articles_path],
+          ["diary", "Дневник", "Отмечай настроение, сон и энергию, чтобы со временем замечать перемены", "Сделать запись", mood_entries_path],
+          ["questionnaires", "Опросники", "Вопросы для самооценки помогают подобрать слова, чтобы описать состояние", "Выбрать опросник", screening_tests_path]
+        ].each do |slot, title, description, label, destination| %>
+          <article class="pm-card pm-about-tool">
+            <% asset = "polar/about/#{slot}.webp" %>
+            <div class="pm-about-tool__art" data-art-slot="about-<%= slot %>" aria-hidden="true">
+              <% if Rails.application.assets.resolver.resolve(asset) %>
+                <%= image_tag asset, alt: "", width: 360, height: 200, loading: "lazy", decoding: "async" %>
+              <% end %>
+            </div>
+            <div><h3><%= title %></h3><p><%= description %></p></div>
+            <%= link_to label, destination, class: "pm-button pm-button--secondary" %>
+          </article>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <section class="pm-container pm-about-audience" aria-labelledby="about-audience" data-controller="about-audience">
+    <h2 id="about-audience">Для кого мы&nbsp;работаем</h2>
+    <div class="pm-about-audience__panels" aria-live="polite">
+      <% [
+        ["Для людей с БАР", "Если тебе недавно поставили диагноз или ты давно живёшь с расстройством и хочешь лучше понимать себя."],
+        ["Для близких", "Когда хочется поддержать человека с БАР и не забывать о себе."],
+        ["Для тех, кто хочет разобраться", "Когда нужно понять, что такое БАР и как он может влиять на жизнь."]
+      ].each_with_index do |(title, description), i| %>
+        <% asset = "polar/#{%w[letter близкие tablet][i]}.png" %>
+        <article class="pm-about-audience__panel" id="about-audience-<%= i + 1 %>" data-about-audience-target="panel">
+          <div>
+            <h3><%= title %></h3>
+            <p><%= description %></p>
+          </div>
+          <% if Rails.application.assets.resolver.resolve(asset) %>
+            <%= image_tag asset, alt: "", width: 420, height: 320, loading: "lazy", decoding: "async" %>
+          <% end %>
+        </article>
+      <% end %>
+    </div>
+    <div class="pm-about-audience__dots" aria-label="Слайды" data-about-audience-target="controls" hidden>
+      <% ["Для людей с БАР", "Для близких", "Для тех, кто хочет разобраться"].each_with_index do |label, i| %>
+        <button type="button" aria-label="<%= label %>" aria-controls="about-audience-<%= i + 1 %>"
+          aria-pressed="<%= i.zero? %>" data-about-audience-target="dot"
+          data-action="about-audience#choose" data-about-audience-index-param="<%= i %>"></button>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="pm-container pm-about-work" aria-labelledby="about-work">
+    <h2 id="about-work">Как мы&nbsp;работаем</h2>
+    <div class="pm-about-work__list">
+      <article><h3>Проверяем источники</h3><p>При подготовке материалов ориентируемся на научные исследования и информацию медицинских организаций.</p></article>
+      <article><h3>Подбираем слова</h3><p>Говорим о расстройстве бережно, без осуждения, пугающих формулировок и ярлыков.</p></article>
+      <article><h3>Уважаем твой темп</h3><p>Можно читать, делать отметки или просто возвращаться сюда, когда нужно. Выбор остаётся за тобой.</p></article>
+    </div>
+  </section>
+  <section class="pm-container pm-about-next">
+    <div><h2>С чего хочется начать сегодня?</h2>
+      <p class="pm-small">Материалы Polar, трекер и опросники помогают ориентироваться в своём состоянии. Они не заменяют консультацию врача.</p>
+    </div>
+    <div class="pm-about-work__actions">
+      <%= link_to "Читать статьи", articles_path, class: "pm-button" %>
+      <%= link_to "Посмотреть трекер", mood_entries_path, class: "pm-button pm-button--secondary" %>
+    </div>
+  </section>
 </div>

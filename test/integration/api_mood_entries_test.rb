@@ -100,5 +100,6 @@ class ApiMoodEntriesTest < ActionDispatch::IntegrationTest
     rows = response.parsed_body.fetch("entries")
     assert_equal profiles(:one).mood_entries.order(entry_date: :desc, id: :desc).pluck(:id), rows.map { |row| row.fetch("id") }
     assert rows.none? { |row| row.key?("profile_id") }
+    assert rows.all? { |row| [5, 10].include?(row.fetch("scale_max")) }
   end
 end

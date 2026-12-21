@@ -1,0 +1,10 @@
+<article class="<%= class_names("guide", local_assigns[:variant]) %>">
+  <div class="guide__body">
+    <h3 class="card-title"><%= safe_join(title, tag.br(class: "guide__desktop-break")) %></h3>
+    <p><%= safe_join(description, tag.br(class: "guide__desktop-break")) %></p>
+  </div>
+  <div class="guide__asset"><%= image_tag "polar/home/#{image}", alt: "", loading: "lazy" %></div>
+  <%= link_to path, class: "polar-button polar-button--secondary polar-button--medium" do %>
+    <span class="polar-button__label"><%= label %></span>
+  <% end %>
+</article>

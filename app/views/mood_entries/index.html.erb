@@ -1,9 +1,35 @@
 <% content_for :title, "Трекер состояния — Polar" %>
 <div class="pm-container">
   <%= render "shared/account_heading", active: :tracker %>
-  <section class="pm-account-body pm-tracker"><h2>Дневник настроения</h2><p>Отметьте самочувствие и сохраните короткую заметку.</p><%= render "form", mood_entry: @mood_entry %></section>
-  <section class="pm-history" id="history"><h2>Предыдущие записи</h2>
-    <% if @mood_entries.any? %><div class="pm-history__cards"><% @mood_entries.each do |entry| %><%= render "entry", entry: entry %><% end %></div><% else %><p>Здесь появятся ваши сохранённые записи.</p><% end %>
-    <% if @more_entries && params[:all] != "1" %><%= link_to "Все записи", mood_entries_path(all: 1, anchor: "history"), class: "pm-button pm-button--secondary" %><% end %>
+  <section class="pm-account-body pm-journal">
+    <h1>Как ваши дела<%= ", #{current_user.name}" if current_user.name.present? %>?</h1>
+    <h3>Ваши записи</h3>
+    <div class="pm-calendar">
+      <div>
+        <div class="pm-month">
+          <%= link_to "‹", mood_entries_path(date: @date.prev_month), aria: { label: "Предыдущий месяц" } %>
+          <%= %w[Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь][@date.month-1] %> <%= @date.year %>
+          <%= link_to "›", mood_entries_path(date: @date.next_month), aria: { label: "Следующий месяц" } %>
+        </div>
+        <div class="pm-days">
+          <% %w[Пн Вт Ср Чт Пт Сб Вс].each do |day| %><span><%= day %></span><% end %>
+          <% (@date.beginning_of_month.cwday - 1).times do %><span></span><% end %>
+          <% @date.all_month.each do |date| %>
+            <%= link_to date.day, mood_entries_path(date: date), class: ("has-entry" if @entries.key?(date)),
+                aria: { current: ("date" if date == @date), label: "#{date.strftime('%d.%m.%Y')}#{', есть запись' if @entries.key?(date)}" } %>
+          <% end %>
+        </div>
+      </div>
+      <section>
+        <h3><%= @date.strftime("%d.%m.%Y") %></h3>
+        <% if @entry %>
+          <%= render "entry", entry: @entry %>
+          <%= link_to "Редактировать", edit_mood_entry_path(@entry), class: "pm-button pm-button--secondary" %>
+        <% else %>
+          <p>За этот день пока нет записи.</p>
+        <% end %>
+      </section>
+    </div>
+    <%= link_to "Новая запись", new_mood_entry_path(date: (@date unless @entry)), class: "pm-button" %>
   </section>
 </div>

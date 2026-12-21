@@ -13,7 +13,8 @@ module Api
         page = [ params[:page].to_i, 1 ].max
         rows = entries ? entries.order(entry_date: :desc, id: :desc).offset((page - 1) * 20).limit(21).to_a : []
         render json: {
-          entries: rows.first(20).map { |entry| entry.as_json(only: %i[id entry_date mood_level energy_level anxiety_level sleep_hours note]) },
+          display_name: current_user.profile&.display_name.to_s.split.first,
+          entries: rows.first(20).map { |entry| entry.as_json(only: %i[id entry_date mood_level energy_level anxiety_level sleep_hours scale_max note]) },
           next_page: rows.size > 20 ? page + 1 : nil
         }
       end

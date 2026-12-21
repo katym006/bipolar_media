@@ -1,8 +1,46 @@
-<% content_for :title, "Опросник завершён — Polar" %>
+<% content_for :title, "Результат опросника — Polar" %>
 <section class="pm-container pm-questionnaire pm-questionnaire__result">
-  <%= render "heading" %>
-  <h2>Опросник завершён</h2>
-  <p><%= user_signed_in? ? "Ваши ответы сохранены." : "Вы ответили на все вопросы." %> Автоматическая оценка для этого опросника пока не настроена.</p>
-  <dl><% @questions.each do |question| %><dt><%= question.text %></dt><dd><%= @screening_test.response_options[@answers.fetch(question.id.to_s).to_i] %></dd><% end %></dl>
-  <%= link_to "К опросникам", screening_tests_path, class: "pm-button" %>
+  <% if @score %>
+    <%= link_to "← К опросникам", screening_tests_path, class: "pm-questionnaire__back", aria: { label: "Назад к опросникам" } %>
+    <div class="pm-score">
+      <div class="pm-score__heading">
+        <h1 class="pm-score__number">Ваш результат: <span><%= @score %>/<%= AsrmScore::MAXIMUM %></span></h1>
+        <%= link_to "Пройти заново", take_screening_test_path(@screening_test), class: "pm-button pm-button--secondary" %>
+      </div>
+      <div class="pm-score__scale">
+        <div class="pm-small"><span>Ниже порога: 0–<%= AsrmScore::THRESHOLD - 1 %></span><span>Достигнут порог: <%= AsrmScore::THRESHOLD %>–<%= AsrmScore::MAXIMUM %></span></div>
+        <div class="pm-score__track" style="--pm-score-percentage: <%= 100 * @score / AsrmScore::MAXIMUM %>%">
+          <meter min="0" max="<%= AsrmScore::MAXIMUM %>" low="<%= AsrmScore::THRESHOLD %>" value="<%= @score %>" aria-label="<%= @score %> из <%= AsrmScore::MAXIMUM %> баллов"></meter>
+          <span class="pm-score__marker" aria-hidden="true"></span>
+        </div>
+      </div>
+      <% if @score >= AsrmScore::THRESHOLD %>
+        <p>Ваши ответы указывают, что за последние 7 дней вы заметили изменения в самочувствии или поведении, которые, возможно, стоит обсудить с психиатром. Результат опросника сам по себе не подтверждает манию или гипоманию. Если вы решите обратиться к специалисту, сохраните результат и расскажите, какие изменения вы заметили и когда они начались.</p>
+      <% else %>
+        <p>Результат ниже порога скрининга. Если изменения состояния вас беспокоят, обсудите их со специалистом.</p>
+      <% end %>
+      <p class="pm-score__notice pm-warning">Внимание! Результаты опросников не являются диагнозом. Если вы плохо себя чувствуете, обязательно обратитесь к врачу.</p>
+      <% if user_signed_in? %><p class="pm-small">Ваш результат сохранён.</p><% end %>
+    </div>
+
+    <article class="pm-score__promo">
+      <div>
+        <h2>Опишите своё состояние в трекере. Это поможет отследить динамику.</h2>
+        <%= link_to "Сделать отметку", new_mood_entry_path, class: "pm-button" %>
+      </div>
+      <%= image_tag "polar/phone.png", alt: "", loading: "lazy", decoding: "async" %>
+    </article>
+    <% if @related_article %>
+      <section class="pm-recommended">
+        <h3>Возможно, вам будет интересно:</h3>
+        <%= render "articles/card", article: @related_article %>
+      </section>
+    <% end %>
+  <% else %>
+    <%= render "heading" %>
+    <h2>Опросник завершён</h2>
+    <p><%= user_signed_in? ? "Ваши ответы сохранены." : "Вы ответили на все вопросы." %> Автоматическая оценка для этого опросника пока не настроена.</p>
+    <dl><% @questions.each do |question| %><dt><%= question.text %></dt><dd><%= question.response_options[@answers.fetch(question.id.to_s).to_i] %></dd><% end %></dl>
+    <%= link_to "К опросникам", screening_tests_path, class: "pm-button" %>
+  <% end %>
 </section>

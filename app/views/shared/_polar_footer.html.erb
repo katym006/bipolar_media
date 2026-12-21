@@ -1,15 +1,16 @@
-<footer class="pm-footer">
-  <div class="pm-container">
-    <div class="pm-footer__top">
-      <%= link_to root_path, class: "pm-footer__brand", aria: { label: "Polar — главная" } do %><span aria-hidden="true"></span><% end %>
+<footer class="footer pm-footer">
+  <%= image_tag "polar/home/footer-background.svg", class: "footer__art", width: 1475, height: 534, alt: "", loading: "lazy" %>
+  <div class="footer__inner shell">
+    <div class="footer__top">
+      <%= link_to root_path, aria: { label: "Polar — главная" } do %>
+        <%= image_tag "polar/home/footer-logo.svg", width: 75, height: 48, alt: "", loading: "lazy" %>
+      <% end %>
       <nav aria-label="Навигация в подвале">
-        <%= link_to "О нас", about_path %>
-        <%= link_to "Опросники", screening_tests_path %>
-        <%= link_to "Публикации", articles_path %>
-        <%= link_to "Трекер состояния", mood_entries_path %>
+        <%= render "shared/polar_navigation" %>
       </nav>
     </div>
-    <div class="pm-footer__bottom">
+    <%= image_tag "polar/home/footer-wordmark.svg", class: "footer__wordmark", width: 895, height: 361, alt: "", loading: "lazy" %>
+    <div class="footer__legal">
       <p>2026 polar. Все права защищены</p>
       <span>Политика конфиденциальности</span>
     </div>

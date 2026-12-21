@@ -1,0 +1,9 @@
+<article class="pm-card pm-story">
+  <% if (cover = article.cover.presence&.url || article.editorial_cover_asset) %>
+    <%= image_tag cover, class: "pm-story__cover", alt: "", loading: "lazy" %>
+  <% end %>
+  <div class="pm-tags"><% article.tags.each do |tag| %><%= render "shared/tag", label: tag.name %><% end %></div>
+  <h2><%= link_to article.title, article %></h2>
+  <p><%= article.summary %></p>
+  <%= link_to "Читать", article, class: "pm-button pm-button--secondary", aria: { label: "Читать: #{article.title}" } %>
+</article>

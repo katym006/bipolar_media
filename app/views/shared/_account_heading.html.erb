@@ -1,9 +1,22 @@
-<div class="pm-account-heading">
-  <h1>Личный кабинет</h1>
-  <p>Аккаунт, записи о состоянии и ваши публикации.</p>
-  <nav class="pm-account-tabs" aria-label="Личный кабинет">
-    <%= link_to "Аккаунт", account_path, class: ("is-active" if local_assigns[:active] == :account), aria: { current: ("page" if local_assigns[:active] == :account) } %>
-    <%= link_to "Трекер состояния", mood_entries_path, class: ("is-active" if local_assigns[:active] == :tracker), aria: { current: ("page" if local_assigns[:active] == :tracker) } %>
-    <%= link_to "Создать публикацию", new_article_path, class: ("is-active" if local_assigns[:active] == :article), aria: { current: ("page" if local_assigns[:active] == :article) } %>
-  </nav>
-</div>
+<% admin = local_assigns.fetch(:admin, current_user.access_role_admin?) %>
+<% links = if admin
+  [[:account, "Аккаунт", admin_root_path, "account"],
+   [:article, "Публикации", admin_root_path(section: "articles"), "note"],
+   [:tests, "Тесты", admin_root_path(section: "tests"), "edit"]]
+else
+  [[:account, "Аккаунт", account_path, "account"],
+   [:tracker, "Трекер", mood_entries_path, "edit"],
+   [:article, "Публикации", account_path(section: "articles"), "note"]]
+end %>
+<nav class="pm-account-tabs" aria-label="<%= admin ? "Администрирование" : "Личный кабинет" %>">
+  <div class="pm-identity">
+    <%= render "shared/avatar" %>
+    <div><%= admin ? "Администратор" : current_user.name %><p class="pm-small"><%= current_user.email %></p></div>
+  </div>
+  <% links.each do |section, text, path, icon| %>
+    <%= link_to path, class: ("is-active" if active == section), aria: { current: ("page" if active == section), label: text } do %>
+      <span class="polar-icon polar-icon--<%= icon %>" aria-hidden="true"></span>
+      <span class="pm-account-tabs__label"><%= text %></span>
+    <% end %>
+  <% end %>
+</nav>

@@ -6,11 +6,22 @@
     <meta name="description" content="Всё, что нужно знать о биполярном аффективном расстройстве: публикации, опросники и трекер состояния Polar.">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-    <%= favicon_link_tag "/icon.svg", type: "image/svg+xml" %>
-    <%= stylesheet_link_tag "polar_tokens", "polar_fonts", "polar_home", "data-turbo-track": "reload" %>
+    <%= favicon_link_tag "/favicon.png", type: "image/png", sizes: "181x181" %>
+    <%= stylesheet_link_tag "polar_tokens", "polar_fonts", "polar_components", "polar_home", "polar_footer", "polar_shared", "data-turbo-track": "reload" %>
+    <%= preload_link_tag "polar/home/loader-animation.gif", as: "image", type: "image/gif", media: "(prefers-reduced-motion: no-preference)" %>
     <%= javascript_importmap_tags %>
   </head>
-  <body class="polar-home">
+  <body data-controller="focus typography" data-action="keydown.tab@window->focus#keyboard pointerdown@window->focus#pointer" class="polar-home">
+    <dialog class="polar-home-loader" aria-label="Загрузка главной страницы Polar"
+            data-controller="home-loader"
+            data-action="turbo:before-cache@document->home-loader#dismiss pagehide@window->home-loader#dismiss">
+      <div class="polar-home-loader__logo" aria-hidden="true">
+        <div class="polar-home-loader__mark">
+          <%= image_tag "polar/home/loader-animation.gif", alt: "", width: 744, height: 552, fetchpriority: "high" %>
+        </div>
+        <%= image_tag "polar/wordmark.svg", alt: "", width: 466, height: 188, class: "polar-home-loader__wordmark" %>
+      </div>
+    </dialog>
     <a class="polar-skip" href="#main">Перейти к содержимому</a>
     <%= yield %>
   </body>

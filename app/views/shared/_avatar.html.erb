@@ -1,0 +1,5 @@
+<span class="pm-avatar" aria-hidden="true">
+  <% if current_user.profile&.avatar.present? %>
+    <%= image_tag current_user.profile.avatar.url, alt: "" %>
+  <% end %>
+</span>

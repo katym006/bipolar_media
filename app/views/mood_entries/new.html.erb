@@ -1,1 +1,9 @@
-<% content_for :title, "Новая запись — Polar" %><div class="pm-container"><%= render "shared/account_heading", active: :tracker %><section class="pm-account-body pm-tracker"><h2>Дневник настроения</h2><p>Отметьте самочувствие и сохраните короткую заметку.</p><%= render "form", mood_entry: @mood_entry %></section></div>
+<% content_for :title, "Новая запись — Polar" %>
+<div class="pm-container">
+  <%= render "shared/account_heading", active: :tracker %>
+  <section class="pm-account-body pm-tracker">
+    <%= link_to "← Назад", mood_entries_path %>
+    <h1><span class="pm-wide">Новая запись</span><span class="pm-narrow">Как вы сегодня?</span></h1>
+    <%= render "form", mood_entry: @mood_entry %>
+  </section>
+</div>

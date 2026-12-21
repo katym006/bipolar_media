@@ -1,0 +1,23 @@
+<article class="article" data-home-motion-target="reveal">
+  <%= image_tag "polar/#{image}", class: "article__image", width: 789, height: 428, alt: alt, loading: "lazy" %>
+  <div class="article__body">
+    <ul class="tags" aria-label="Темы публикации">
+      <% (article&.editorial? ? article.tags.map(&:name) : tags).each do |label| %>
+        <li><%= render "shared/tag", label: label %></li>
+      <% end %>
+    </ul>
+    <div class="article__desc">
+      <h3 class="card-title"><%= article&.editorial? ? article.title : safe_join(title, tag.br) %></h3>
+      <p><%= article&.editorial? ? article.summary : safe_join(description, tag.br) %></p>
+    </div>
+    <% if article %>
+      <%= link_to article_path(article), class: "polar-button polar-button--secondary polar-button--medium", aria: { label: accessible_label } do %>
+        <span class="polar-button__label">Читать</span>
+      <% end %>
+    <% else %>
+      <%= link_to articles_path, aria: { label: accessible_label }, class: "polar-button polar-button--secondary polar-button--medium" do %>
+        <span class="polar-button__label">К публикациям</span>
+      <% end %>
+    <% end %>
+  </div>
+</article>

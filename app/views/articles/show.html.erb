@@ -1,13 +1,65 @@
 <% content_for :title, "#{@article.title} — Polar" %>
 <article class="pm-container pm-article" data-controller="share">
-  <nav class="pm-breadcrumb" aria-label="Хлебные крошки"><%= link_to "Публикации", articles_path %><span aria-hidden="true">/</span><span><%= @article.title %></span></nav>
+  <%= link_to "← Назад", articles_path, class: "pm-article__back", aria: { label: "Назад к публикациям" } %>
+  <div class="pm-article__head">
+    <div class="pm-tags pm-article__tags">
+      <% @article.tags.each do |topic| %>
+        <%= link_to topic.name, articles_path(tag: topic.id), class: "polar-tag polar-tag--default" %>
+      <% end %>
+    </div>
+    <button class="polar-button polar-button--primary polar-button--small" type="button" data-action="share#copy">
+      <span class="polar-button__icon polar-icon polar-icon--share" aria-hidden="true"></span>
+      <span class="polar-button__label">Поделиться</span>
+    </button>
+    <span class="pm-sr-only" role="status" data-share-target="status"></span>
+  </div>
   <h1><%= @article.title %></h1>
-  <div class="pm-tags pm-article__tags"><% @article.tags.each do |tag| %><%= link_to tag.name, articles_path(tag: tag.id), class: "pm-tag" %><% end %></div>
+  <div class="pm-article__meta">
+    <div class="pm-article__author">
+      <% if @article.author&.profile&.avatar.present? %>
+        <%= image_tag @article.author.profile.avatar.url, alt: "", width: 51, height: 51 %>
+      <% end %>
+      <div>
+        <p><%= @article.author&.name.presence || "Polar" %></p>
+        <p class="pm-small"><%= @article.published_at&.strftime("%d.%m.%Y") || "Черновик" %></p>
+      </div>
+    </div>
+    <p class="pm-small"><%= [(@article.body.to_s.split.size / 150.0).ceil, 1].max %> мин чтения</p>
+  </div>
   <p class="pm-article__summary"><%= @article.summary %></p>
-  <div class="pm-article__meta"><p class="pm-small"><%= @article.author&.name.presence || "Polar" %><% if @article.published_at %> · <%= @article.published_at.strftime("%d.%m.%Y") %><% else %> · Черновик<% end %> · <%= [(@article.body.to_s.split.size / 150.0).ceil, 1].max %> мин чтения</p><button class="pm-button pm-button--secondary" type="button" data-action="share#copy">Поделиться</button><span class="pm-sr-only" role="status" data-share-target="status"></span></div>
   <div class="pm-article__body">
     <% if @article.cover.present? %><%= image_tag @article.cover.url, alt: "", class: "pm-article__cover" %><% end %>
-    <%= simple_format @article.body %>
+    <% if @article.cover.blank? && (cover_asset = @article.editorial_cover_asset) %>
+      <%= image_tag cover_asset, alt: "", class: "pm-article__cover" %>
+    <% end %>
+    <% if @article.editorial? %>
+      <%= editorial_article_body(@article) %>
+      <aside class="pm-notice"><%= @article.editorial_metadata["disclaimer"] %></aside>
+      <% if @article.editorial_sources.any? %>
+        <section class="pm-article__sources" aria-labelledby="article-sources">
+          <h2 id="article-sources">Источники</h2>
+          <ol>
+            <% @article.editorial_sources.each_with_index do |source, index| %>
+              <li id="source-<%= index + 1 %>">
+                <% if (url = editorial_source_url(source["url"])) %>
+                  <%= link_to source["title"], url %>
+                <% else %>
+                  <%= source["title"] %>
+                <% end %>
+              </li>
+            <% end %>
+          </ol>
+        </section>
+      <% end %>
+    <% else %>
+      <%= simple_format @article.body %>
+    <% end %>
   </div>
+  <% if (related = @article.related_articles).any? %>
+    <section class="pm-article__related" aria-labelledby="related-articles">
+      <h2 id="related-articles">Читайте также</h2>
+      <ul><% related.each do |article| %><li><%= link_to article.title, article %></li><% end %></ul>
+    </section>
+  <% end %>
   <% if can? :update, @article %><%= link_to "Редактировать", edit_article_path(@article), class: "pm-button pm-button--secondary" %><% end %>
 </article>
