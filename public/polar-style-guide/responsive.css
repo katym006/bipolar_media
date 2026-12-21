@@ -1,0 +1,58 @@
+/* Reflow the exported Figma board instead of scaling its text down. */
+@media (max-width: 1260px) {
+  .brand-guide .guide-content > section { min-width: 0; gap: clamp(24px, 4vw, 48px); }
+  .brand-guide .guide-content > section > * { min-width: 0; max-width: 100%; }
+  .brand-guide .guide-content p, .brand-guide .guide-content li { overflow-wrap: anywhere; }
+}
+@media (max-width: 760px) {
+  .brand-guide { --guide-section-gap: clamp(56px, 11vw, 84px); }
+  .brand-guide .guide-title { margin-block-end: var(--polar-space-12); }
+  .brand-guide .guide-content > section { gap: var(--polar-space-6); }
+  .brand-guide [data-node-id="906:7649"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--polar-space-2); }
+  .brand-guide [data-node-id="906:7649"] > div { width: auto; padding: var(--polar-space-2); }
+  .brand-guide [data-node-id="906:7656"] > div { grid-template-columns: minmax(0, 1fr); }
+  .brand-guide [data-node-id="906:7656"] > div > * { max-width: 100%; }
+  .brand-guide .guide-type .b100 { width: 100%; flex-wrap: wrap; }
+  .brand-guide .guide-type .b100 > div { width: 100%; min-width: 0; }
+  .brand-guide [data-node-id="906:7715"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand-guide .guide-usage { gap: var(--polar-space-3); }
+  .brand-guide .guide-usage > div { min-width: 0; }
+  .brand-guide .guide-footer { display: grid; gap: var(--polar-space-5); align-content: end; padding: 72px var(--guide-gutter) 0; height: auto; min-height: 0; }
+  .brand-guide .guide-footer > div:first-child { display: none; }
+  .brand-guide .guide-footer :is([data-name="footer-menu"], [data-name="docs"], [data-name="polar"]) { position: relative; inset: auto; width: auto; height: auto; max-width: none; }
+  .brand-guide .guide-footer [data-name="footer-menu"] { display: grid; justify-content: stretch; gap: var(--polar-space-4); }
+  .brand-guide .guide-footer [data-name="footer-menu"] > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); white-space: normal; }
+  .brand-guide .guide-footer [data-name="footer-menu"] > div a { align-content: center; min-height: 44px; }
+  .brand-guide .guide-footer [data-name="docs"] { grid-row: 2; }
+  .brand-guide .guide-footer [data-name="polar"] { grid-row: 3; margin-block-end: -6%; }
+}
+@media (max-width: 480px) {
+  .brand-guide :is([data-node-id="906:7747"], [data-node-id="906:7762"],
+    [data-node-id="906:7725"], [data-node-id="906:7730"], [data-node-id="906:7735"]),
+  .brand-guide .guide-usage { grid-template-columns: minmax(0, 1fr); }
+  .brand-guide .guide-usage > div { grid-row: auto; }
+}
+
+/* The mockups are photos, not Figma image fills. Keep their source proportions. */
+@media (max-width: 1260px) {
+  .brand-guide .guide-usage { align-items: start; }
+  .brand-guide .guide-usage > div { height: auto; aspect-ratio: auto; }
+  .brand-guide .guide-usage .b163 { position: static; overflow: visible; }
+  .brand-guide .guide-usage img {
+    display: block;
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  .brand-guide .guide-illustrations :is(.b124, .b129, .b135) { overflow: hidden; }
+  .brand-guide .guide-illustrations :is(.b130, .b131, .b136) {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* The first two examples intentionally use detail crops. Preserve the crop, not distortion. */
+  .brand-guide .guide-illustrations :is(.b126, .b127) { object-fit: cover; }
+}

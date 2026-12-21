@@ -13,4 +13,8 @@ class HomeController < ApplicationController
   def about
     render layout: "polar"
   end
+
+  def style_guide
+    render layout: false
+  end
 end

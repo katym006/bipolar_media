@@ -36,5 +36,7 @@ Rails.application.routes.draw do
   resources :specialists
   resources :newsletter_subscriptions, only: :create
   get "about", to: "home#about", as: :about
+  get "style-guide", to: "home#style_guide", as: :style_guide
+  get "styleguide", to: redirect("/style-guide")
   root "home#index"
 end

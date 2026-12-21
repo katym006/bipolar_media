@@ -1,0 +1,2427 @@
+/* Polar · UI-kit / 627:1996
+   Colors: Polar-roles · Spacing: Default · Radius и Opacity: Mode 1.
+   У каждой коллекции один режим. */
+:root {
+  /* Colors */
+  --polar-bg-surface-primary: #FFF6EE;
+  --polar-bg-surface-secondary: #FFFDFB;
+  --polar-text-primary: #271A0F;
+  --polar-text-secondary: #AAA7A3;
+  --polar-text-link: #9C460A;
+  --polar-text-inverse: #FFFDFC;
+  --polar-bg-primary: #FEA24D;
+  --polar-bg-hovered: #E69041;
+  --polar-bg-pressed: #DC7D25;
+  --polar-text-button-primary: var(--polar-text-inverse);
+  --polar-bg-disabled: #C1C1C1;
+  --polar-elements-icon-default: #46301D;
+  --polar-elements-icon-inverse: #FFFDFC;
+  --polar-elements-border-subtle: #BAB6B3;
+  --polar-elements-border-active: #FEA24D;
+  --polar-text-status-warning: #A83228;
+  --polar-elements-border-warning: var(--polar-text-status-warning);
+  --polar-bg-status-error: #F5C2BC;
+  --polar-text-status-error: #8E241B;
+  --polar-elements-border-error: #E54533;
+  --polar-bg-status-success: #D9FAC9;
+  --polar-text-status-success: #27640C;
+  --polar-elements-border-success: #4EA700;
+  --polar-bg-secondary: #FFEDDC;
+  --polar-elements-border-button-secondary: #FEA24D;
+  --polar-text-button-secondary: #CF5500;
+  --polar-text-accent: #F1841F;
+  --polar-bg-surface-tertiary: #FEB775;
+  --polar-bg-grey: #F0F0F0;
+  --polar-bg-menu-pressed: #FFEDDC;
+  --polar-elements-icon-secondary: #AAA7A3;
+  --polar-text-tag: var(--polar-text-button-secondary);
+  --polar-elements-border-tag: var(--polar-text-button-secondary);
+
+  /* color / Mode 1 · elements/stroke */
+  --polar-elements-stroke: #FEA24D;
+
+  /* Spacing */
+  --polar-space-0: 0px;
+  --polar-space-1: 4px;
+  --polar-space-2: 8px;
+  --polar-space-3: 12px;
+  --polar-space-4: 16px;
+  --polar-space-5: 20px;
+  --polar-space-6: 24px;
+  --polar-space-8: 32px;
+  --polar-space-10: 40px;
+  --polar-space-12: 48px;
+  --polar-space-16: 64px;
+  --polar-space-20: 80px;
+  --polar-space-24: 96px;
+  --polar-space-25: 120px;
+
+  /* Radius */
+  --polar-radius: 10px;
+  --polar-radius-mini: 6px;
+  --polar-radius-medium: 8px;
+
+  /* Opacity */
+  --polar-opacity-disabled: 40%;
+
+  --polar-type-p2-size: 16px;
+  --polar-type-p2-line: 100%;
+  --polar-type-p2-family: "Polar TT Norms", "TT Norms Pro Edu", sans-serif;
+  --polar-type-p2-weight: 400;
+  --polar-type-p2-tracking: 0;
+  --polar-type-p1-size: 20px;
+  --polar-type-p1-line: 115%;
+  --polar-type-p1-family: "Polar TT Norms", "TT Norms Pro Edu", sans-serif;
+  --polar-type-p1-weight: 400;
+  --polar-type-p1-tracking: 0;
+  --polar-type-h3-size: 24px;
+  --polar-type-h3-line: 120%;
+  --polar-type-h3-family: "Polar Involve", "Involve", sans-serif;
+  --polar-type-h3-weight: 400;
+  --polar-type-h3-tracking: 0;
+  --polar-type-h2-size: 32px;
+  --polar-type-h2-line: 105%;
+  --polar-type-h2-family: "Polar Involve", "Involve", sans-serif;
+  --polar-type-h2-weight: 400;
+  --polar-type-h2-tracking: 0;
+  --polar-type-h1-size: 48px;
+  --polar-type-h1-line: 115%;
+  --polar-type-h1-family: "Polar Involve", "Involve", sans-serif;
+  --polar-type-h1-weight: 400;
+  --polar-type-h1-tracking: 0;
+  --polar-type-p1-medium-size: 20px;
+  --polar-type-p1-medium-line: 100%;
+  --polar-type-p1-medium-family: "Polar TT Norms", "TT Norms Pro Edu", sans-serif;
+  --polar-type-p1-medium-weight: 500;
+  --polar-type-p1-medium-tracking: 0;
+  --polar-type-h2-medium-family: var(--polar-type-h2-family);
+  --polar-type-h2-medium-weight: 500;
+  --polar-type-h2-medium-size: var(--polar-type-h2-size);
+  --polar-type-h2-medium-line: var(--polar-type-h2-line);
+  --polar-type-h2-medium-tracking: var(--polar-type-h2-tracking);
+  --polar-type-h3-medium-family: var(--polar-type-h3-family);
+  --polar-type-h3-medium-weight: 500;
+  --polar-type-h3-medium-size: var(--polar-type-h3-size);
+  --polar-type-h3-medium-line: var(--polar-type-h3-line);
+  --polar-type-h3-medium-tracking: var(--polar-type-h3-tracking);
+}
+
+.polar-type-h2-medium {
+  font-style: normal;
+  font-family: var(--polar-type-h2-medium-family);
+  font-weight: var(--polar-type-h2-medium-weight);
+  font-size: var(--polar-type-h2-medium-size);
+  line-height: var(--polar-type-h2-medium-line);
+  letter-spacing: var(--polar-type-h2-medium-tracking);
+}
+
+.polar-type-h3-medium {
+  font-style: normal;
+  font-family: var(--polar-type-h3-medium-family);
+  font-weight: var(--polar-type-h3-medium-weight);
+  font-size: var(--polar-type-h3-medium-size);
+  line-height: var(--polar-type-h3-medium-line);
+  letter-spacing: var(--polar-type-h3-medium-tracking);
+}
+
+.polar-type-p2 {
+  font-family: var(--polar-type-p2-family);
+  font-weight: var(--polar-type-p2-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p2-size);
+  line-height: var(--polar-type-p2-line);
+  letter-spacing: var(--polar-type-p2-tracking);
+}
+
+.polar-type-p1 {
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+}
+
+.polar-type-h3 {
+  font-family: var(--polar-type-h3-family);
+  font-weight: var(--polar-type-h3-weight);
+  font-style: normal;
+  font-size: var(--polar-type-h3-size);
+  line-height: var(--polar-type-h3-line);
+  letter-spacing: var(--polar-type-h3-tracking);
+}
+
+.polar-type-h2 {
+  font-family: var(--polar-type-h2-family);
+  font-weight: var(--polar-type-h2-weight);
+  font-style: normal;
+  font-size: var(--polar-type-h2-size);
+  line-height: var(--polar-type-h2-line);
+  letter-spacing: var(--polar-type-h2-tracking);
+}
+
+.polar-type-h1 {
+  font-family: var(--polar-type-h1-family);
+  font-weight: var(--polar-type-h1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-h1-size);
+  line-height: var(--polar-type-h1-line);
+  letter-spacing: var(--polar-type-h1-tracking);
+}
+
+.polar-type-p1-medium {
+  font-family: var(--polar-type-p1-medium-family);
+  font-weight: var(--polar-type-p1-medium-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-medium-size);
+  line-height: var(--polar-type-p1-medium-line);
+  letter-spacing: var(--polar-type-p1-medium-tracking);
+}
+
+/* Кнопка
+Модификаторы: --primary, --big, --default, --medium, --hover, --small, --secondary, --pressed, --disabled.
+<button class="polar-button polar-button--primary polar-button--big polar-button--default" type="button">
+  <!-- <span class="polar-button__icon polar-icon polar-icon--visibility-on" aria-hidden="true"></span> -->
+  <span class="polar-button__label">Начать исследование</span>
+</button>
+*/
+.polar-button {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  min-width: 155px;
+  height: 55px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--polar-space-3);
+  border-radius: var(--polar-radius);
+  background-color: var(--polar-bg-primary);
+  appearance: none;
+  border: 0;
+  margin: 0;
+}
+
+.polar-button--medium,
+.polar-button--small {
+  height: 45px;
+}
+
+.polar-button--small {
+  padding: var(--polar-space-2);
+}
+
+.polar-button--secondary {
+  background-color: var(--polar-bg-secondary);
+  box-shadow: inset 0 0 0 1px var(--polar-elements-border-button-secondary);
+}
+
+:is(.polar-button--hover, .polar-button:where(:is(.polar-button--primary, .polar-button--secondary):hover:not(:active):not(:disabled):not(.polar-button--disabled):not(:is(.polar-header, .polar-mobile-nav, .polar-footer, .site-header, .footer) *))) {
+  background-color: var(--polar-bg-hovered);
+  box-shadow: none;
+}
+
+:is(.polar-button--pressed, .polar-button:where(.polar-button--primary:active:not(:disabled):not(.polar-button--disabled))) {
+  background-color: var(--polar-bg-pressed);
+  box-shadow: inset 0 0 0 1px var(--polar-bg-hovered);
+}
+
+:is(.polar-button--disabled, .polar-button:disabled) {
+  background-color: var(--polar-bg-disabled);
+  opacity: var(--polar-opacity-disabled);
+}
+
+.polar-button__icon {
+  flex-shrink: 0;
+  background-color: var(--polar-elements-icon-inverse);
+}
+
+.polar-button--secondary .polar-button__icon {
+  background-color: var(--polar-text-button-secondary);
+}
+
+:is(.polar-button--disabled, .polar-button:disabled) .polar-button__icon {
+  background-color: var(--polar-text-primary);
+}
+
+.polar-button__label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-button-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-button--secondary .polar-button__label {
+  color: var(--polar-text-button-secondary);
+}
+
+:is(.polar-button--hover, .polar-button:where(:is(.polar-button--primary, .polar-button--secondary):hover:not(:active):not(:disabled):not(.polar-button--disabled):not(:is(.polar-header, .polar-mobile-nav, .polar-footer, .site-header, .footer) *))) .polar-button__label {
+  color: var(--polar-text-button-primary);
+}
+
+:is(.polar-button--hover, .polar-button:where(:is(.polar-button--primary, .polar-button--secondary):hover:not(:active):not(:disabled):not(.polar-button--disabled):not(:is(.polar-header, .polar-mobile-nav, .polar-footer, .site-header, .footer) *))) .polar-button__icon {
+  background-color: var(--polar-elements-icon-inverse);
+}
+
+:is(.polar-button--pressed, .polar-button:where(.polar-button--primary:active:not(:disabled):not(.polar-button--disabled))) .polar-button__label {
+  color: var(--polar-text-inverse);
+}
+
+:is(.polar-button--disabled, .polar-button:disabled) .polar-button__label {
+  color: var(--polar-text-primary);
+}
+
+
+/* Тег
+Модификаторы: --default, --edit, --pressed.
+<button class="polar-tag polar-tag--default polar-tag--selectable" type="button" aria-pressed="false">
+  <span class="polar-tag__icon polar-icon polar-icon--close-small" aria-hidden="true"></span>
+  <span class="polar-tag__label">Для близких</span>
+</button>
+
+<button class="polar-tag polar-tag--edit" type="button">
+  <span class="polar-tag__caret"></span>
+</button>
+
+<button class="polar-tag polar-tag--pressed" type="button">
+  <span class="polar-tag__icon polar-icon polar-icon--close-small" aria-hidden="true"></span>
+  <span class="polar-tag__label">Для близких</span>
+</button>
+*/
+.polar-tag {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--polar-space-2);
+  border-radius: var(--polar-space-2);
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--polar-text-button-secondary);
+  appearance: none;
+  border: 0;
+  margin: 0;
+}
+
+.polar-tag--edit {
+  width: 136px;
+  justify-content: flex-start;
+}
+
+.polar-tag--selectable,
+.polar-tag--pressed {
+  gap: var(--polar-space-1);
+}
+
+.polar-tag--pressed {
+  background-color: var(--polar-text-button-secondary);
+}
+
+.polar-tag--edit .polar-tag__label {
+  display: none;
+}
+
+.polar-tag__label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-button-secondary);
+  font-family: var(--polar-type-p2-family);
+  font-weight: var(--polar-type-p2-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p2-size);
+  line-height: var(--polar-type-p2-line);
+  letter-spacing: var(--polar-type-p2-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-tag--pressed .polar-tag__label {
+  color: var(--polar-text-inverse);
+}
+
+.polar-tag--default .polar-tag__caret,
+.polar-tag--pressed .polar-tag__caret {
+  display: none;
+}
+
+.polar-tag__caret {
+  box-sizing: border-box;
+  width: 1px;
+  height: 24px;
+  flex-shrink: 0;
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%221%22%20height%3D%2224%22%20viewBox%3D%220%200%201%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cline%20x1%3D%220.5%22%20y1%3D%220.5%22%20x2%3D%220.499999%22%20y2%3D%2223.5%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%23CF5500%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+  background-color: var(--polar-text-tag);
+  display: block;
+}
+
+/* A tag fits its label and only grows when the selected icon is visible. */
+.polar-tag:not(.polar-tag--pressed) .polar-tag__icon {
+  display: none;
+}
+
+.polar-tag .polar-tag__icon {
+  width: 21px;
+  height: 16px;
+  flex-shrink: 0;
+  background-color: var(--polar-elements-icon-inverse);
+}
+
+
+/* Поле ввода
+Модификаторы: --default, --active, --filled, --error, --success, --disabled.
+<div class="polar-input polar-input--default">
+  <div class="polar-input__control">
+    <input class="polar-input__field" type="password" aria-label="Пароль" placeholder="*******">
+    <span class="polar-input__visibility polar-icon polar-icon--visibility-on" aria-hidden="true"></span>
+  </div>
+  <!-- <span class="polar-input__message">Неверный пароль. Проверьте пароль и повторите вход.</span> -->
+  <!-- <span class="polar-input__recovery">Забыли пароль?</span> -->
+</div>
+*/
+.polar-input {
+  box-sizing: border-box;
+  position: relative;
+  width: 576px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--polar-space-2);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+  font-family: inherit;
+}
+
+.polar-input--disabled {
+  opacity: var(--polar-opacity-disabled);
+}
+
+.polar-input__control {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  height: 48px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--polar-space-3);
+  border-radius: var(--polar-radius);
+  background-color: var(--polar-bg-surface-secondary);
+  box-shadow: inset 0 0 0 1px var(--polar-elements-border-subtle);
+}
+
+.polar-input--error .polar-input__control {
+  box-shadow: inset 0 0 0 1px var(--polar-elements-border-error);
+}
+
+.polar-input--success .polar-input__control {
+  box-shadow: inset 0 0 0 1px var(--polar-elements-border-success);
+}
+
+.polar-input--active .polar-input__control,
+.polar-input:not(.polar-input--disabled):has(.polar-input__field:focus) .polar-input__control {
+  box-shadow: inset 0 0 0 1px var(--polar-elements-border-active);
+  outline: none;
+}
+
+.polar-input .polar-input__field:focus {
+  outline: none;
+}
+
+.polar-input__field {
+  caret-color: var(--polar-elements-stroke);
+}
+
+.polar-input__field::placeholder {
+  color: var(--polar-text-secondary);
+  opacity: 1;
+}
+
+.polar-input__field {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--polar-text-secondary);
+  font-family: var(--polar-type-p2-family);
+  font-weight: var(--polar-type-p2-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p2-size);
+  line-height: var(--polar-type-p2-line);
+  letter-spacing: var(--polar-type-p2-tracking);
+  text-align: left;
+  white-space: pre;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+  min-width: 0;
+  flex: 1 1 0px;
+}
+
+.polar-input--filled .polar-input__field,
+.polar-input--error .polar-input__field,
+.polar-input--success .polar-input__field {
+  color: var(--polar-text-primary);
+}
+
+.polar-input__visibility {
+  flex-shrink: 0;
+}
+
+.polar-input__message {
+  box-sizing: border-box;
+  width: 576px;
+  height: 20px;
+  color: var(--polar-text-status-error);
+  font-family: var(--polar-type-p2-family);
+  font-weight: var(--polar-type-p2-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p2-size);
+  line-height: var(--polar-type-p2-line);
+  letter-spacing: var(--polar-type-p2-tracking);
+  text-align: left;
+}
+
+.polar-input__recovery {
+  box-sizing: border-box;
+  width: 576px;
+  height: 20px;
+  color: var(--polar-text-secondary);
+  font-family: var(--polar-type-p2-family);
+  font-weight: var(--polar-type-p2-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p2-size);
+  line-height: var(--polar-type-p2-line);
+  letter-spacing: var(--polar-type-p2-tracking);
+  text-align: left;
+}
+
+
+/* Иконки
+Модификаторы: --visibility-on, --visibility-off, --account, --note, --add, --settings, --pending, --close-small, --delete, --forward, --edit, --dropdown, --close, --article, --upload, --search, --share, --test.
+<span class="polar-icon polar-icon--visibility-on" aria-hidden="true"></span>
+*/
+.polar-icon {
+  box-sizing: border-box;
+  position: relative;
+  width: 28px;
+  height: 28px;
+  overflow: hidden;
+  display: inline-block;
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M17.3735%2017.3717C18.2991%2016.4461%2018.7618%2015.3222%2018.7618%2014C18.7618%2012.6778%2018.2991%2011.5539%2017.3735%2010.6283C16.4479%209.70278%2015.3241%209.24%2014.0018%209.24C12.6796%209.24%2011.5557%209.70278%2010.6302%2010.6283C9.70461%2011.5539%209.24183%2012.6778%209.24183%2014C9.24183%2015.3222%209.70461%2016.4461%2010.6302%2017.3717C11.5557%2018.2972%2012.6796%2018.76%2014.0018%2018.76C15.3241%2018.76%2016.4479%2018.2972%2017.3735%2017.3717ZM11.7735%2016.2283C11.1591%2015.6217%2010.8518%2014.8789%2010.8518%2014C10.8518%2013.1211%2011.1591%2012.3783%2011.7735%2011.7717C12.3879%2011.165%2013.1307%2010.8578%2014.0018%2010.85C14.8729%2010.8422%2015.6157%2011.1494%2016.2302%2011.7717C16.8446%2012.3861%2017.1518%2013.1289%2017.1518%2014C17.1518%2014.8711%2016.8446%2015.6139%2016.2302%2016.2283C15.6157%2016.8428%2014.8729%2017.15%2014.0018%2017.15C13.1307%2017.15%2012.3879%2016.8428%2011.7735%2016.2283ZM7.27017%2020.195C5.23239%2018.8883%203.60683%2017.1656%202.3935%2015.0267C2.29239%2014.8556%202.22239%2014.6883%202.1835%2014.525C2.14461%2014.3617%202.11739%2014.1867%202.10183%2014C2.08628%2013.8133%202.10961%2013.6383%202.17183%2013.475C2.23406%2013.3117%202.30406%2013.1444%202.38183%2012.9733C3.60295%2010.8344%205.2285%209.10778%207.2585%207.79334C9.2885%206.47889%2011.5363%205.82556%2014.0018%205.83334C16.4674%205.84111%2018.7152%206.49445%2020.7452%207.79334C22.7752%209.09222%2024.4007%2010.815%2025.6218%2012.9617C25.7229%2013.1328%2025.7929%2013.3%2025.8318%2013.4633C25.8707%2013.6267%2025.8941%2013.8056%2025.9018%2014C25.9096%2014.1944%2025.8863%2014.3694%2025.8318%2014.525C25.7774%2014.6806%2025.7074%2014.8478%2025.6218%2015.0267C24.4085%2017.1656%2022.7829%2018.8883%2020.7452%2020.195C18.7074%2021.5017%2016.4596%2022.1589%2014.0018%2022.1667C11.5441%2022.1744%209.29628%2021.5211%207.2585%2020.2067L7.27017%2020.195ZM20.0568%2018.6783C21.8924%2017.5194%2023.2963%2015.96%2024.2685%2014C23.2963%2012.0322%2021.8924%2010.4728%2020.0568%209.32167C18.2213%208.17056%2016.2029%207.59111%2014.0018%207.58334C11.8085%207.58334%209.79017%208.16278%207.94683%209.32167C6.1035%2010.4806%204.69961%2012.04%203.73517%2014C4.70739%2015.96%206.11128%2017.5194%207.94683%2018.6783C9.78239%2019.8372%2011.8007%2020.4167%2014.0018%2020.4167C16.2029%2020.4167%2018.2213%2019.8372%2020.0568%2018.6783Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+  background-color: var(--polar-elements-icon-default);
+}
+
+.polar-icon--visibility-off {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M17.2454%209.55439C17.7084%2010.0174%2018.0651%2010.579%2018.3156%2011.2394C18.5661%2011.8997%2018.661%2012.5638%2018.6002%2013.2317C18.6002%2013.4519%2018.5205%2013.6378%2018.3611%2013.7896C18.2018%2013.9414%2018.012%2014.0173%2017.7919%2014.0173C17.5718%2014.0173%2017.3858%2013.9414%2017.234%2013.7896C17.0822%2013.6378%2017.0063%2013.4519%2017.0063%2013.2317C17.0822%2012.7308%2017.0405%2012.2564%2016.8811%2011.8086C16.7217%2011.3608%2016.4864%2010.9775%2016.1752%2010.6587C15.864%2010.34%2015.4769%2010.0971%2015.014%209.9301C14.551%209.76312%2014.069%209.71758%2013.5681%209.79348C13.348%209.80107%2013.1582%209.72896%2012.9988%209.57716C12.8394%209.42536%2012.7559%209.23941%2012.7483%209.0193C12.7408%208.79919%2012.8129%208.60944%2012.9647%208.45005C13.1165%208.29066%2013.2986%208.20717%2013.5111%208.19958C14.1715%208.12368%2014.8356%208.21096%2015.5035%208.46143C16.1714%208.7119%2016.7483%209.08002%2017.234%209.56578L17.2454%209.55439ZM13.9665%206.57152C13.5643%206.57152%2013.1658%206.5905%2012.7711%206.62845C12.3764%206.6664%2011.9893%206.73091%2011.6098%206.82199C11.3746%206.87512%2011.1582%206.84097%2010.9609%206.71953C10.7636%206.59809%2010.6307%206.42731%2010.5624%206.2072C10.4865%205.9795%2010.5093%205.75939%2010.6307%205.54687C10.7522%205.33435%2010.9267%205.20532%2011.1544%205.15978C11.6098%205.05352%2012.0728%204.97762%2012.5434%204.93208C13.014%204.88654%2013.4884%204.86377%2013.9665%204.86377C16.4105%204.86377%2018.6572%205.49753%2020.7065%206.76507C22.7558%208.0326%2024.3307%209.75173%2025.4312%2011.9225C25.5071%2012.0667%2025.5641%2012.2109%2025.602%2012.3551C25.64%2012.4993%2025.6589%2012.6549%2025.6589%2012.8219C25.6589%2012.9889%2025.6438%2013.1445%2025.6134%2013.2887C25.583%2013.4329%2025.5299%2013.5771%2025.454%2013.7213C25.1049%2014.4499%2024.6798%2015.1292%2024.1789%2015.7592C23.6779%2016.3892%2023.1277%2016.9698%2022.5281%2017.5011C22.3535%2017.6605%2022.1524%2017.725%2021.9247%2017.6947C21.697%2017.6643%2021.511%2017.5505%2021.3668%2017.3531C21.2226%2017.1558%2021.1619%2016.9395%2021.1846%2016.7042C21.2074%2016.4689%2021.3099%2016.2753%2021.492%2016.1235C22.0081%2015.6606%2022.4749%2015.152%2022.8924%2014.5979C23.3098%2014.0439%2023.6742%2013.4557%2023.9853%2012.8333C23.0366%2010.913%2021.6666%209.39121%2019.8754%208.26789C18.0841%207.14457%2016.1145%206.57911%2013.9665%206.57152ZM13.9665%2020.8028C11.5681%2020.8028%209.37079%2020.1614%207.37462%2018.8787C5.37845%2017.596%203.79214%2015.911%202.61569%2013.8238C2.51702%2013.6796%202.44871%2013.5202%202.41076%2013.3456C2.37281%2013.171%202.35004%2013.0003%202.34245%2012.8333C2.33486%2012.6663%202.35383%2012.4955%202.39937%2012.3209C2.44491%2012.1464%202.51322%2011.987%202.6043%2011.8428C3.02175%2011.0686%203.49992%2010.3324%204.03881%209.63409C4.5777%208.93581%205.19249%208.30963%205.88318%207.75556L3.31017%205.17116C3.15078%204.99659%203.07488%204.79546%203.08247%204.56776C3.09006%204.34006%203.17355%204.13892%203.33294%203.96435C3.49233%203.78978%203.68967%203.70629%203.92496%203.71388C4.16025%203.72147%204.36139%203.80496%204.52837%203.96435L23.4047%2022.8407C23.5641%2023.0001%2023.6476%2023.1936%2023.6552%2023.4213C23.6628%2023.649%2023.5793%2023.854%2023.4047%2024.0361C23.2377%2024.2031%2023.0366%2024.2866%2022.8013%2024.2866C22.566%2024.2866%2022.3649%2024.2031%2022.1979%2024.0361L18.1904%2020.0628C17.5225%2020.3208%2016.8318%2020.5068%2016.1183%2020.6206C15.4048%2020.7345%2014.6876%2020.7952%2013.9665%2020.8028ZM7.07861%208.95099C6.41828%209.46711%205.81867%2010.0515%205.27978%2010.7043C4.74089%2011.357%204.29687%2012.0667%203.94773%2012.8333C4.89648%2014.746%206.26648%2016.2678%208.05772%2017.3987C9.84896%2018.5296%2011.8186%2019.095%2013.9665%2019.095C14.4523%2019.095%2014.9343%2019.0609%2015.4124%2018.9926C15.8906%2018.9243%2016.3612%2018.8218%2016.8242%2018.6852L15.3783%2017.2051C15.1506%2017.3038%2014.9191%2017.3721%2014.6838%2017.41C14.4485%2017.448%2014.2094%2017.4708%2013.9665%2017.4784C12.6762%2017.4784%2011.5795%2017.0268%2010.6763%2016.1235C9.77306%2015.2203%209.32146%2014.1236%209.32146%2012.8333C9.32146%2012.5828%209.34043%2012.3399%209.37838%2012.1046C9.41633%2011.8693%209.48464%2011.6378%209.58331%2011.4101L7.07861%208.95099Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--account {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7.02317%2020.1717C8.01873%2019.4406%209.09984%2018.8611%2010.2665%2018.4333C11.4332%2018.0056%2012.6776%2017.7917%2013.9998%2017.7917C15.3221%2017.7917%2016.5665%2018.0056%2017.7332%2018.4333C18.8998%2018.8611%2019.9809%2019.4406%2020.9765%2020.1717C21.6998%2019.3706%2022.2754%2018.4489%2022.7032%2017.4067C23.1309%2016.3644%2023.3409%2015.2289%2023.3332%2014C23.3332%2011.41%2022.4232%209.20889%2020.6032%207.39666C18.7832%205.58444%2016.5821%204.67444%2013.9998%204.66666C11.4176%204.66666%209.2165%205.57666%207.3965%207.39666C5.5765%209.21666%204.6665%2011.4178%204.6665%2014C4.6665%2015.2211%204.88039%2016.3567%205.30817%2017.4067C5.73595%2018.4567%206.3115%2019.3783%207.03484%2020.1717H7.02317ZM11.3048%2013.7783C10.5737%2013.0472%2010.2082%2012.1489%2010.2082%2011.0833C10.2082%2010.0178%2010.5737%209.11944%2011.3048%208.38833C12.0359%207.65722%2012.9343%207.29166%2013.9998%207.29166C15.0654%207.29166%2015.9637%207.65722%2016.6948%208.38833C17.4259%209.11944%2017.7915%2010.0178%2017.7915%2011.0833C17.7915%2012.1489%2017.4259%2013.0472%2016.6948%2013.7783C15.9637%2014.5094%2015.0654%2014.875%2013.9998%2014.875C12.9343%2014.875%2012.0359%2014.5094%2011.3048%2013.7783ZM13.9998%2025.0833C12.4598%2025.0833%2011.0171%2024.7956%209.6715%2024.22C8.32595%2023.6444%207.1515%2022.855%206.14817%2021.8517C5.14484%2020.8483%204.35539%2019.6739%203.77984%2018.3283C3.20428%2016.9828%202.9165%2015.54%202.9165%2014C2.9165%2012.46%203.20428%2011.0172%203.77984%209.67166C4.35539%208.32611%205.14484%207.15166%206.14817%206.14833C7.1515%205.145%208.32595%204.35555%209.6715%203.78C11.0171%203.20444%2012.4598%202.91666%2013.9998%202.91666C15.5398%202.91666%2016.9826%203.20444%2018.3282%203.78C19.6737%204.35555%2020.8482%205.145%2021.8515%206.14833C22.8548%207.15166%2023.6443%208.32611%2024.2198%209.67166C24.7954%2011.0172%2025.0832%2012.46%2025.0832%2014C25.0832%2015.54%2024.7954%2016.9828%2024.2198%2018.3283C23.6443%2019.6739%2022.8548%2020.8483%2021.8515%2021.8517C20.8482%2022.855%2019.6737%2023.6444%2018.3282%2024.22C16.9826%2024.7956%2015.5398%2025.0833%2013.9998%2025.0833ZM17.0448%2022.82C18.0248%2022.4778%2018.8921%2022.0033%2019.6465%2021.3967C18.8843%2020.8133%2018.0287%2020.3544%2017.0798%2020.02C16.1309%2019.6856%2015.1043%2019.5261%2013.9998%2019.5417C12.8954%2019.5572%2011.8687%2019.7206%2010.9198%2020.0317C9.97095%2020.3428%209.11539%2020.8017%208.35317%2021.4083C9.11539%2022.015%209.98261%2022.4894%2010.9548%2022.8317C11.9271%2023.1739%2012.9421%2023.3411%2013.9998%2023.3333C15.0576%2023.3256%2016.0726%2023.1544%2017.0448%2022.82ZM15.4582%2012.53C15.8471%2012.1411%2016.0415%2011.655%2016.0415%2011.0717C16.0415%2010.4883%2015.8471%2010.0022%2015.4582%209.61333C15.0693%209.22444%2014.5832%209.03389%2013.9998%209.04166C13.4165%209.04944%2012.9304%209.24389%2012.5415%209.625C12.1526%2010.0061%2011.9582%2010.4922%2011.9582%2011.0833C11.9582%2011.6744%2012.1526%2012.1606%2012.5415%2012.5417C12.9304%2012.9228%2013.4165%2013.1172%2013.9998%2013.125C14.5832%2013.1328%2015.0693%2012.9383%2015.4582%2012.5417V12.53Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--note {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M6.19516%2023.9167C5.60405%2023.9167%205.10627%2023.7144%204.70183%2023.31C4.29739%2022.9056%204.09127%2022.4039%204.0835%2021.805V6.195C4.0835%205.60389%204.28572%205.10611%204.69016%204.70167C5.09461%204.29722%205.59627%204.09111%206.19516%204.08333H14.1868C14.4746%204.08333%2014.6924%204.17667%2014.8402%204.36333C14.9879%204.55%2015.0618%204.74833%2015.0618%204.95833C15.0618%205.16833%2014.9841%205.36667%2014.8285%205.55333C14.6729%205.74%2014.4513%205.83333%2014.1635%205.83333H6.19516C6.10183%205.83333%206.02016%205.87222%205.95016%205.95C5.88016%206.02778%205.84127%206.10944%205.8335%206.195V21.805C5.8335%2021.8983%205.87238%2021.98%205.95016%2022.05C6.02794%2022.12%206.10961%2022.1589%206.19516%2022.1667H21.8052C21.8985%2022.1667%2021.9802%2022.1278%2022.0502%2022.05C22.1202%2021.9722%2022.1591%2021.8906%2022.1668%2021.805V13.755C22.1668%2013.4672%2022.2602%2013.2494%2022.4468%2013.1017C22.6335%2012.9539%2022.8318%2012.88%2023.0418%2012.88C23.2518%2012.88%2023.4502%2012.9539%2023.6368%2013.1017C23.8235%2013.2494%2023.9168%2013.4672%2023.9168%2013.755V21.805C23.9168%2022.3961%2023.7146%2022.8939%2023.3102%2023.2983C22.9057%2023.7028%2022.4041%2023.9089%2021.8052%2023.9167H6.19516ZM11.0835%2015.8667V13.79C11.0835%2013.51%2011.1379%2013.2378%2011.2468%2012.9733C11.3557%2012.7089%2011.5074%2012.4833%2011.7018%2012.2967L21.6535%202.345C21.8324%202.16611%2022.0307%202.03389%2022.2485%201.94833C22.4663%201.86278%2022.6879%201.82%2022.9135%201.82C23.139%201.82%2023.3568%201.86278%2023.5668%201.94833C23.7768%202.03389%2023.9713%202.16222%2024.1502%202.33333L25.6202%203.79167C25.7913%203.97056%2025.9196%204.16889%2026.0052%204.38667C26.0907%204.60444%2026.1335%204.82611%2026.1335%205.05167C26.1335%205.27722%2026.0946%205.495%2026.0168%205.705C25.9391%205.915%2025.8107%206.11333%2025.6318%206.3L15.6452%2016.2867C15.4507%2016.4811%2015.2252%2016.6328%2014.9685%2016.7417C14.7118%2016.8506%2014.4396%2016.9089%2014.1518%2016.9167H12.1335C11.8302%2016.9167%2011.5774%2016.8156%2011.3752%2016.6133C11.1729%2016.4111%2011.0757%2016.1622%2011.0835%2015.8667ZM12.8335%2015.1667H14.2918L21.5602%207.89833L20.8368%207.16333L20.0552%206.41667L12.8335%2013.6383V15.1667Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--add {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M13.125%2014.875V18.6667C13.125%2018.9156%2013.2105%2019.1217%2013.3817%2019.285C13.5528%2019.4483%2013.7589%2019.5339%2014%2019.5417C14.2411%2019.5494%2014.4472%2019.4639%2014.6183%2019.285C14.7894%2019.1061%2014.875%2018.9%2014.875%2018.6667V14.875H18.6667C18.9155%2014.875%2019.1217%2014.7894%2019.285%2014.6183C19.4483%2014.4472%2019.5339%2014.2411%2019.5417%2014C19.5494%2013.7589%2019.4639%2013.5528%2019.285%2013.3817C19.1061%2013.2106%2018.9%2013.125%2018.6667%2013.125H14.875V9.33333C14.875%209.08444%2014.7894%208.87833%2014.6183%208.715C14.4472%208.55167%2014.2411%208.46611%2014%208.45833C13.7589%208.45056%2013.5528%208.53611%2013.3817%208.715C13.2105%208.89389%2013.125%209.1%2013.125%209.33333V13.125H9.33332C9.08443%2013.125%208.87832%2013.2106%208.71499%2013.3817C8.55165%2013.5528%208.4661%2013.7589%208.45832%2014C8.45054%2014.2411%208.5361%2014.4472%208.71499%2014.6183C8.89388%2014.7894%209.09999%2014.875%209.33332%2014.875H13.125ZM14%2025.0833C12.4678%2025.0833%2011.025%2024.7917%209.67166%2024.2083C8.31832%2023.625%207.14777%2022.8356%206.15999%2021.84C5.17221%2020.8444%204.38277%2019.6739%203.79166%2018.3283C3.20054%2016.9828%202.90888%2015.54%202.91666%2014C2.92443%2012.46%203.2161%2011.0211%203.79166%209.68333C4.36721%208.34556%205.15666%207.17111%206.15999%206.16C7.16332%205.14889%208.33388%204.35945%209.67166%203.79167C11.0094%203.22389%2012.4522%202.93222%2014%202.91667C15.5478%202.90111%2016.9867%203.19278%2018.3167%203.79167C19.6467%204.39056%2020.8211%205.18%2021.84%206.16C22.8589%207.14%2023.6483%208.31445%2024.2083%209.68333C24.7683%2011.0522%2025.06%2012.4911%2025.0833%2014C25.1067%2015.5089%2024.815%2016.9478%2024.2083%2018.3167C23.6017%2019.6856%2022.8122%2020.86%2021.84%2021.84C20.8678%2022.82%2019.6933%2023.6094%2018.3167%2024.2083C16.94%2024.8072%2015.5011%2025.0989%2014%2025.0833ZM14%2023.3333C16.6055%2023.3333%2018.8144%2022.4311%2020.6267%2020.6267C22.4389%2018.8222%2023.3411%2016.6133%2023.3333%2014C23.3255%2011.3867%2022.4233%209.17778%2020.6267%207.37333C18.83%205.56889%2016.6211%204.66667%2014%204.66667C11.3789%204.66667%209.17388%205.56889%207.38499%207.37333C5.5961%209.17778%204.68999%2011.3867%204.66666%2014C4.64332%2016.6133%205.54943%2018.8222%207.38499%2020.6267C9.22054%2022.4311%2011.4255%2023.3333%2014%2023.3333Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--settings {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M12.7048%2025.0833C12.3081%2025.0833%2011.9659%2024.9511%2011.6781%2024.6867C11.3903%2024.4222%2011.2153%2024.0956%2011.1531%2023.7067L10.8615%2021.525C10.5503%2021.4239%2010.2315%2021.2761%209.90479%2021.0817C9.57812%2020.8872%209.28257%2020.6889%209.01812%2020.4867L6.99979%2021.3383C6.63423%2021.5017%206.26479%2021.5172%205.89145%2021.385C5.51812%2021.2528%205.23034%2021.0194%205.02812%2020.685L3.72145%2018.3983C3.51923%2018.0561%203.4609%2017.6944%203.54645%2017.3133C3.63201%2016.9322%203.83034%2016.6172%204.14145%2016.3683L5.89145%2015.05C5.86034%2014.8789%205.8409%2014.7078%205.83312%2014.5367C5.82534%2014.3656%205.81757%2014.1906%205.80979%2014.0117C5.80979%2013.8483%205.81368%2013.6811%205.82145%2013.51C5.82923%2013.3389%205.84868%2013.1522%205.87979%2012.95L4.14145%2011.6317C3.83034%2011.3828%203.63201%2011.0639%203.54645%2010.675C3.4609%2010.2861%203.52312%209.92444%203.73312%209.59L5.02812%207.33833C5.23034%207.00389%205.51812%206.77055%205.89145%206.63833C6.26479%206.50611%206.63423%206.52166%206.99979%206.685L9.00645%207.525C9.28645%207.30722%209.58979%207.105%209.91645%206.91833C10.2431%206.73166%2010.5542%206.58389%2010.8498%206.475L11.1531%204.29333C11.2153%203.90444%2011.3903%203.57778%2011.6781%203.31333C11.9659%203.04889%2012.3081%202.91666%2012.7048%202.91666H15.2948C15.6915%202.91666%2016.0337%203.04889%2016.3215%203.31333C16.6092%203.57778%2016.7842%203.90444%2016.8465%204.29333L17.1265%206.48666C17.4765%206.61111%2017.7915%206.75889%2018.0715%206.93C18.3515%207.10111%2018.6392%207.29944%2018.9348%207.525L20.9998%206.67333C21.3653%206.51%2021.7348%206.49444%2022.1081%206.62666C22.4815%206.75889%2022.7692%206.99222%2022.9715%207.32666L24.2781%209.57833C24.4803%209.92055%2024.5387%2010.2822%2024.4531%2010.6633C24.3676%2011.0444%2024.1692%2011.3672%2023.8581%2011.6317L22.0615%2012.9733C22.1003%2013.16%2022.1237%2013.335%2022.1315%2013.4983C22.1392%2013.6617%2022.1392%2013.825%2022.1315%2013.9883C22.1315%2014.1439%2022.1276%2014.3033%2022.1198%2014.4667C22.112%2014.63%2022.0887%2014.8244%2022.0498%2015.05L23.8115%2016.3683C24.1226%2016.6172%2024.3248%2016.9322%2024.4181%2017.3133C24.5115%2017.6944%2024.4531%2018.0561%2024.2431%2018.3983L22.9248%2020.6617C22.7226%2021.0039%2022.4348%2021.2411%2022.0615%2021.3733C21.6881%2021.5056%2021.3187%2021.49%2020.9531%2021.3267L18.9581%2020.4633C18.6703%2020.6967%2018.3748%2020.8989%2018.0715%2021.07C17.7681%2021.2411%2017.4609%2021.385%2017.1498%2021.5017L16.8698%2023.695C16.8076%2024.0839%2016.6326%2024.4106%2016.3448%2024.675C16.057%2024.9394%2015.707%2025.0756%2015.2948%2025.0833H12.7048ZM12.8331%2023.3333H15.1315L15.5515%2020.2067C16.1503%2020.0511%2016.6948%2019.8294%2017.1848%2019.5417C17.6748%2019.2539%2018.1492%2018.8844%2018.6081%2018.4333L21.5015%2019.6467L22.6448%2017.6633L20.1131%2015.7617C20.2142%2015.4583%2020.2803%2015.1628%2020.3115%2014.875C20.3426%2014.5872%2020.362%2014.2956%2020.3698%2014C20.3698%2013.6967%2020.3503%2013.405%2020.3115%2013.125C20.2726%2012.845%2020.2103%2012.5533%2020.1248%2012.25L22.6798%2010.325L21.5365%208.34166L18.5965%209.57833C18.2076%209.15833%2017.7409%208.78889%2017.1965%208.47C16.652%208.15111%2016.0998%207.92555%2015.5398%207.79333L15.1665%204.66666H12.8565L12.4598%207.78166C11.8687%207.92166%2011.3203%208.13555%2010.8148%208.42333C10.3092%208.71111%209.82701%209.08444%209.36812%209.54333L6.47479%208.34166L5.33145%2010.325L7.85145%2012.2033C7.75034%2012.4833%207.68034%2012.7711%207.64145%2013.0667C7.60257%2013.3622%207.58312%2013.6772%207.58312%2014.0117C7.58312%2014.315%207.60257%2014.6144%207.64145%2014.91C7.68034%2015.2056%207.74645%2015.4933%207.83979%2015.7733L5.33145%2017.675L6.47479%2019.6583L9.36812%2018.4333C9.81145%2018.8844%2010.2859%2019.2578%2010.7915%2019.5533C11.297%2019.8489%2011.8531%2020.0706%2012.4598%2020.2183L12.8331%2023.3333ZM14.0115%2017.5C14.9837%2017.5%2015.8081%2017.1578%2016.4848%2016.4733C17.1615%2015.7889%2017.5037%2014.9644%2017.5115%2014C17.5192%2013.0356%2017.1809%2012.2111%2016.4965%2011.5267C15.812%2010.8422%2014.9837%2010.5%2014.0115%2010.5C13.0315%2010.5%2012.2031%2010.8422%2011.5265%2011.5267C10.8498%2012.2111%2010.5115%2013.0356%2010.5115%2014C10.5115%2014.9644%2010.8498%2015.7889%2011.5265%2016.4733C12.2031%2017.1578%2013.0315%2017.5%2014.0115%2017.5Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--pending {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7.24424%2015.4596C7.64876%2015.055%207.85102%2014.5685%207.85102%2014C7.85102%2013.4315%207.65422%2012.9504%207.26063%2012.5568C6.86705%2012.1633%206.38053%2011.961%205.80108%2011.9501C5.22164%2011.9391%204.74058%2012.1359%204.35793%2012.5405C3.97528%2012.945%203.77302%2013.4315%203.75115%2014C3.72929%2014.5685%203.92608%2015.055%204.34153%2015.4596C4.75698%2015.8641%205.2435%2016.0609%205.80108%2016.0499C6.35866%2016.039%206.84518%2015.8422%207.26063%2015.4596H7.24424ZM15.444%2015.4596C15.8485%2015.066%2016.0507%2014.5849%2016.0507%2014.0164C16.0507%2013.4479%2015.8539%2012.9614%2015.4604%2012.5568C15.0668%2012.1523%2014.5803%2011.9501%2014.0008%2011.9501C13.4214%2011.9501%2012.9348%2012.1469%2012.5413%2012.5405C12.1477%2012.934%2011.9509%2013.4206%2011.9509%2014C11.9509%2014.5794%2012.1477%2015.066%2012.5413%2015.4596C12.9348%2015.8531%2013.4214%2016.0499%2014.0008%2016.0499C14.5803%2016.0499%2015.0668%2015.8531%2015.4604%2015.4596H15.444ZM23.6437%2015.4596C24.0482%2015.066%2024.2505%2014.5849%2024.2505%2014.0164C24.2505%2013.4479%2024.0537%2012.9614%2023.6601%2012.5568C23.2665%2012.1523%2022.78%2011.9501%2022.2005%2011.9501C21.6211%2011.9501%2021.1346%2012.1469%2020.741%2012.5405C20.3474%2012.934%2020.1506%2013.4206%2020.1506%2014C20.1506%2014.5794%2020.3474%2015.066%2020.741%2015.4596C21.1346%2015.8531%2021.6211%2016.0499%2022.2005%2016.0499C22.78%2016.0499%2023.2665%2015.8531%2023.6601%2015.4596H23.6437Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--close-small {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M14.0002%2015.225L8.0852%2021.1517C7.92187%2021.3072%207.71576%2021.3889%207.46687%2021.3967C7.21798%2021.4044%207.01187%2021.3228%206.84853%2021.1517C6.6852%2020.9806%206.60353%2020.7744%206.60353%2020.5333C6.60353%2020.2922%206.68909%2020.0861%206.8602%2019.915L12.7752%2014L6.84853%208.085C6.69298%207.92167%206.61131%207.71556%206.60353%207.46667C6.59576%207.21778%206.67742%207.01167%206.84853%206.84833C7.01965%206.685%207.22576%206.60333%207.46687%206.60333C7.70798%206.60333%207.91409%206.685%208.0852%206.84833L14.0002%2012.775L19.9152%206.86C20.0785%206.69667%2020.2808%206.615%2020.5219%206.615C20.763%206.615%2020.9691%206.69667%2021.1402%206.86C21.3113%207.02333%2021.3969%207.22556%2021.3969%207.46667C21.3969%207.70778%2021.3152%207.91389%2021.1519%208.085L15.2252%2014L21.1402%2019.915C21.3035%2020.0783%2021.3852%2020.2806%2021.3852%2020.5217C21.3852%2020.7628%2021.3035%2020.9689%2021.1402%2021.14C20.9769%2021.3111%2020.7746%2021.3967%2020.5335%2021.3967C20.2924%2021.3967%2020.0863%2021.3111%2019.9152%2021.14L14.0002%2015.225Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--delete {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M8.52833%2023.9167C7.945%2023.9167%207.44722%2023.7106%207.035%2023.2983C6.62278%2022.8861%206.41666%2022.3883%206.41666%2021.805V7H6.125C5.87611%207%205.67%206.91444%205.50666%206.74333C5.34333%206.57222%205.25778%206.36611%205.25%206.125C5.24222%205.88389%205.32778%205.67778%205.50666%205.50667C5.68555%205.33555%205.89166%205.25%206.125%205.25H10.5C10.5%204.96222%2010.6011%204.71722%2010.8033%204.515C11.0056%204.31278%2011.2467%204.21555%2011.5267%204.22333H16.4617C16.7494%204.22333%2016.9944%204.32444%2017.1967%204.52667C17.3989%204.72889%2017.5%204.97%2017.5%205.25H21.875C22.1239%205.25%2022.33%205.33555%2022.4933%205.50667C22.6567%205.67778%2022.7422%205.88389%2022.75%206.125C22.7578%206.36611%2022.6722%206.57222%2022.4933%206.74333C22.3144%206.91444%2022.1083%207%2021.875%207H21.5833V21.805C21.5833%2022.3883%2021.3772%2022.8861%2020.965%2023.2983C20.5528%2023.7106%2020.055%2023.9167%2019.4717%2023.9167H8.52833ZM19.8333%207H8.16666V21.805C8.16666%2021.9061%208.20166%2021.9917%208.27167%2022.0617C8.34167%2022.1317%208.42722%2022.1667%208.52833%2022.1667H19.4717C19.5728%2022.1667%2019.6583%2022.1317%2019.7283%2022.0617C19.7983%2021.9917%2019.8333%2021.9061%2019.8333%2021.805V7ZM12.4717%2019.5767C12.6428%2019.4056%2012.7283%2019.1994%2012.7283%2018.9583V10.2083C12.7283%209.95944%2012.6428%209.75333%2012.4717%209.59C12.3006%209.42667%2012.0906%209.34111%2011.8417%209.33333C11.5928%209.32555%2011.3867%209.41111%2011.2233%209.59C11.06%209.76889%2010.9744%209.975%2010.9667%2010.2083V18.9583C10.9667%2019.2072%2011.0522%2019.4133%2011.2233%2019.5767C11.3944%2019.74%2011.6006%2019.8256%2011.8417%2019.8333C12.0828%2019.8411%2012.2889%2019.7556%2012.46%2019.5767H12.4717ZM16.7767%2019.5767C16.9478%2019.4056%2017.0333%2019.1994%2017.0333%2018.9583V10.2083C17.0333%209.95944%2016.9478%209.75333%2016.7767%209.59C16.6056%209.42667%2016.3994%209.34111%2016.1583%209.33333C15.9172%209.32555%2015.7072%209.41111%2015.5283%209.59C15.3494%209.76889%2015.2678%209.975%2015.2833%2010.2083V18.9583C15.2833%2019.2072%2015.3689%2019.4133%2015.54%2019.5767C15.7111%2019.74%2015.9172%2019.8256%2016.1583%2019.8333C16.3994%2019.8411%2016.6056%2019.7556%2016.7767%2019.5767Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--forward {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M14.945%2014.875L13.3933%2016.4267C13.23%2016.59%2013.1522%2016.7922%2013.16%2017.0333C13.1678%2017.2744%2013.2494%2017.4767%2013.405%2017.64C13.5605%2017.8033%2013.7628%2017.885%2014.0117%2017.885C14.2605%2017.885%2014.4628%2017.8033%2014.6183%2017.64L17.5117%2014.7467C17.7217%2014.5367%2017.8267%2014.2917%2017.8267%2014.0117C17.8267%2013.7317%2017.7217%2013.4867%2017.5117%2013.2767L14.6067%2010.3483C14.4433%2010.1928%2014.2411%2010.115%2014%2010.115C13.7589%2010.115%2013.5567%2010.1928%2013.3933%2010.3483C13.23%2010.5039%2013.1522%2010.71%2013.16%2010.9667C13.1678%2011.2233%2013.2494%2011.4256%2013.405%2011.5733L14.945%2013.125H10.5C10.2511%2013.125%2010.045%2013.2106%209.88166%2013.3817C9.71832%2013.5528%209.63277%2013.7589%209.62499%2014C9.61721%2014.2411%209.70277%2014.4472%209.88166%2014.6183C10.0605%2014.7894%2010.2667%2014.875%2010.5%2014.875H14.945ZM14%2025.0833C12.4678%2025.0833%2011.025%2024.7917%209.67166%2024.2083C8.31832%2023.625%207.14777%2022.8356%206.15999%2021.84C5.17221%2020.8444%204.38277%2019.6739%203.79166%2018.3283C3.20054%2016.9828%202.90888%2015.54%202.91666%2014C2.92443%2012.46%203.2161%2011.0211%203.79166%209.68333C4.36721%208.34556%205.15666%207.17111%206.15999%206.16C7.16332%205.14889%208.33388%204.35945%209.67166%203.79167C11.0094%203.22389%2012.4522%202.93222%2014%202.91667C15.5478%202.90111%2016.9867%203.19278%2018.3167%203.79167C19.6467%204.39056%2020.8211%205.18%2021.84%206.16C22.8589%207.14%2023.6483%208.31445%2024.2083%209.68333C24.7683%2011.0522%2025.06%2012.4911%2025.0833%2014C25.1067%2015.5089%2024.815%2016.9478%2024.2083%2018.3167C23.6017%2019.6856%2022.8122%2020.86%2021.84%2021.84C20.8678%2022.82%2019.6933%2023.6094%2018.3167%2024.2083C16.94%2024.8072%2015.5011%2025.0989%2014%2025.0833ZM14%2023.3333C16.6055%2023.3333%2018.8144%2022.4311%2020.6267%2020.6267C22.4389%2018.8222%2023.3411%2016.6133%2023.3333%2014C23.3255%2011.3867%2022.4233%209.17778%2020.6267%207.37333C18.83%205.56889%2016.6211%204.66667%2014%204.66667C11.3789%204.66667%209.17388%205.56889%207.38499%207.37333C5.5961%209.17778%204.68999%2011.3867%204.66666%2014C4.64332%2016.6133%205.54943%2018.8222%207.38499%2020.6267C9.22054%2022.4311%2011.4255%2023.3333%2014%2023.3333Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--edit {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5.8335%2022.1667H7.3035L19.2502%2010.22L17.7802%208.75L5.8335%2020.6967V22.1667ZM5.1335%2023.9167C4.83794%2023.9167%204.58905%2023.8156%204.38683%2023.6133C4.18461%2023.4111%204.0835%2023.1622%204.0835%2022.8667V20.8367C4.0835%2020.5489%204.13794%2020.2767%204.24683%2020.02C4.35572%2019.7633%204.50739%2019.5378%204.70183%2019.3433L19.4718%204.585C19.6507%204.42166%2019.8452%204.29722%2020.0552%204.21166C20.2652%204.12611%2020.4907%204.08333%2020.7318%204.08333C20.9729%204.08333%2021.1985%204.12611%2021.4085%204.21166C21.6185%204.29722%2021.8129%204.42944%2021.9918%204.60833L23.4152%206.055C23.5941%206.21833%2023.7224%206.40888%2023.8002%206.62666C23.8779%206.84444%2023.9168%207.06611%2023.9168%207.29166C23.9168%207.525%2023.8779%207.75055%2023.8002%207.96833C23.7224%208.18611%2023.5941%208.38055%2023.4152%208.55166L8.64516%2023.2983C8.45072%2023.4928%208.22516%2023.6444%207.9685%2023.7533C7.71183%2023.8622%207.4435%2023.9167%207.1635%2023.9167H5.1335ZM18.5035%209.50833L17.7802%208.75L19.2502%2010.22L18.5035%209.49666V9.50833Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--dropdown {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M4.41064%2010.035L14%2017.9651L23.5894%2010.035%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--close {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M14.0004%2015.5567L6.48248%2023.0894C6.27488%2023.2872%206.01291%2023.391%205.69657%2023.4008C5.38024%2023.4107%205.11827%2023.3069%204.91067%2023.0894C4.70308%2022.872%204.59928%2022.61%204.59928%2022.3035C4.59928%2021.9971%204.70802%2021.7351%204.9255%2021.5176L12.4435%2013.9997L4.91067%206.48171C4.71296%206.27411%204.60916%206.01215%204.59928%205.69581C4.58939%205.37947%204.69319%205.1175%204.91067%204.90991C5.12815%204.70231%205.39012%204.59851%205.69657%204.59851C6.00303%204.59851%206.26499%204.70231%206.48248%204.90991L14.0004%2012.4427L21.5184%204.92473C21.726%204.71714%2021.983%204.61334%2022.2895%204.61334C22.5959%204.61334%2022.8579%204.71714%2023.0754%204.92473C23.2929%205.13233%2023.4016%205.38936%2023.4016%205.69581C23.4016%206.00226%2023.2978%206.26423%2023.0902%206.48171L15.5574%2013.9997L23.0754%2021.5176C23.283%2021.7252%2023.3868%2021.9823%2023.3868%2022.2887C23.3868%2022.5952%2023.283%2022.8571%2023.0754%2023.0746C22.8678%2023.2921%2022.6108%2023.4008%2022.3043%2023.4008C21.9979%2023.4008%2021.7359%2023.2921%2021.5184%2023.0746L14.0004%2015.5567Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--article {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M6.19516%2023.9167C5.60405%2023.9167%205.10627%2023.7144%204.70183%2023.31C4.29739%2022.9056%204.09127%2022.4039%204.0835%2021.805V6.19499C4.0835%205.60388%204.28572%205.10611%204.69016%204.70166C5.09461%204.29722%205.59627%204.09111%206.19516%204.08333H21.8052C22.3963%204.08333%2022.8941%204.28555%2023.2985%204.68999C23.7029%205.09444%2023.9091%205.59611%2023.9168%206.19499V21.805C23.9168%2022.3961%2023.7146%2022.8939%2023.3102%2023.2983C22.9057%2023.7028%2022.4041%2023.9089%2021.8052%2023.9167H6.19516ZM6.19516%2022.1667H21.8052C21.8985%2022.1667%2021.9802%2022.1278%2022.0502%2022.05C22.1202%2021.9722%2022.1591%2021.8906%2022.1668%2021.805V6.19499C22.1668%206.10166%2022.1279%206.01999%2022.0502%205.94999C21.9724%205.87999%2021.8907%205.84111%2021.8052%205.83333H6.19516C6.10183%205.83333%206.02016%205.87222%205.95016%205.94999C5.88016%206.02777%205.84127%206.10944%205.8335%206.19499V21.805C5.8335%2021.8983%205.87239%2021.98%205.95016%2022.05C6.02794%2022.12%206.10961%2022.1589%206.19516%2022.1667ZM5.8335%205.83333C5.8335%205.83333%205.8335%205.86833%205.8335%205.93833C5.8335%206.00833%205.8335%206.09388%205.8335%206.19499C5.8335%206.08611%205.8335%206.00055%205.8335%205.93833C5.8335%205.87611%205.8335%205.84111%205.8335%205.83333ZM9.3335%2019.5417H15.1668C15.4157%2019.5417%2015.6218%2019.4561%2015.7852%2019.285C15.9485%2019.1139%2016.0341%2018.9078%2016.0418%2018.6667C16.0496%2018.4256%2015.9641%2018.2194%2015.7852%2018.0483C15.6063%2017.8772%2015.4002%2017.7917%2015.1668%2017.7917H9.3335C9.08461%2017.7917%208.8785%2017.8772%208.71516%2018.0483C8.55183%2018.2194%208.46627%2018.4256%208.4585%2018.6667C8.45072%2018.9078%208.53627%2019.1139%208.71516%2019.285C8.89405%2019.4561%209.10016%2019.5417%209.3335%2019.5417ZM9.3335%2014.875H18.6668C18.9157%2014.875%2019.1218%2014.7894%2019.2852%2014.6183C19.4485%2014.4472%2019.5341%2014.2411%2019.5418%2014C19.5496%2013.7589%2019.4641%2013.5528%2019.2852%2013.3817C19.1063%2013.2106%2018.9002%2013.125%2018.6668%2013.125H9.3335C9.08461%2013.125%208.8785%2013.2106%208.71516%2013.3817C8.55183%2013.5528%208.46627%2013.7589%208.4585%2014C8.45072%2014.2411%208.53627%2014.4472%208.71516%2014.6183C8.89405%2014.7894%209.10016%2014.875%209.3335%2014.875ZM9.3335%2010.2083H18.6668C18.9157%2010.2083%2019.1218%2010.1228%2019.2852%209.95166C19.4485%209.78055%2019.5341%209.57444%2019.5418%209.33333C19.5496%209.09222%2019.4641%208.88611%2019.2852%208.71499C19.1063%208.54388%2018.9002%208.45833%2018.6668%208.45833H9.3335C9.08461%208.45833%208.8785%208.54388%208.71516%208.71499C8.55183%208.88611%208.46627%209.09222%208.4585%209.33333C8.45072%209.57444%208.53627%209.78055%208.71516%209.95166C8.89405%2010.1228%209.10016%2010.2083%209.3335%2010.2083Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--upload {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7.36167%2022.75C6.77056%2022.75%206.27278%2022.5478%205.86833%2022.1433C5.46389%2021.7389%205.25778%2021.2372%205.25%2020.6383V18.3517C5.25%2018.1028%205.33556%2017.8967%205.50667%2017.7333C5.67778%2017.57%205.88389%2017.4844%206.125%2017.4767C6.36611%2017.4689%206.57222%2017.5544%206.74333%2017.7333C6.91444%2017.9122%207%2018.1183%207%2018.3517V20.6383C7%2020.7317%207.03889%2020.8133%207.11667%2020.8833C7.19444%2020.9533%207.27611%2020.9922%207.36167%2021H20.6383C20.7317%2021%2020.8133%2020.9611%2020.8833%2020.8833C20.9533%2020.8056%2020.9922%2020.7239%2021%2020.6383V18.3517C21%2018.1028%2021.0856%2017.8967%2021.2567%2017.7333C21.4278%2017.57%2021.6339%2017.4844%2021.875%2017.4767C22.1161%2017.4689%2022.3222%2017.5544%2022.4933%2017.7333C22.6644%2017.9122%2022.75%2018.1183%2022.75%2018.3517V20.6383C22.75%2021.2294%2022.5478%2021.7272%2022.1433%2022.1317C21.7389%2022.5361%2021.2372%2022.7422%2020.6383%2022.75H7.36167ZM13.125%208.62167L10.885%2010.8617C10.7061%2011.0328%2010.5%2011.1183%2010.2667%2011.1183C10.0333%2011.1183%209.82333%2011.0289%209.63667%2010.85C9.46556%2010.6633%209.37611%2010.4572%209.36833%2010.2317C9.36056%2010.0061%209.45%209.8%209.63667%209.61333L13.265%205.985C13.3739%205.87611%2013.4906%205.79833%2013.615%205.75167C13.7394%205.705%2013.8678%205.68555%2014%205.69333C14.1322%205.70111%2014.2644%205.72444%2014.3967%205.76333C14.5289%205.80222%2014.6456%205.88%2014.7467%205.99667L18.375%209.625C18.5461%209.79611%2018.6317%209.99833%2018.6317%2010.2317C18.6317%2010.465%2018.5422%2010.6711%2018.3633%2010.85C18.1844%2011.0289%2017.9783%2011.1222%2017.745%2011.13C17.5117%2011.1378%2017.3017%2011.0483%2017.115%2010.8617L14.875%208.62167V17.5467C14.875%2017.7956%2014.7894%2018.0017%2014.6183%2018.165C14.4472%2018.3283%2014.2411%2018.4139%2014%2018.4217C13.7589%2018.4294%2013.5528%2018.3439%2013.3817%2018.165C13.2106%2017.9861%2013.125%2017.78%2013.125%2017.5467V8.62167Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--search {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M11.1068%2018.2233C9.11569%2018.2233%207.42791%2017.5311%206.04346%2016.1467C4.65902%2014.7622%203.9668%2013.0744%203.9668%2011.0833C3.9668%209.09222%204.65902%207.40444%206.04346%206.02C7.42791%204.63555%209.11569%203.94333%2011.1068%203.94333C13.0979%203.94333%2014.7857%204.63555%2016.1701%206.02C17.5546%207.40444%2018.2429%209.09222%2018.2351%2011.0833C18.2351%2011.9156%2018.0951%2012.7128%2017.8151%2013.475C17.5351%2014.2372%2017.1618%2014.8983%2016.6951%2015.4583L23.4151%2022.1667C23.5785%2022.33%2023.6601%2022.5322%2023.6601%2022.7733C23.6601%2023.0144%2023.5785%2023.2206%2023.4151%2023.3917C23.2518%2023.5628%2023.0457%2023.6483%2022.7968%2023.6483C22.5479%2023.6483%2022.3418%2023.5628%2022.1785%2023.3917L15.4701%2016.6833C14.8868%2017.1656%2014.2179%2017.5428%2013.4635%2017.815C12.709%2018.0872%2011.9235%2018.2233%2011.1068%2018.2233ZM11.1068%2016.4733C12.6079%2016.4733%2013.8796%2015.9522%2014.9218%2014.91C15.964%2013.8678%2016.4851%2012.5922%2016.4851%2011.0833C16.4851%209.57444%2015.964%208.30277%2014.9218%207.26833C13.8796%206.23388%2012.6079%205.70888%2011.1068%205.69333C9.60569%205.67777%208.33402%206.20277%207.2918%207.26833C6.24957%208.33388%205.72457%209.60555%205.7168%2011.0833C5.70902%2012.5611%206.23013%2013.8328%207.28013%2014.8983C8.33013%2015.9639%209.6018%2016.485%2011.0951%2016.4617L11.1068%2016.4733Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--share {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M19.6115%2025.0833C18.7404%2025.0833%2017.9976%2024.7761%2017.3832%2024.1617C16.7687%2023.5472%2016.4654%2022.8044%2016.4732%2021.9333C16.4732%2021.8167%2016.5121%2021.5328%2016.5898%2021.0817L8.29484%2016.205C8.01484%2016.5006%207.68039%2016.73%207.2915%2016.8933C6.90261%2017.0567%206.4865%2017.1383%206.04317%2017.1383C5.17206%2017.1383%204.43317%2016.8311%203.8265%2016.2167C3.21984%2015.6022%202.9165%2014.8633%202.9165%2014C2.9165%2013.1367%203.21984%2012.3978%203.8265%2011.7833C4.43317%2011.1689%205.17206%2010.8617%206.04317%2010.8617C6.4865%2010.8617%206.90261%2010.9433%207.2915%2011.1067C7.68039%2011.27%208.01484%2011.4994%208.29484%2011.795L16.5898%206.91833C16.5432%206.77833%2016.5121%206.63833%2016.4965%206.49833C16.4809%206.35833%2016.4732%206.21055%2016.4732%206.055C16.4732%205.18389%2016.7804%204.44111%2017.3948%203.82666C18.0093%203.21222%2018.7482%202.90889%2019.6115%202.91666C20.4748%202.92444%2021.2176%203.23166%2021.8398%203.83833C22.4621%204.445%2022.7654%205.18389%2022.7498%206.055C22.7343%206.92611%2022.4271%207.66889%2021.8282%208.28333C21.2293%208.89778%2020.4904%209.20111%2019.6115%209.19333C19.1682%209.19333%2018.7559%209.10778%2018.3748%208.93666C17.9937%208.76555%2017.6593%208.53611%2017.3715%208.24833L9.0765%2013.1367C9.12317%2013.2767%209.15428%2013.4167%209.16984%2013.5567C9.18539%2013.6967%209.19317%2013.8444%209.19317%2014C9.19317%2014.1556%209.18539%2014.3033%209.16984%2014.4433C9.15428%2014.5833%209.12317%2014.7233%209.0765%2014.8633L17.3715%2019.7517C17.6515%2019.4561%2017.9821%2019.2267%2018.3632%2019.0633C18.7443%2018.9%2019.1565%2018.8144%2019.5998%2018.8067C20.4709%2018.8067%2021.2137%2019.1139%2021.8282%2019.7283C22.4426%2020.3428%2022.7498%2021.0856%2022.7498%2021.9567C22.7498%2022.8278%2022.4426%2023.5706%2021.8282%2024.185C21.2137%2024.7994%2020.4748%2025.0989%2019.6115%2025.0833ZM19.6115%2023.3333C20.0082%2023.3333%2020.3387%2023.2011%2020.6032%2022.9367C20.8676%2022.6722%2020.9998%2022.3417%2020.9998%2021.945C20.9998%2021.5483%2020.8676%2021.2178%2020.6032%2020.9533C20.3387%2020.6889%2020.0082%2020.5567%2019.6115%2020.5567C19.2148%2020.5567%2018.8843%2020.6889%2018.6198%2020.9533C18.3554%2021.2178%2018.2232%2021.5483%2018.2232%2021.945C18.2232%2022.3417%2018.3554%2022.6722%2018.6198%2022.9367C18.8843%2023.2011%2019.2148%2023.3333%2019.6115%2023.3333ZM6.04317%2015.3883C6.43984%2015.3883%206.77428%2015.2522%207.0465%2014.98C7.31873%2014.7078%207.45095%2014.3811%207.44317%2014C7.43539%2013.6189%207.30317%2013.2883%207.0465%2013.0083C6.78984%2012.7283%206.45539%2012.5961%206.04317%2012.6117C5.65428%2012.6117%205.32762%2012.7478%205.06317%2013.02C4.79873%2013.2922%204.6665%2013.6189%204.6665%2014C4.6665%2014.3811%204.79873%2014.7117%205.06317%2014.9917C5.32762%2015.2717%205.65428%2015.4078%206.04317%2015.4V15.3883ZM20.5915%207.04666C20.8637%206.78222%2020.9998%206.45166%2020.9998%206.055C20.9998%205.65833%2020.8676%205.32778%2020.6032%205.06333C20.3387%204.79889%2020.0082%204.66666%2019.6115%204.66666C19.2148%204.66666%2018.8843%204.79889%2018.6198%205.06333C18.3554%205.32778%2018.2232%205.65833%2018.2232%206.055C18.2232%206.45166%2018.3593%206.78222%2018.6315%207.04666C18.9037%207.31111%2019.2343%207.44333%2019.6232%207.44333C20.0121%207.44333%2020.3426%207.31111%2020.6148%207.04666H20.5915Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-icon--test {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M14%2025.0833C12.4678%2025.0833%2011.0289%2024.7917%209.68332%2024.2083C8.33777%2023.625%207.16332%2022.8356%206.15999%2021.84C5.15666%2020.8444%204.36721%2019.67%203.79166%2018.3167C3.2161%2016.9633%202.92443%2015.5244%202.91666%2014C2.90888%2012.4756%203.20054%2011.0367%203.79166%209.68334C4.38277%208.33001%205.17221%207.15556%206.15999%206.16001C7.14777%205.16445%208.32221%204.37501%209.68332%203.79167C11.0444%203.20834%2012.4833%202.91667%2014%202.91667C14.9722%202.91667%2015.9133%203.04112%2016.8233%203.29C17.7333%203.53889%2018.6044%203.89667%2019.4367%204.36334C19.6622%204.48778%2019.81%204.66667%2019.88%204.9C19.95%205.13334%2019.9111%205.35501%2019.7633%205.56501C19.6155%205.775%2019.4133%205.90334%2019.1567%205.95C18.9%205.99667%2018.6628%205.95778%2018.445%205.83334C17.7605%205.45223%2017.0411%205.16056%2016.2867%204.95834C15.5322%204.75612%2014.77%204.65889%2014%204.66667C11.4178%204.66667%209.21666%205.57667%207.39666%207.39667C5.57666%209.21667%204.66666%2011.4178%204.66666%2014C4.66666%2016.5822%205.57666%2018.7833%207.39666%2020.6033C9.21666%2022.4233%2011.4178%2023.3333%2014%2023.3333C16.5822%2023.3333%2018.7833%2022.4233%2020.6033%2020.6033C22.4233%2018.7833%2023.3333%2016.5822%2023.3333%2014C23.3333%2013.7744%2023.3255%2013.5567%2023.31%2013.3467C23.2944%2013.1367%2023.2633%2012.9189%2023.2167%2012.6933C23.1778%2012.4444%2023.2205%2012.2072%2023.345%2011.9817C23.4694%2011.7561%2023.6561%2011.6083%2023.905%2011.5383C24.1383%2011.4683%2024.3561%2011.4956%2024.5583%2011.62C24.7605%2011.7444%2024.8811%2011.9272%2024.92%2012.1683C24.9744%2012.4639%2025.0133%2012.7633%2025.0367%2013.0667C25.06%2013.37%2025.0755%2013.6811%2025.0833%2014C25.0833%2015.5322%2024.7917%2016.9711%2024.2083%2018.3167C23.625%2019.6622%2022.8355%2020.8367%2021.84%2021.84C20.8444%2022.8433%2019.67%2023.6328%2018.3167%2024.2083C16.9633%2024.7839%2015.5244%2025.0756%2014%2025.0833ZM12.3433%2016.5083L23.24%205.60001C23.4033%205.43667%2023.6017%205.35112%2023.835%205.34334C24.0683%205.33556%2024.2783%205.42112%2024.465%205.60001C24.6361%205.77112%2024.7217%205.97723%2024.7217%206.21834C24.7217%206.45945%2024.6361%206.66167%2024.465%206.825L13.0783%2018.2233C12.8683%2018.4333%2012.6233%2018.5383%2012.3433%2018.5383C12.0633%2018.5383%2011.8183%2018.4333%2011.6083%2018.2233L8.39999%2015.0267C8.24443%2014.8633%208.16277%2014.6572%208.15499%2014.4083C8.14721%2014.1594%208.22888%2013.9533%208.39999%2013.79C8.5711%2013.6267%208.77721%2013.5411%209.01832%2013.5333C9.25943%2013.5256%209.46554%2013.6111%209.63666%2013.79L12.3433%2016.4967V16.5083Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+
+/* Пункт меню
+Модификаторы: --default, --regular, --hover, --pressed, --mini.
+<button class="polar-menu-button polar-menu-button--default polar-menu-button--regular" type="button">
+  <span class="polar-menu-button__icon polar-icon polar-icon--account" aria-hidden="true"></span>
+  <span class="polar-menu-button__label">Аккаунт</span>
+</button>
+*/
+.polar-menu-button {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--polar-radius-medium);
+  padding: var(--polar-space-2) var(--polar-space-4) var(--polar-space-2) var(--polar-space-2);
+  border-radius: var(--polar-radius-mini);
+  background-color: var(--polar-bg-surface-secondary);
+  appearance: none;
+  border: 0;
+  margin: 0;
+}
+
+.polar-menu-button--mini {
+  padding: var(--polar-space-1) var(--polar-space-4) var(--polar-space-1) var(--polar-space-2);
+}
+
+:is(.polar-menu-button--hover, .polar-menu-button:where(:hover:not(:active))),
+:is(.polar-menu-button--pressed, .polar-menu-button:active) {
+  background-color: var(--polar-bg-menu-pressed);
+}
+
+.polar-menu-button__icon {
+  flex-shrink: 0;
+}
+
+.polar-menu-button__label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-elements-icon-default);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-menu-button--mini .polar-menu-button__label {
+  font-family: var(--polar-type-p2-family);
+  font-weight: var(--polar-type-p2-weight);
+  font-size: var(--polar-type-p2-size);
+  line-height: var(--polar-type-p2-line);
+  letter-spacing: var(--polar-type-p2-tracking);
+}
+
+
+/* Запись дневника
+Модификаторы: --closed, --full.
+<div class="polar-diary-entry polar-diary-entry--closed">
+  <div class="polar-diary-entry__heading">
+    <span class="polar-diary-entry__heading-date">02.11.2026</span>
+    <div class="polar-diary-entry__heading-actions">
+      <span class="polar-diary-entry__delete polar-icon polar-icon--delete" aria-hidden="true"></span>
+      <span class="polar-diary-entry__edit polar-icon polar-icon--edit" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="polar-diary-entry__body">
+    <div class="polar-diary-entry__body-metrics">
+      <div class="polar-diary-entry__body-metrics-mood">
+        <span class="polar-diary-entry__body-metrics-mood-label">Настроение</span>
+        <span class="polar-diary-entry__body-metrics-mood-value">9/10</span>
+      </div>
+      <div class="polar-diary-entry__body-metrics-energy">
+        <span class="polar-diary-entry__body-metrics-energy-label">Энергия</span>
+        <span class="polar-diary-entry__body-metrics-energy-value">5/10</span>
+      </div>
+      <div class="polar-diary-entry__body-metrics-anxiety">
+        <span class="polar-diary-entry__body-metrics-anxiety-label">Тревога</span>
+        <span class="polar-diary-entry__body-metrics-anxiety-value">3/10</span>
+      </div>
+      <div class="polar-diary-entry__body-metrics-sleep">
+        <span class="polar-diary-entry__body-metrics-sleep-label">Сон</span>
+        <span class="polar-diary-entry__body-metrics-sleep-value">8ч</span>
+      </div>
+    </div>
+    <div class="polar-diary-entry__body-excerpt">
+      <span class="polar-diary-entry__body-excerpt-description">В принципе, сегодня все хорошо... Я сделала все домашние дела, но немного устала.</span>
+    </div>
+  </div>
+</div>
+*/
+.polar-diary-entry {
+  box-sizing: border-box;
+  position: relative;
+  width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--polar-space-6);
+  padding: var(--polar-space-6);
+  overflow: hidden;
+  border-radius: var(--polar-radius);
+  background-color: var(--polar-bg-surface-secondary);
+  box-shadow: 3px 3px 9px 0px rgb(0 0 0 / 6%);
+}
+
+.polar-diary-entry__heading {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-diary-entry__heading-date {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-secondary);
+  font-family: var(--polar-type-p2-family);
+  font-weight: var(--polar-type-p2-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p2-size);
+  line-height: var(--polar-type-p2-line);
+  letter-spacing: var(--polar-type-p2-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-diary-entry__heading-actions {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--polar-space-4);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-diary-entry__delete {
+  flex-shrink: 0;
+  background-color: var(--polar-elements-border-warning);
+}
+
+.polar-diary-entry__edit {
+  flex-shrink: 0;
+}
+
+.polar-diary-entry__body {
+  box-sizing: border-box;
+  position: relative;
+  width: 342px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--polar-space-3);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-diary-entry--full .polar-diary-entry__body {
+  height: 148px;
+}
+
+.polar-diary-entry__body-metrics {
+  box-sizing: border-box;
+  position: relative;
+  width: 341px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-diary-entry__body-metrics-mood {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--polar-space-2);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-diary-entry__body-metrics-mood-label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-secondary);
+  font-family: var(--polar-type-p2-family);
+  font-weight: var(--polar-type-p2-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p2-size);
+  line-height: var(--polar-type-p2-line);
+  letter-spacing: var(--polar-type-p2-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-diary-entry__body-metrics-mood-value {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-diary-entry__body-metrics-energy {
+  box-sizing: border-box;
+  position: relative;
+  width: 90px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--polar-space-2);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-diary-entry__body-metrics-energy-label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-secondary);
+  font-family: var(--polar-type-p2-family);
+  font-weight: var(--polar-type-p2-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p2-size);
+  line-height: var(--polar-type-p2-line);
+  letter-spacing: var(--polar-type-p2-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-diary-entry__body-metrics-energy-value {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-diary-entry__body-metrics-anxiety {
+  box-sizing: border-box;
+  position: relative;
+  width: 90px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--polar-space-2);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-diary-entry__body-metrics-anxiety-label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-secondary);
+  font-family: var(--polar-type-p2-family);
+  font-weight: var(--polar-type-p2-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p2-size);
+  line-height: var(--polar-type-p2-line);
+  letter-spacing: var(--polar-type-p2-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-diary-entry__body-metrics-anxiety-value {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-diary-entry__body-metrics-sleep {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--polar-space-2);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-diary-entry__body-metrics-sleep-label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-secondary);
+  font-family: var(--polar-type-p2-family);
+  font-weight: var(--polar-type-p2-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p2-size);
+  line-height: var(--polar-type-p2-line);
+  letter-spacing: var(--polar-type-p2-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-diary-entry__body-metrics-sleep-value {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-diary-entry__body-excerpt {
+  box-sizing: border-box;
+  position: relative;
+  width: 338px;
+  overflow: hidden;
+}
+
+.polar-diary-entry--full .polar-diary-entry__body-excerpt {
+  width: 100%;
+  flex: 1 1 0px;
+  min-height: 0;
+}
+
+.polar-diary-entry--closed .polar-diary-entry__body-excerpt {
+  height: 23px;
+}
+
+.polar-diary-entry__body-excerpt-description {
+  box-sizing: border-box;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 338px;
+  height: 69px;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+}
+
+.polar-diary-entry--full .polar-diary-entry__body-excerpt-description {
+  height: 77px;
+}
+
+
+/* Меню профиля
+Модификаторы: --default, --mobile.
+<nav class="polar-profile-menu polar-profile-menu--default">
+  <div class="polar-profile-menu__profile">
+    <div class="polar-profile-menu__profile-avatar"></div>
+    <div class="polar-profile-menu__profile-identity">
+      <span class="polar-profile-menu__profile-identity-name">Екатерина</span>
+      <span class="polar-profile-menu__profile-identity-email">example@gmail.com</span>
+    </div>
+  </div>
+  <div class="polar-profile-menu__items">
+    <button class="polar-profile-menu__items-account polar-menu-button polar-menu-button--pressed polar-menu-button--regular" type="button">
+      <span class="polar-menu-button__icon polar-icon polar-icon--account" aria-hidden="true"></span>
+      <span class="polar-menu-button__label">Аккаунт</span>
+    </button>
+    <button class="polar-profile-menu__items-tracker polar-menu-button polar-menu-button--default polar-menu-button--regular" type="button">
+      <span class="polar-menu-button__icon polar-icon polar-icon--note" aria-hidden="true"></span>
+      <span class="polar-menu-button__label">Трекер</span>
+    </button>
+    <button class="polar-profile-menu__items-articles polar-menu-button polar-menu-button--default polar-menu-button--regular" type="button">
+      <span class="polar-menu-button__icon polar-icon polar-icon--article" aria-hidden="true"></span>
+      <span class="polar-menu-button__label">Публикации</span>
+    </button>
+  </div>
+</nav>
+*/
+.polar-profile-menu {
+  box-sizing: border-box;
+  position: relative;
+  width: 285px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--polar-space-6);
+  border-radius: var(--polar-radius);
+  background-color: var(--polar-bg-surface-secondary);
+  box-shadow: 3px 3px 9px 0px rgb(0 0 0 / 6%);
+}
+
+.polar-profile-menu--mobile {
+  width: min(390px, 100%);
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--polar-space-2);
+  padding: var(--polar-space-2) clamp(var(--polar-space-2), 4%, var(--polar-space-5));
+  min-height: 74px;
+}
+
+.polar-profile-menu--default {
+  gap: var(--polar-space-6);
+}
+
+.polar-profile-menu__profile {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--polar-space-3);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-profile-menu__profile-avatar {
+  box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2247%22%20height%3D%2247%22%20viewBox%3D%220%200%2047%2047%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ccircle%20cx%3D%2223.2474%22%20cy%3D%2223.2474%22%20r%3D%2223.2474%22%20fill%3D%22%23F0F0F0%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+  background-color: var(--polar-bg-grey);
+  display: block;
+}
+
+.polar-profile-menu--mobile .polar-profile-menu__profile-identity {
+  display: none;
+}
+
+.polar-profile-menu__profile-identity {
+  box-sizing: border-box;
+  position: relative;
+  width: 149px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--polar-space-0);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-profile-menu--mobile .polar-profile-menu__profile-identity-name {
+  display: none;
+}
+
+.polar-profile-menu__profile-identity-name {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+}
+
+.polar-profile-menu--mobile .polar-profile-menu__profile-identity-email {
+  display: none;
+}
+
+.polar-profile-menu__profile-identity-email {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--polar-text-secondary);
+  font-family: var(--polar-type-p2-family);
+  font-weight: var(--polar-type-p2-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p2-size);
+  line-height: var(--polar-type-p2-line);
+  letter-spacing: var(--polar-type-p2-tracking);
+  text-align: left;
+}
+
+.polar-profile-menu__items {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--polar-space-3);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-profile-menu--mobile .polar-profile-menu__items {
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(var(--polar-space-1), 3vw, var(--polar-space-4));
+}
+
+.polar-profile-menu__items > .polar-menu-button {
+  width: 100%;
+}
+
+.polar-profile-menu--mobile .polar-profile-menu__items > .polar-menu-button {
+  width: 50px;
+  height: 50px;
+  flex: 0 0 50px;
+  justify-content: center;
+  padding: var(--polar-space-2);
+}
+
+.polar-profile-menu--mobile .polar-menu-button__icon {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+}
+
+/* Mobile tabs use icons only; keep accessible names from the labels. */
+.polar-profile-menu--mobile .polar-menu-button__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Диалог
+Модификаторы: --default, --mobile.
+<section class="polar-modal polar-modal--default">
+  <span class="polar-modal__title">Изменения сохранены.</span>
+  <span class="polar-modal__message">Мы отправили письмо тому, чей адрес вы указали как адрес близкого в профиле.</span>
+  <div class="polar-modal__actions">
+    <button class="polar-modal__primary-action polar-button polar-button--primary polar-button--medium polar-button--default" type="button">
+      <span class="polar-button__label">Понятно</span>
+    </button>
+    <button class="polar-modal__secondary-action polar-button polar-button--secondary polar-button--medium polar-button--default" type="button">
+      <span class="polar-button__label">Отменить</span>
+    </button>
+  </div>
+  <span class="polar-modal__close polar-icon polar-icon--close" aria-hidden="true"></span>
+</section>
+*/
+.polar-modal {
+  box-sizing: border-box;
+  position: relative;
+  width: 590px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--polar-space-4);
+  padding: var(--polar-space-16);
+  border-radius: var(--polar-radius);
+  background-color: var(--polar-bg-surface-primary);
+}
+
+.polar-modal--mobile {
+  width: 390px;
+  padding: var(--polar-space-6) var(--polar-space-5);
+}
+
+.polar-modal__title {
+  box-sizing: border-box;
+  width: 440px;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-h2-family);
+  font-weight: var(--polar-type-h2-weight);
+  font-style: normal;
+  font-size: var(--polar-type-h2-size);
+  line-height: var(--polar-type-h2-line);
+  letter-spacing: var(--polar-type-h2-tracking);
+  text-align: left;
+}
+
+.polar-modal--mobile .polar-modal__title {
+  width: 100%;
+  font-family: var(--polar-type-h3-family);
+  font-weight: var(--polar-type-h3-weight);
+  font-size: var(--polar-type-h3-size);
+  line-height: var(--polar-type-h3-line);
+  letter-spacing: var(--polar-type-h3-tracking);
+}
+
+.polar-modal__message {
+  box-sizing: border-box;
+  width: 440px;
+  color: var(--polar-text-secondary);
+  font-family: var(--polar-type-p2-family);
+  font-weight: var(--polar-type-p2-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p2-size);
+  line-height: var(--polar-type-p2-line);
+  letter-spacing: var(--polar-type-p2-tracking);
+  text-align: left;
+}
+
+.polar-modal--mobile .polar-modal__message {
+  width: 100%;
+}
+
+.polar-modal__actions {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--polar-space-3);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-modal__close {
+  position: absolute;
+  left: 532px;
+  top: 30px;
+}
+
+.polar-modal--mobile .polar-modal__close {
+  left: 338px;
+  top: 24px;
+}
+
+
+/* Флажок
+Модификаторы: --default, --checked.
+<button class="polar-checkbox polar-checkbox--default" type="button" role="checkbox" aria-checked="false" aria-label="Выбор"></button>
+
+<button class="polar-checkbox polar-checkbox--checked" type="button" role="checkbox" aria-checked="true" aria-label="Выбор">
+  <span class="polar-checkbox__checkmark"></span>
+</button>
+*/
+.polar-checkbox {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border-radius: 2px;
+  background-color: transparent;
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: inline-block;
+}
+
+.polar-checkbox--checked {
+  background-color: var(--polar-bg-primary);
+  position: relative;
+}
+
+.polar-checkbox--default {
+  box-shadow: inset 0 0 0 1px var(--polar-elements-icon-default);
+}
+
+.polar-checkbox--default .polar-checkbox__checkmark {
+  display: none;
+}
+
+.polar-checkbox__checkmark {
+  box-sizing: border-box;
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  width: 11px;
+  height: 9px;
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2213%22%20height%3D%2211%22%20viewBox%3D%220%200%2013%2011%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0.75%205.75883L5.23145%209.71312L11.5583%200.750061%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%23FFFDFC%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+  background-color: var(--polar-elements-icon-inverse);
+  display: block;
+}
+
+
+/* Шапка
+Модификаторы: --default, --mobile.
+<header class="polar-header polar-header--default">
+  <div class="polar-header__logo"></div>
+  <div class="polar-header__navigation">
+    <div class="polar-header__navigation-about">
+      <span class="polar-header__navigation-about-label">О нас</span>
+    </div>
+    <div class="polar-header__navigation-tests">
+      <span class="polar-header__navigation-tests-label">Опросники</span>
+    </div>
+    <div class="polar-header__navigation-articles">
+      <span class="polar-header__navigation-articles-label">Публикации</span>
+    </div>
+    <div class="polar-header__navigation-tracker">
+      <span class="polar-header__navigation-tracker-label">Трекер состояния</span>
+    </div>
+  </div>
+  <button class="polar-header__action polar-button polar-button--secondary polar-button--big polar-button--default" type="button">
+    <span class="polar-button__label">Личный кабинет</span>
+  </button>
+</header>
+
+<header class="polar-header polar-header--mobile">
+  <div class="polar-header__logo"></div>
+  <div class="polar-header__menu-toggle">
+    <div class="polar-header__menu-toggle-glyph"></div>
+  </div>
+</header>
+*/
+.polar-header {
+  box-sizing: border-box;
+  position: relative;
+  width: 1440px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--polar-space-10) var(--polar-space-25) var(--polar-space-3);
+  background-color: var(--polar-bg-surface-primary);
+}
+
+.polar-header--mobile {
+  width: 430px;
+  padding: var(--polar-space-6) var(--polar-space-5) var(--polar-space-3);
+  height: 98px;
+}
+
+.polar-header__logo {
+  box-sizing: border-box;
+  width: 73px;
+  height: 52px;
+  flex-shrink: 0;
+  background: url("data:image/svg+xml,%3Csvg%20width%3D%2274%22%20height%3D%2253%22%20viewBox%3D%220%200%2074%2053%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M70.8012%2023.0463L73.0404%2029.4564L7.14842%2052.4745L4.90918%2046.0645L70.8012%2023.0463Z%22%20fill%3D%22%23FEA24D%22%2F%3E%3Cpath%20d%3D%22M33.3067%2018.5993C30.3337%2013.4499%2023.7487%2011.6856%2018.5993%2014.6585C13.4499%2017.6315%2011.6855%2024.2164%2014.6585%2029.3658C17.6316%2034.5151%2024.2165%2036.2796%2029.3658%2033.3066C34.515%2030.3336%2036.2795%2023.7486%2033.3067%2018.5993ZM39.1869%2015.2043C44.0347%2023.6013%2041.1576%2034.3389%2032.7608%2039.1869C24.3639%2044.0349%2013.6263%2041.1577%208.77823%2032.7608C3.93021%2024.3638%206.80733%2013.6262%2015.2043%208.77823C23.6013%203.93037%2034.3389%206.80739%2039.1869%2015.2043Z%22%20fill%3D%22%23FEA24D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+  display: block;
+}
+
+.polar-header--mobile .polar-header__navigation {
+  display: none;
+}
+
+.polar-header__navigation {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--polar-space-0);
+  padding: var(--polar-space-0);
+  border-radius: var(--polar-radius);
+  background-color: transparent;
+}
+
+.polar-header--mobile .polar-header__navigation-about {
+  display: none;
+}
+
+.polar-header__navigation-about {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--polar-space-3);
+  border-radius: var(--polar-radius);
+  background-color: transparent;
+}
+
+.polar-header--mobile .polar-header__navigation-about-label {
+  display: none;
+}
+
+.polar-header__navigation-about-label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-header--mobile .polar-header__navigation-tests {
+  display: none;
+}
+
+.polar-header__navigation-tests {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--polar-space-3);
+  border-radius: var(--polar-radius);
+  background-color: transparent;
+}
+
+.polar-header--mobile .polar-header__navigation-tests-label {
+  display: none;
+}
+
+.polar-header__navigation-tests-label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-header--mobile .polar-header__navigation-articles {
+  display: none;
+}
+
+.polar-header__navigation-articles {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--polar-space-3);
+  border-radius: var(--polar-radius);
+  background-color: transparent;
+}
+
+.polar-header--mobile .polar-header__navigation-articles-label {
+  display: none;
+}
+
+.polar-header__navigation-articles-label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-header--mobile .polar-header__navigation-tracker {
+  display: none;
+}
+
+.polar-header__navigation-tracker {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--polar-space-3);
+  border-radius: var(--polar-radius);
+  background-color: transparent;
+}
+
+.polar-header--mobile .polar-header__navigation-tracker-label {
+  display: none;
+}
+
+.polar-header__navigation-tracker-label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-header--mobile .polar-header__action {
+  display: none;
+}
+
+.polar-header__action {
+  height: 51px;
+}
+
+.polar-header--default .polar-header__menu-toggle {
+  display: none;
+}
+
+.polar-header__menu-toggle {
+  box-sizing: border-box;
+  position: relative;
+  width: 42px;
+  height: 53px;
+  flex-shrink: 0;
+}
+
+.polar-header--default .polar-header__menu-toggle-glyph {
+  display: none;
+}
+
+.polar-header__menu-toggle-glyph {
+  box-sizing: border-box;
+  position: absolute;
+  left: 0px;
+  top: 13px;
+  width: 42px;
+  height: 28px;
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2243%22%20height%3D%2228%22%20viewBox%3D%220%200%2043%2028%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M1.85579%2027.8501C1.32822%2027.8501%200.891316%2027.6688%200.545094%2027.3061C0.198872%2026.9433%200.0175172%2026.5064%200.00103042%2025.9954C-0.0154564%2025.4843%200.165898%2025.0474%200.545094%2024.6847C0.92429%2024.3219%201.36119%2024.1406%201.85579%2024.1406H40.1875C40.7151%2024.1406%2041.152%2024.3219%2041.4982%2024.6847C41.8445%2025.0474%2042.0258%2025.4843%2042.0423%2025.9954C42.0588%2026.5064%2041.8774%2026.9433%2041.4982%2027.3061C41.119%2027.6688%2040.6821%2027.8501%2040.1875%2027.8501H1.85579ZM1.85579%2015.7818C1.32822%2015.7818%200.891316%2015.6004%200.545094%2015.2377C0.198872%2014.875%200.0175172%2014.4381%200.00103042%2013.927C-0.0154564%2013.4159%200.165898%2012.979%200.545094%2012.6163C0.92429%2012.2536%201.36119%2012.0723%201.85579%2012.0723H40.1875C40.7151%2012.0723%2041.152%2012.2536%2041.4982%2012.6163C41.8445%2012.979%2042.0258%2013.4159%2042.0423%2013.927C42.0588%2014.4381%2041.8774%2014.875%2041.4982%2015.2377C41.119%2015.6004%2040.6821%2015.7818%2040.1875%2015.7818H1.85579ZM1.85579%203.71348C1.32822%203.71348%200.891316%203.53213%200.545094%203.16942C0.198872%202.80671%200.0175172%202.36981%200.00103042%201.85872C-0.0154564%201.34763%200.165898%200.902486%200.545094%200.52329C0.92429%200.144095%201.36119%20-0.0290167%201.85579%200.00395682H40.1875C40.7151%200.00395682%2041.152%200.185312%2041.4982%200.548021C41.8445%200.91073%2042.0258%201.34763%2042.0423%201.85872C42.0588%202.36981%2041.8774%202.80671%2041.4982%203.16942C41.119%203.53213%2040.6821%203.71348%2040.1875%203.71348H1.85579Z%22%20fill%3D%22%2346301D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+  background-color: var(--polar-elements-icon-default);
+  display: block;
+}
+
+
+/* Мобильная навигация
+<nav class="polar-mobile-nav">
+  <div class="polar-mobile-nav__about">
+    <span class="polar-mobile-nav__about-label">О нас</span>
+  </div>
+  <div class="polar-mobile-nav__tests">
+    <span class="polar-mobile-nav__tests-label">Опросники</span>
+  </div>
+  <div class="polar-mobile-nav__articles">
+    <span class="polar-mobile-nav__articles-label">Публикации</span>
+  </div>
+  <div class="polar-mobile-nav__tracker">
+    <span class="polar-mobile-nav__tracker-label">Трекер состояния</span>
+  </div>
+  <div class="polar-mobile-nav__account">
+    <span class="polar-mobile-nav__account-label">Личный кабинет</span>
+  </div>
+  <span class="polar-mobile-nav__close polar-icon polar-icon--close-small" aria-hidden="true"></span>
+</nav>
+*/
+.polar-mobile-nav {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--polar-space-0);
+  padding: var(--polar-space-0);
+  border-radius: var(--polar-radius);
+  background-color: var(--polar-bg-surface-secondary);
+}
+
+.polar-mobile-nav__about {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--polar-space-3);
+  border-radius: var(--polar-radius);
+  background-color: transparent;
+}
+
+.polar-mobile-nav__about-label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-mobile-nav__tests {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--polar-space-3);
+  border-radius: var(--polar-radius);
+  background-color: transparent;
+}
+
+.polar-mobile-nav__tests-label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-mobile-nav__articles {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--polar-space-3);
+  border-radius: var(--polar-radius);
+  background-color: transparent;
+}
+
+.polar-mobile-nav__articles-label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-mobile-nav__tracker {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--polar-space-3);
+  border-radius: var(--polar-radius);
+  background-color: transparent;
+}
+
+.polar-mobile-nav__tracker-label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-mobile-nav__account {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--polar-space-3);
+  border-radius: var(--polar-radius);
+  background-color: transparent;
+}
+
+.polar-mobile-nav__account-label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-mobile-nav__close {
+  position: absolute;
+  left: 151px;
+  top: 12px;
+}
+
+
+/* Подвал
+Модификаторы: --default, --mobile.
+<footer class="polar-footer polar-footer--default">
+  <div class="polar-footer__backdrop"></div>
+  <div class="polar-footer__navigation">
+    <div class="polar-footer__navigation-logo"></div>
+    <div class="polar-footer__navigation-links">
+      <span class="polar-footer__navigation-links-about">О нас</span>
+      <span class="polar-footer__navigation-links-tests">Опросники</span>
+      <span class="polar-footer__navigation-links-articles">Публикации</span>
+      <span class="polar-footer__navigation-links-tracker">Трекер состояния</span>
+    </div>
+  </div>
+  <div class="polar-footer__wordmark"></div>
+  <div class="polar-footer__legal">
+    <span class="polar-footer__legal-copyright">2026 polar. Все права защищены</span>
+    <span class="polar-footer__legal-privacy">Политика конфиденциальности</span>
+  </div>
+</footer>
+*/
+.polar-footer {
+  box-sizing: border-box;
+  position: relative;
+  width: 1440px;
+  height: 534px;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.polar-footer--mobile {
+  width: 430px;
+  height: 543px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--polar-space-10);
+  padding: 97px var(--polar-space-5) var(--polar-space-0);
+}
+
+.polar-footer__backdrop {
+  box-sizing: border-box;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 1475px;
+  height: 534px;
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%221440%22%20height%3D%22534%22%20viewBox%3D%220%200%201440%20534%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2090.8369L1475.07%200V534.496H0V90.8369Z%22%20fill%3D%22%23FEA24D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+  background-color: var(--polar-bg-primary);
+  display: block;
+}
+
+.polar-footer--mobile .polar-footer__backdrop {
+  top: 0px;
+  width: 430px;
+  height: 543px;
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%22430%22%20height%3D%22543%22%20viewBox%3D%220%200%20430%20543%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%2067.501L430%20-0.363647V542.986H0V67.501Z%22%20fill%3D%22%23FEA24D%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-footer__navigation {
+  box-sizing: border-box;
+  position: absolute;
+  width: 1193px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-footer--mobile .polar-footer__navigation {
+  position: relative;
+  width: 100%;
+  align-items: flex-start;
+  order: 1;
+}
+
+.polar-footer--default .polar-footer__navigation {
+  left: 127px;
+  top: 206px;
+  height: 48px;
+}
+
+.polar-footer__navigation-logo {
+  box-sizing: border-box;
+  width: 75px;
+  height: 48px;
+  flex-shrink: 0;
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2276%22%20height%3D%2248%22%20viewBox%3D%220%200%2076%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M9.54199%202.55859C18.6667%20-2.70938%2030.3354%200.417361%2035.6035%209.54199C39.5553%2016.3873%2038.7819%2024.6636%2034.2969%2030.5957L72.9863%2017.0811L75.4199%2024.0469L7.27246%2047.8525L4.83887%2040.8867L14.3545%2037.5615C9.55401%2036.3334%205.23281%2033.2492%202.55957%2028.6191C-2.70842%2019.4945%200.417405%207.82673%209.54199%202.55859ZM29.2129%2013.2305C25.9822%207.63527%2018.8269%205.71802%2013.2314%208.94824C7.63576%2012.1789%205.71855%2019.335%208.94922%2024.9307C12.18%2030.5259%2019.3352%2032.4433%2024.9307%2029.2129C30.5261%2025.9822%2032.4433%2018.8261%2029.2129%2013.2305Z%22%20fill%3D%22%23FFFDFC%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+  background-color: var(--polar-text-inverse);
+  display: block;
+  order: 0;
+}
+
+.polar-footer--mobile .polar-footer__navigation-logo {
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%2276%22%20height%3D%2248%22%20viewBox%3D%220%200%2076%2048%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M9.54199%202.55859C18.6666%20-2.70905%2030.3345%200.417517%2035.6025%209.54199C39.5547%2016.3876%2038.7814%2024.6644%2034.2959%2030.5967L72.9863%2017.0811L75.4189%2024.0469L7.27148%2047.8525L4.83887%2040.8877L14.3555%2037.5625C9.55442%2036.3346%205.23212%2033.2506%202.55859%2028.6201C-2.70955%2019.4954%200.417297%207.82674%209.54199%202.55859ZM29.2129%2013.2314C25.9823%207.63583%2018.8261%205.71873%2013.2305%208.94922C7.63521%2012.18%205.71782%2019.3352%208.94824%2024.9307C12.179%2030.5262%2019.3351%2032.4435%2024.9307%2029.2129C30.5258%2025.9822%2032.4431%2018.8269%2029.2129%2013.2314Z%22%20fill%3D%22%23FFFDFC%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+  order: 1;
+}
+
+.polar-footer__navigation-links {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--polar-space-8);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+  order: 1;
+}
+
+.polar-footer--mobile .polar-footer__navigation-links {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--polar-space-4);
+  order: 0;
+}
+
+.polar-footer__navigation-links-about {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-inverse);
+  font-family: var(--polar-type-p1-medium-family);
+  font-weight: var(--polar-type-p1-medium-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-medium-size);
+  line-height: var(--polar-type-p1-medium-line);
+  letter-spacing: var(--polar-type-p1-medium-tracking);
+  text-align: left;
+  white-space: pre;
+  order: 0;
+}
+
+.polar-footer__navigation-links-tests {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-inverse);
+  font-family: var(--polar-type-p1-medium-family);
+  font-weight: var(--polar-type-p1-medium-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-medium-size);
+  line-height: var(--polar-type-p1-medium-line);
+  letter-spacing: var(--polar-type-p1-medium-tracking);
+  text-align: left;
+  white-space: pre;
+  order: 1;
+}
+
+.polar-footer--mobile .polar-footer__navigation-links-tests {
+  order: 2;
+}
+
+.polar-footer__navigation-links-articles {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-inverse);
+  font-family: var(--polar-type-p1-medium-family);
+  font-weight: var(--polar-type-p1-medium-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-medium-size);
+  line-height: var(--polar-type-p1-medium-line);
+  letter-spacing: var(--polar-type-p1-medium-tracking);
+  text-align: left;
+  white-space: pre;
+  order: 2;
+}
+
+.polar-footer--mobile .polar-footer__navigation-links-articles {
+  order: 1;
+}
+
+.polar-footer__navigation-links-tracker {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-inverse);
+  font-family: var(--polar-type-p1-medium-family);
+  font-weight: var(--polar-type-p1-medium-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-medium-size);
+  line-height: var(--polar-type-p1-medium-line);
+  letter-spacing: var(--polar-type-p1-medium-tracking);
+  text-align: left;
+  white-space: pre;
+  order: 3;
+}
+
+.polar-footer__wordmark {
+  box-sizing: border-box;
+  position: absolute;
+  left: 120px;
+  top: 259px;
+  width: 895px;
+  height: 361px;
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%22895%22%20height%3D%22276%22%20viewBox%3D%220%200%20895%20276%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%20361.395V86.5759H44.8764V113.581H45.6707C50.4363%20105.638%2058.5115%2098.49%2069.896%2092.1358C81.2806%2085.7816%2094.3861%2082.6045%20109.213%2082.6045C125.098%2082.6045%20139.792%2086.973%20153.295%2095.71C167.062%20104.182%20177.917%20115.964%20185.86%20131.055C194.067%20146.146%20198.171%20163.223%20198.171%20182.286C198.171%20201.348%20194.067%20218.425%20185.86%20233.517C177.917%20248.608%20167.062%20260.522%20153.295%20269.259C139.792%20277.731%20125.098%20281.967%20109.213%20281.967C94.3861%20281.967%2081.2806%20278.79%2069.896%20272.436C58.5115%20266.082%2050.4363%20258.933%2045.6707%20250.991H44.8764V361.395H0ZM98.887%20239.871C108.683%20239.871%20117.685%20237.356%20125.892%20232.325C134.1%20227.295%20140.586%20220.411%20145.352%20211.674C150.382%20202.937%20152.898%20193.141%20152.898%20182.286C152.898%20171.431%20150.382%20161.635%20145.352%20152.898C140.586%20144.161%20134.1%20137.277%20125.892%20132.247C117.685%20127.216%20108.683%20124.701%2098.887%20124.701C89.091%20124.701%2080.0892%20127.216%2071.8817%20132.247C63.6742%20137.277%2057.0553%20144.161%2052.0249%20152.898C47.2593%20161.635%2044.8764%20171.431%2044.8764%20182.286C44.8764%20193.141%2047.2593%20202.937%2052.0249%20211.674C57.0553%20220.411%2063.6742%20227.295%2071.8817%20232.325C80.0892%20237.356%2089.091%20239.871%2098.887%20239.871Z%22%20fill%3D%22%23FFFDFC%22%2F%3E%3Cpath%20d%3D%22M329.412%20281.967C310.879%20281.967%20293.802%20277.599%20278.182%20268.862C262.826%20259.86%20250.647%20247.813%20241.645%20232.722C232.908%20217.366%20228.54%20200.554%20228.54%20182.286C228.54%20164.018%20232.908%20147.338%20241.645%20132.247C250.647%20116.891%20262.826%20104.844%20278.182%2096.1071C293.802%2087.1054%20310.879%2082.6045%20329.412%2082.6045C347.945%2082.6045%20364.89%2087.1054%20380.246%2096.1071C395.867%20104.844%20408.045%20116.891%20416.782%20132.247C425.784%20147.338%20430.285%20164.018%20430.285%20182.286C430.285%20200.554%20425.784%20217.366%20416.782%20232.722C408.045%20247.813%20395.867%20259.86%20380.246%20268.862C364.89%20277.599%20347.945%20281.967%20329.412%20281.967ZM329.412%20239.871C339.738%20239.871%20349.137%20237.356%20357.609%20232.325C366.081%20227.295%20372.7%20220.411%20377.466%20211.674C382.496%20202.937%20385.012%20193.141%20385.012%20182.286C385.012%20171.431%20382.496%20161.635%20377.466%20152.898C372.7%20144.161%20366.081%20137.277%20357.609%20132.247C349.137%20127.216%20339.738%20124.701%20329.412%20124.701C319.087%20124.701%20309.688%20127.216%20301.216%20132.247C292.743%20137.277%20285.992%20144.161%20280.962%20152.898C276.196%20161.635%20273.813%20171.431%20273.813%20182.286C273.813%20193.141%20276.196%20202.937%20280.962%20211.674C285.992%20220.411%20292.743%20227.295%20301.216%20232.325C309.688%20237.356%20319.087%20239.871%20329.412%20239.871Z%22%20fill%3D%22%23FFFDFC%22%2F%3E%3Cpath%20d%3D%22M519.237%20277.996H474.361V0H519.237V277.996Z%22%20fill%3D%22%23FFFDFC%22%2F%3E%3Cpath%20d%3D%22M650.209%2082.6045C666.094%2082.6045%20680.259%2085.914%20692.702%2092.5329C705.146%2098.8871%20714.677%20107.757%20721.296%20119.141C728.18%20130.526%20731.622%20143.102%20731.622%20156.869V277.996H688.731V251.388H688.334C683.039%20259.066%20674.964%20266.082%20664.109%20272.436C653.253%20278.79%20641.075%20281.967%20627.572%20281.967C615.128%20281.967%20604.009%20279.452%20594.213%20274.422C584.417%20269.391%20576.739%20262.64%20571.179%20254.168C565.883%20245.431%20563.236%20236.164%20563.236%20226.368C563.236%20210.218%20568.399%20196.848%20578.724%20186.257C589.315%20175.667%20604.009%20168.651%20622.806%20165.209L686.745%20154.089V153.692C686.481%20144.69%20682.774%20137.145%20675.626%20131.055C668.477%20124.701%20659.608%20121.524%20649.017%20121.524C639.221%20121.524%20630.484%20123.774%20622.806%20128.275C615.128%20132.776%20607.848%20138.601%20600.964%20145.749L573.561%20119.538C582.298%20109.213%20593.021%20100.476%20605.729%2093.3272C618.703%2086.1787%20633.529%2082.6045%20650.209%2082.6045ZM637.898%20245.034C651.4%20245.034%20662.785%20240.135%20672.051%20230.339C681.583%20220.543%20686.348%20208.232%20686.348%20193.406V187.052L636.309%20196.583C627.572%20198.171%20620.688%20201.216%20615.658%20205.717C610.892%20209.953%20608.509%20214.983%20608.509%20220.808C608.509%20227.692%20611.157%20233.517%20616.452%20238.282C621.747%20242.783%20628.896%20245.034%20637.898%20245.034Z%22%20fill%3D%22%23FFFDFC%22%2F%3E%3Cpath%20d%3D%22M783.802%20277.996V86.5759H828.678V111.198H829.473C834.503%20103.785%20842.048%2097.1662%20852.109%2091.3415C862.17%2085.5168%20873.29%2082.6045%20885.469%2082.6045H895V130.261C887.852%20128.672%20882.424%20127.878%20878.717%20127.878C864.685%20127.878%20852.771%20133.041%20842.975%20143.366C833.444%20153.692%20828.678%20167.062%20828.678%20183.477V277.996H783.802Z%22%20fill%3D%22%23FFFDFC%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+  background-color: var(--polar-text-inverse);
+  display: block;
+}
+
+.polar-footer--mobile .polar-footer__wordmark {
+  left: 0px;
+  top: 387px;
+  width: 430px;
+  height: 174px;
+  mask: url("data:image/svg+xml,%3Csvg%20width%3D%22430%22%20height%3D%22156%22%20viewBox%3D%220%200%20430%20156%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M0%20173.631V41.5951H21.5607V54.5697H21.9424C24.232%2050.7537%2028.1116%2047.3192%2033.5813%2044.2664C39.051%2041.2135%2045.3475%2039.6871%2052.4708%2039.6871C60.103%2039.6871%2067.1627%2041.7859%2073.65%2045.9836C80.2645%2050.0541%2085.4798%2055.7145%2089.2958%2062.9651C93.2391%2070.2156%2095.2107%2078.4201%2095.2107%2087.5787C95.2107%2096.7372%2093.2391%20104.942%2089.2958%20112.192C85.4798%20119.443%2080.2645%20125.167%2073.65%20129.365C67.1627%20133.435%2060.103%20135.47%2052.4708%20135.47C45.3475%20135.47%2039.051%20133.944%2033.5813%20130.891C28.1116%20127.838%2024.232%20124.404%2021.9424%20120.588H21.5607V173.631H0ZM47.51%20115.245C52.2164%20115.245%2056.5413%20114.037%2060.4846%20111.62C64.4278%20109.203%2067.5443%20105.896%2069.8339%20101.698C72.2507%2097.5005%2073.4592%2092.794%2073.4592%2087.5787C73.4592%2082.3634%2072.2507%2077.6569%2069.8339%2073.4592C67.5443%2069.2616%2064.4278%2065.9543%2060.4846%2063.5375C56.5413%2061.1206%2052.2164%2059.9122%2047.51%2059.9122C42.8035%2059.9122%2038.4786%2061.1206%2034.5354%2063.5375C30.5921%2065.9543%2027.412%2069.2616%2024.9952%2073.4592C22.7056%2077.6569%2021.5607%2082.3634%2021.5607%2087.5787C21.5607%2092.794%2022.7056%2097.5005%2024.9952%20101.698C27.412%20105.896%2030.5921%20109.203%2034.5354%20111.62C38.4786%20114.037%2042.8035%20115.245%2047.51%20115.245Z%22%20fill%3D%22%23FFFDFC%22%2F%3E%3Cpath%20d%3D%22M158.265%20135.47C149.361%20135.47%20141.156%20133.371%20133.652%20129.174C126.274%20124.849%20120.423%20119.061%20116.098%20111.811C111.9%20104.433%20109.801%2096.3556%20109.801%2087.5787C109.801%2078.8017%20111.9%2070.788%20116.098%2063.5375C120.423%2056.1598%20126.274%2050.3721%20133.652%2046.1744C141.156%2041.8495%20149.361%2039.6871%20158.265%2039.6871C167.169%2039.6871%20175.31%2041.8495%20182.688%2046.1744C190.193%2050.3721%20196.044%2056.1598%20200.242%2063.5375C204.567%2070.788%20206.729%2078.8017%20206.729%2087.5787C206.729%2096.3556%20204.567%20104.433%20200.242%20111.811C196.044%20119.061%20190.193%20124.849%20182.688%20129.174C175.31%20133.371%20167.169%20135.47%20158.265%20135.47ZM158.265%20115.245C163.226%20115.245%20167.742%20114.037%20171.812%20111.62C175.883%20109.203%20179.063%20105.896%20181.352%20101.698C183.769%2097.5005%20184.978%2092.794%20184.978%2087.5787C184.978%2082.3634%20183.769%2077.6569%20181.352%2073.4592C179.063%2069.2616%20175.883%2065.9543%20171.812%2063.5375C167.742%2061.1206%20163.226%2059.9122%20158.265%2059.9122C153.304%2059.9122%20148.789%2061.1206%20144.718%2063.5375C140.648%2065.9543%20137.404%2069.2616%20134.987%2073.4592C132.698%2077.6569%20131.553%2082.3634%20131.553%2087.5787C131.553%2092.794%20132.698%2097.5005%20134.987%20101.698C137.404%20105.896%20140.648%20109.203%20144.718%20111.62C148.789%20114.037%20153.304%20115.245%20158.265%20115.245Z%22%20fill%3D%22%23FFFDFC%22%2F%3E%3Cpath%20d%3D%22M249.466%20133.562H227.905V0H249.466V133.562Z%22%20fill%3D%22%23FFFDFC%22%2F%3E%3Cpath%20d%3D%22M312.391%2039.6871C320.023%2039.6871%20326.828%2041.2771%20332.807%2044.4572C338.785%2047.51%20343.364%2051.7713%20346.545%2057.241C349.852%2062.7107%20351.505%2068.7528%20351.505%2075.3673V133.562H330.899V120.778H330.708C328.164%20124.467%20324.284%20127.838%20319.069%20130.891C313.854%20133.944%20308.002%20135.47%20301.515%20135.47C295.536%20135.47%20290.194%20134.262%20285.488%20131.845C280.781%20129.428%20277.092%20126.185%20274.421%20122.114C271.877%20117.916%20270.605%20113.464%20270.605%20108.758C270.605%20100.999%20273.085%2094.5748%20278.046%2089.4867C283.134%2084.3986%20290.194%2081.0278%20299.225%2079.3741L329.945%2074.0317V73.8409C329.817%2069.516%20328.037%2065.8907%20324.602%2062.9651C321.168%2059.9122%20316.906%2058.3858%20311.818%2058.3858C307.112%2058.3858%20302.914%2059.467%20299.225%2061.6294C295.537%2063.7919%20292.038%2066.5903%20288.731%2070.0248L275.566%2057.4318C279.763%2052.4709%20284.915%2048.2732%20291.021%2044.8388C297.254%2041.4043%20304.377%2039.6871%20312.391%2039.6871ZM306.476%20117.726C312.963%20117.726%20318.433%20115.372%20322.885%20110.666C327.464%20105.959%20329.754%20100.044%20329.754%2092.9212V89.8683L305.713%2094.4476C301.515%2095.2108%20298.208%2096.6736%20295.791%2098.8361C293.501%20100.871%20292.356%20103.288%20292.356%20106.087C292.356%20109.394%20293.628%20112.192%20296.173%20114.482C298.717%20116.644%20302.151%20117.726%20306.476%20117.726Z%22%20fill%3D%22%23FFFDFC%22%2F%3E%3Cpath%20d%3D%22M376.575%20133.562V41.5951H398.136V53.4249H398.517C400.934%2049.8632%20404.56%2046.6832%20409.393%2043.8847C414.227%2041.0863%20419.569%2039.6871%20425.421%2039.6871H430V62.5835C426.566%2061.8203%20423.958%2061.4386%20422.177%2061.4386C415.435%2061.4386%20409.711%2063.9191%20405.005%2068.88C400.426%2073.8409%20398.136%2080.2646%20398.136%2088.1511V133.562H376.575Z%22%20fill%3D%22%23FFFDFC%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.polar-footer__legal {
+  box-sizing: border-box;
+  position: absolute;
+  width: 299px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--polar-space-4);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-footer--mobile .polar-footer__legal {
+  position: relative;
+  width: fit-content;
+  order: 2;
+}
+
+.polar-footer--default .polar-footer__legal {
+  left: 1035px;
+  top: 343px;
+  height: 94px;
+}
+
+.polar-footer__legal-copyright {
+  box-sizing: border-box;
+  width: 255px;
+  color: var(--polar-text-inverse);
+  font-family: var(--polar-type-p1-medium-family);
+  font-weight: var(--polar-type-p1-medium-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-medium-size);
+  line-height: var(--polar-type-p1-medium-line);
+  letter-spacing: var(--polar-type-p1-medium-tracking);
+  text-align: left;
+  order: 0;
+}
+
+.polar-footer--mobile .polar-footer__legal-copyright {
+  width: 306px;
+}
+
+.polar-footer__legal-privacy {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-inverse);
+  font-family: var(--polar-type-p1-medium-family);
+  font-weight: var(--polar-type-p1-medium-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-medium-size);
+  line-height: var(--polar-type-p1-medium-line);
+  letter-spacing: var(--polar-type-p1-medium-tracking);
+  text-align: left;
+  white-space: pre;
+  order: 1;
+}
+
+
+/* Карточка статьи
+ERB: cover_url — URL изображения статьи.
+Модификаторы: --default, --mobile.
+<article class="polar-article-card polar-article-card--default">
+  <div class="polar-article-card__cover">
+    <img class="polar-article-card__cover-image" src="<%= cover_url %>" alt="">
+  </div>
+  <div class="polar-article-card__content">
+    <div class="polar-article-card__content-tags">
+      <button class="polar-article-card__content-tags-topic polar-tag polar-tag--default" type="button">
+        <span class="polar-tag__label">О диагнозе</span>
+      </button>
+      <button class="polar-article-card__content-tags-audience polar-tag polar-tag--default" type="button">
+        <span class="polar-tag__label">Для близких</span>
+      </button>
+      <button class="polar-article-card__content-tags-category polar-tag polar-tag--default" type="button">
+        <span class="polar-tag__label">Для близких</span>
+      </button>
+      <button class="polar-article-card__content-tags-detail polar-tag polar-tag--default" type="button">
+        <span class="polar-tag__label">Для близких</span>
+      </button>
+    </div>
+    <div class="polar-article-card__content-description">
+      <span class="polar-article-card__content-description-title">Как заметить приближение нового эпизода</span>
+      <span class="polar-article-card__content-description-summary">Как научиться замечать изменения своего состояния, распознавать индивидуальные триггеры и вовремя обращаться за помощью.</span>
+    </div>
+    <button class="polar-article-card__content-action polar-button polar-button--secondary polar-button--medium polar-button--default" type="button">
+      <span class="polar-button__label">Читать</span>
+    </button>
+  </div>
+</article>
+*/
+.polar-article-card {
+  box-sizing: border-box;
+  position: relative;
+  width: 590px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--polar-space-6);
+  padding: var(--polar-space-8);
+  border-radius: var(--polar-radius);
+  background-color: var(--polar-bg-surface-secondary);
+  box-shadow: 3px 3px 9px 0px rgb(0 0 0 / 6%);
+}
+
+.polar-article-card--mobile {
+  width: 390px;
+}
+
+.polar-article-card__cover {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  height: 285px;
+}
+
+.polar-article-card--mobile .polar-article-card__cover {
+  height: 176px;
+}
+
+.polar-article-card__cover-image {
+  box-sizing: border-box;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 526px;
+  height: 285px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.polar-article-card--mobile .polar-article-card__cover-image {
+  width: 326px;
+  height: 177px;
+}
+
+.polar-article-card__content {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--polar-space-4);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-article-card__content-tags {
+  box-sizing: border-box;
+  position: relative;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--polar-space-3);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-article-card--mobile .polar-article-card__content-tags {
+  width: 100%;
+  flex-wrap: wrap;
+  row-gap: var(--polar-space-3);
+}
+
+.polar-article-card__content-description {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-article-card__content-description-title {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-h2-medium-family);
+  font-weight: var(--polar-type-h2-medium-weight);
+  font-style: normal;
+  font-size: var(--polar-type-h2-medium-size);
+  line-height: var(--polar-type-h2-medium-line);
+  letter-spacing: var(--polar-type-h2-medium-tracking);
+  text-align: left;
+}
+
+.polar-article-card--mobile .polar-article-card__content-description-title {
+  font-family: var(--polar-type-h3-medium-family);
+  font-weight: var(--polar-type-h3-medium-weight);
+  font-size: var(--polar-type-h3-medium-size);
+  line-height: var(--polar-type-h3-medium-line);
+  letter-spacing: var(--polar-type-h3-medium-tracking);
+}
+
+.polar-article-card__content-description-summary {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+}
+
+
+/* Элемент пагинации
+Модификаторы: --default, --active.
+<button class="polar-pagination polar-pagination--default" type="button">
+  <!-- <span class="polar-pagination__icon polar-icon polar-icon--visibility-on" aria-hidden="true"></span> -->
+  <span class="polar-pagination__label">11</span>
+</button>
+*/
+.polar-pagination {
+  box-sizing: border-box;
+  position: relative;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--polar-space-3);
+  border-radius: var(--polar-radius);
+  background-color: var(--polar-bg-secondary);
+  appearance: none;
+  border: 0;
+  margin: 0;
+}
+
+.polar-pagination--active {
+  background-color: var(--polar-bg-primary);
+}
+
+.polar-pagination--default {
+  box-shadow: inset 0 0 0 1px var(--polar-elements-border-button-secondary);
+}
+
+.polar-pagination__icon {
+  flex-shrink: 0;
+  background-color: var(--polar-elements-icon-inverse);
+}
+
+.polar-pagination__label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-button-secondary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+.polar-pagination--active .polar-pagination__label {
+  color: var(--polar-text-button-primary);
+}
+
+
+/* Выбор обложки
+ERB: cover_url — URL обложки.
+Модификаторы: --default, --active.
+<button class="polar-cover-option polar-cover-option--default" type="button" aria-label="Выбрать обложку">
+  <img class="polar-cover-option__image" src="<%= cover_url %>" alt="">
+</button>
+*/
+.polar-cover-option {
+  box-sizing: border-box;
+  position: relative;
+  width: 168px;
+  height: 95px;
+  background-color: transparent;
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: inline-block;
+}
+
+.polar-cover-option--active {
+  border-radius: var(--polar-radius-mini);
+}
+
+.polar-cover-option__image {
+  box-sizing: border-box;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 168px;
+  height: 95px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.polar-cover-option--active .polar-cover-option__image {
+  outline: 4px solid var(--polar-text-accent);
+  outline-offset: -4px;
+}
+
+
+/* Карточка опросника
+Модификаторы: --default, --mobile.
+<article class="polar-test-card polar-test-card--default">
+  <div class="polar-test-card__content">
+    <span class="polar-test-card__content-code">STAI</span>
+    <span class="polar-test-card__content-title">Шкала тревоги Спилберга</span>
+    <span class="polar-test-card__content-meta">10-15 минут · 40 вопросов</span>
+  </div>
+  <button class="polar-test-card__action polar-button polar-button--secondary polar-button--medium polar-button--default" type="button">
+    <span class="polar-button__label">Пройти</span>
+  </button>
+</article>
+*/
+.polar-test-card {
+  box-sizing: border-box;
+  position: relative;
+  width: 590px;
+  height: 282px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--polar-space-8);
+  border-radius: var(--polar-radius);
+  background-color: var(--polar-bg-surface-secondary);
+  box-shadow: 3px 3px 9px 0px rgb(0 0 0 / 6%);
+}
+
+.polar-test-card--mobile {
+  width: 390px;
+  height: 250px;
+}
+
+.polar-test-card__content {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--polar-space-2);
+  padding: var(--polar-space-0);
+  background-color: transparent;
+}
+
+.polar-test-card__content-code {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+}
+
+.polar-test-card__content-title {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-h2-medium-family);
+  font-weight: var(--polar-type-h2-medium-weight);
+  font-style: normal;
+  font-size: var(--polar-type-h2-medium-size);
+  line-height: var(--polar-type-h2-medium-line);
+  letter-spacing: var(--polar-type-h2-medium-tracking);
+  text-align: left;
+}
+
+.polar-test-card--mobile .polar-test-card__content-title {
+  width: fit-content;
+  font-family: var(--polar-type-h3-medium-family);
+  font-weight: var(--polar-type-h3-medium-weight);
+  font-size: var(--polar-type-h3-medium-size);
+  line-height: var(--polar-type-h3-medium-line);
+  letter-spacing: var(--polar-type-h3-medium-tracking);
+  white-space: pre;
+}
+
+.polar-test-card__content-meta {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p2-family);
+  font-weight: var(--polar-type-p2-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p2-size);
+  line-height: var(--polar-type-p2-line);
+  letter-spacing: var(--polar-type-p2-tracking);
+  text-align: left;
+}
+
+
+/* Вариант ответа
+Модификаторы: --default, --hover, --pressed.
+<button class="polar-test-answer polar-test-answer--default" type="button">
+  <span class="polar-test-answer__label">Не было</span>
+</button>
+*/
+.polar-test-answer {
+  box-sizing: border-box;
+  position: relative;
+  width: 387px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 21px;
+  padding: var(--polar-space-6);
+  overflow: hidden;
+  border-radius: var(--polar-radius);
+  background-color: var(--polar-bg-surface-secondary);
+  box-shadow: inset 0 0 0 1px var(--polar-elements-border-subtle);
+  appearance: none;
+  border: 0;
+  margin: 0;
+}
+
+.polar-test-answer--default {
+  height: 73px;
+}
+
+:is(.polar-test-answer--hover, .polar-test-answer:where(:hover:not(:active))) {
+  background-color: var(--polar-bg-secondary);
+}
+
+:is(.polar-test-answer--pressed, .polar-test-answer:active) {
+  background-color: var(--polar-bg-primary);
+  box-shadow: inset 0 0 0 1px var(--polar-bg-primary);
+}
+
+.polar-test-answer__label {
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--polar-text-primary);
+  font-family: var(--polar-type-p1-family);
+  font-weight: var(--polar-type-p1-weight);
+  font-style: normal;
+  font-size: var(--polar-type-p1-size);
+  line-height: var(--polar-type-p1-line);
+  letter-spacing: var(--polar-type-p1-tracking);
+  text-align: left;
+  white-space: pre;
+}
+
+:is(.polar-test-answer--hover, .polar-test-answer:where(:hover:not(:active))) .polar-test-answer__label {
+  color: var(--polar-text-primary);
+}
+
+:is(.polar-test-answer--pressed, .polar-test-answer:active) .polar-test-answer__label {
+  color: var(--polar-text-inverse);
+}
