@@ -2,14 +2,16 @@
 <html lang="ru">
   <head>
     <title><%= content_for(:title).presence || "Polar" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <% if content_for?(:no_cache) %><meta name="turbo-cache-control" content="no-cache"><% end %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-    <%= favicon_link_tag "/icon.svg", type: "image/svg+xml" %>
-    <%= stylesheet_link_tag "polar_tokens", "polar_fonts", "polar_pages", "data-turbo-track": "reload" %>
+    <%= favicon_link_tag "/favicon.png", type: "image/png", sizes: "181x181" %>
+    <%= stylesheet_link_tag "polar_tokens", "polar_fonts", "polar_components", "polar_pages", "polar_footer", "polar_shared", "data-turbo-track": "reload" %>
+    <%= yield :page_styles %>
     <%= javascript_importmap_tags %>
   </head>
-  <body class="polar-pages <%= content_for(:page_class) %>">
+  <body data-controller="focus typography" data-action="keydown.tab@window->focus#keyboard pointerdown@window->focus#pointer" class="polar-pages <%= content_for(:page_class) %>">
     <a class="pm-skip" href="#main">Перейти к содержимому</a>
     <%= render "shared/polar_header" %>
     <main id="main" class="pm-main <%= content_for(:main_class) %>">
@@ -18,6 +20,9 @@
           <span><%= notice || alert %></span>
           <button type="button" class="pm-icon-button" aria-label="Закрыть сообщение" data-action="dismiss#close">×</button>
         </div>
+      <% end %>
+      <% if flash[:saved] %>
+        <%= render "shared/modal", id: "saved", title: flash[:saved], detail: flash[:saved_detail] %>
       <% end %>
       <%= yield %>
     </main>

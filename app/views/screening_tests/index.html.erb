@@ -1,18 +1,32 @@
 <% content_for :title, "Опросники — Polar" %>
 <div class="pm-container">
-  <div class="pm-catalog-heading"><div><h1>Опросники</h1><p>Опросники помогают лучше понять своё состояние<br class="pm-desktop-break"> и подготовиться к разговору со специалистом.</p></div></div>
-  <p class="pm-notice">Это инструмент самонаблюдения, а не диагноз.</p>
-  <div class="pm-filters">
-    <%= render "shared/polar_search", url: screening_tests_path, label: "Поиск опросника", filters: { category: params[:category] } %>
-    <nav class="pm-chips" aria-label="Темы опросников"><% [[nil,"Все"],["depression","Депрессия"],["mania","Мания"],["anxiety","Тревога"]].each do |value,label| %><%= link_to label, screening_tests_path(q: params[:q], category: value), class: "pm-chip #{'is-active' if params[:category].presence == value}", aria: { current: ("page" if params[:category].presence == value) } %><% end %></nav>
+
+  <div class="pm-catalog-heading">
+    <div><h1>Опросники</h1>
+      <p class="pm-warning">Внимание! Результаты опросников не&nbsp;являются диагнозом.<br>Если плохо себя чувствуете, обратитесь за&nbsp;помощью к&nbsp;врачу!</p>
+    </div>
   </div>
-  <% if @screening_tests.any? %><div class="pm-grid">
-    <% @screening_tests.each do |test| %><article class="pm-card pm-test-card">
-      <div class="pm-tags"><% test.category.to_s.split(",").each do |category| %><span class="pm-tag"><%= {"depression" => "Депрессия", "mania" => "Мания", "anxiety" => "Тревога"}[category] || "Самонаблюдение" %></span><% end %></div>
-      <h2><%= link_to test.title, test %></h2>
-      <p class="pm-card__description"><%= [test.short_name, test.description].compact.join("\n") %></p>
-      <p class="pm-small"><% if test.test_questions.any? %><%= test.test_questions.size %> вопросов<% else %>Опросник готовится к публикации<% end %></p>
-      <%= link_to "Пройти", test, class: "pm-button", aria: { label: "Пройти: #{test.title}" } %>
-    </article><% end %>
-  </div><%= render "shared/polar_pagination" %><% else %><div class="pm-empty"><p>По вашему запросу ничего не найдено.</p><%= link_to "Все опросники", screening_tests_path, class: "pm-button pm-button--secondary" %></div><% end %>
+  <div class="pm-filters">
+    <%= render "shared/polar_search", url: screening_tests_path, label: "Поиск по опросникам", filters: { category: params[:category] } %>
+    <% if params[:category].present? %><%= link_to "Сбросить фильтр", screening_tests_path %><% end %>
+  </div>
+  <% if @screening_tests.any? %>
+    <div class="pm-grid">
+      <% @screening_tests.each do |test| %>
+        <article class="pm-card pm-test-card">
+          <% if test.short_name.present? %><p><%= test.short_name %></p><% end %>
+          <h2><%= link_to(test.asrm? ? "Оценка мании и гипомании" : test.title, test) %></h2>
+          <p class="pm-small">
+            <% if test.asrm? && test.ready_to_take? %>1–2 минуты · 5 вопросов
+            <% elsif test.ready_to_take? %>Вопросов: <%= test.test_questions.size %>
+            <% else %>Опросник готовится к публикации<% end %>
+          </p>
+          <%= link_to "Пройти", test, class: "pm-button pm-button--secondary", aria: { label: "Пройти: #{test.title}" } %>
+        </article>
+      <% end %>
+    </div>
+    <%= render "shared/polar_pagination" %>
+  <% else %>
+    <div class="pm-empty"><p>По вашему запросу ничего не найдено.</p><%= link_to "Все опросники", screening_tests_path, class: "pm-button pm-button--secondary" %></div>
+  <% end %>
 </div>

@@ -1,1 +1,21 @@
-<% content_for :title, "Редактировать запись — Polar" %><div class="pm-container"><%= render "shared/account_heading", active: :tracker %><section class="pm-account-body pm-tracker"><h2>Редактировать запись</h2><%= render "form", mood_entry: @mood_entry %></section></div>
+<% content_for :title, "Редактировать запись — Polar" %>
+<div class="pm-container">
+  <%= render "shared/account_heading", active: :tracker %>
+  <section class="pm-account-body pm-tracker" data-controller="modal" data-action="turbo:before-cache@document->modal#beforeCache">
+    <h2>Редактировать запись</h2>
+    <%= render "form", mood_entry: @mood_entry %>
+    <% if can?(:destroy, @mood_entry) %>
+      <dialog id="delete-mood-entry" class="pm-dialog pm-modal" data-modal-target="dialog" aria-labelledby="delete-entry-title" aria-describedby="delete-entry-detail">
+        <button class="pm-icon-button pm-modal__close" type="button" aria-label="Закрыть" data-action="modal#close">
+          <span class="polar-icon polar-icon--close" aria-hidden="true"></span>
+        </button>
+        <h2 id="delete-entry-title">Удалить запись?</h2>
+        <p id="delete-entry-detail" class="pm-small">Запись за <%= @mood_entry.entry_date_in_database.strftime("%d.%m.%Y") %> исчезнет из дневника. Восстановить её не получится.</p>
+        <div class="pm-actions">
+          <button type="button" autofocus class="pm-button pm-button--secondary" data-action="modal#close">Не удалять</button>
+          <%= button_to "Удалить", mood_entry_path(@mood_entry), method: :delete, class: "pm-button pm-button--danger" %>
+        </div>
+      </dialog>
+    <% end %>
+  </section>
+</div>

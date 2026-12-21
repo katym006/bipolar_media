@@ -5,7 +5,7 @@ class Ability
 
   def initialize(user)
     can :read, Article, published_at: ..Time.current
-    can :read, ScreeningTest
+    can :read, ScreeningTest, publication_status: "published"
     can :read, Specialist
 
     return unless user.present?

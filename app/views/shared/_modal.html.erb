@@ -1,0 +1,21 @@
+<div data-controller="modal" data-modal-auto-value="<%= !local_assigns[:confirm] %>"
+     data-action="turbo:before-cache@document->modal#beforeCache">
+  <% if local_assigns[:confirm] %>
+    <button class="pm-button pm-button--danger" type="button" data-action="modal#open">Удалить аккаунт</button>
+  <% end %>
+  <dialog class="pm-dialog pm-modal" data-modal-target="dialog" aria-labelledby="modal-<%= id %>">
+    <button class="pm-icon-button pm-modal__close" type="button" aria-label="Закрыть" data-action="modal#close">
+      <span class="polar-icon polar-icon--close" aria-hidden="true"></span>
+    </button>
+    <h2 id="modal-<%= id %>"><%= title %></h2>
+    <% if detail.present? %><p class="pm-small"><%= detail %></p><% end %>
+    <div class="pm-actions">
+      <% if local_assigns[:confirm] %>
+        <%= button_to "Удалить", user_registration_path, method: :delete, class: "pm-button pm-button--danger" %>
+        <button type="button" autofocus class="pm-button pm-button--secondary" data-action="modal#close">Не удалять</button>
+      <% else %>
+        <button type="button" autofocus class="pm-button" data-action="modal#close">Понятно</button>
+      <% end %>
+    </div>
+  </dialog>
+</div>

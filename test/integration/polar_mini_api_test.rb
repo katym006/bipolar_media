@@ -18,8 +18,9 @@ class PolarMiniApiTest < ActionDispatch::IntegrationTest
     assert_includes public_ids, older.id
     refute_includes public_ids, draft.id
     refute_includes public_ids, future.id
-    assert_equal %w[audience id path summary title], entries.first.keys.sort
+    assert_equal %w[audience id path summary tags title], entries.first.keys.sort
     assert_equal article_path(latest), entries.first.fetch("path")
+    assert_equal [], entries.first.fetch("tags")
   end
 
   test "the mini app session endpoint requires an account and is never cached" do

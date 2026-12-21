@@ -1,20 +1,25 @@
-<header class="pm-header pm-container">
-  <%= link_to "polar", root_path, class: "pm-header__brand", aria: { label: "Polar — главная" } %>
-  <nav class="pm-header__nav" aria-label="Основная навигация">
-    <%= link_to "О нас", about_path %>
-    <%= link_to "Опросники", screening_tests_path %>
-    <%= link_to "Публикации", articles_path %>
-    <%= link_to "Трекер состояния", mood_entries_path %>
+<header class="site-header pm-header shell">
+  <%= link_to root_path, class: "polar-header__brand", aria: { label: "Polar — главная" } do %>
+    <svg class="polar-header__mark" width="73" height="52" viewBox="0 0 73.0406 52.4745" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <g class="polar-header__balance">
+        <path d="M70.8014 23.0464L73.0406 29.4564L7.14858 52.4745L4.90935 46.0645L70.8014 23.0464Z"/>
+        <path class="polar-header__ring" d="M33.3067 18.5993C30.3337 13.45 23.7487 11.6856 18.5993 14.6585C13.4499 17.6315 11.6855 24.2164 14.6585 29.3658C17.6316 34.5151 24.2165 36.2797 29.3658 33.3067C34.515 30.3336 36.2795 23.7487 33.3067 18.5993ZM39.1869 15.2044C44.0347 23.6013 41.1576 34.3389 32.7608 39.1869C24.3639 44.0349 13.6263 41.1577 8.77823 32.7608C3.93021 24.3638 6.80733 13.6263 15.2043 8.77824C23.6013 3.93039 34.3389 6.80741 39.1869 15.2044Z"/>
+      </g>
+    </svg>
+  <% end %>
+  <nav class="main-nav polar-navigation" aria-label="Основная навигация">
+    <%= render "shared/polar_navigation" %>
   </nav>
-  <%= link_to(user_signed_in? ? "Личный кабинет" : "Вход/Регистрация", user_signed_in? ? account_path : new_user_session_path, class: "pm-header__account") %>
-  <details class="pm-menu">
-    <summary aria-label="Открыть меню"><span></span><span></span><span></span></summary>
+  <% account_label = user_signed_in? ? "Личный кабинет" : "Вход/Регистрация" %>
+  <% account_link = user_signed_in? ? (current_user.access_role_admin? ? admin_root_path : account_path) : new_user_session_path %>
+  <%= link_to account_link, class: "polar-header__account polar-button #{user_signed_in? ? 'polar-button--secondary' : 'polar-button--primary'} home-button--compact" do %>
+    <span class="polar-button__label"><%= account_label %></span>
+  <% end %>
+  <details class="mobile-menu" data-controller="navigation" data-action="keydown.esc->navigation#close click@window->navigation#outside focusin@window->navigation#outside turbo:before-cache@document->navigation#close">
+    <summary aria-label="Меню"><span></span><span></span><span></span></summary>
     <nav aria-label="Мобильная навигация">
-      <%= link_to "О нас", about_path %>
-      <%= link_to "Опросники", screening_tests_path %>
-      <%= link_to "Публикации", articles_path %>
-      <%= link_to "Трекер состояния", mood_entries_path %>
-      <%= link_to(user_signed_in? ? "Личный кабинет" : "Вход/Регистрация", user_signed_in? ? account_path : new_user_session_path) %>
+      <%= render "shared/polar_navigation" %>
+      <%= link_to account_label, account_link %>
     </nav>
   </details>
 </header>

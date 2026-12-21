@@ -1,0 +1,6 @@
+<%= link_to path, class: ["polar-tag", selected ? "polar-tag--pressed" : "polar-tag--selectable"], aria: { current: ("page" if selected && !removable), label: ("Снять фильтр «#{label}»" if selected && removable) } do %>
+  <% if selected && removable %>
+    <span class="polar-tag__icon polar-icon polar-icon--close-small" aria-hidden="true"></span>
+  <% end %>
+  <span class="polar-tag__label"><%= label %></span>
+<% end %>

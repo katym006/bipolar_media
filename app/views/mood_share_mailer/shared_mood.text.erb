@@ -1,0 +1,11 @@
+<%= @sender_name %> делится с вами записью о самочувствии за <%= @entry.entry_date.strftime("%d.%m.%Y") %>:
+
+Настроение: <%= @entry.mood_level %> из <%= @entry.scale_max %>
+Энергия: <%= @entry.energy_level %> из <%= @entry.scale_max %>
+Тревога: <%= @entry.anxiety_level %> из <%= @entry.scale_max %>
+Сон: <%= number_with_precision(@entry.sleep_hours, precision: 1, strip_insignificant_zeros: true, separator: ",") %> ч
+
+Как можно откликнуться
+<%= @support_tip %>
+
+Это отметки за один день. По ним нельзя судить о состоянии в целом.

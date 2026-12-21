@@ -1,0 +1,45 @@
+<% admin = local_assigns.fetch(:admin, false) %>
+<% if records.any? %>
+  <div class="pm-records">
+    <div class="pm-row pm-small"><span>Название</span><span>Добавлено</span><span><%= admin && @section == :article ? "Автор" : "Статус" %></span></div>
+    <% records.each do |item| %>
+      <div class="pm-row">
+        <%= link_to item.title, item %>
+        <% if admin && item.is_a?(Article) %>
+          <span class="pm-mobile-byline"><%= item.author&.name.presence || "Редакция Polar" %> · <%= item.created_at.strftime("%d.%m.%Y") %></span>
+        <% end %>
+        <span><%= item.created_at.strftime("%d.%m.%Y") %></span>
+        <% if admin %>
+          <% if item.is_a?(Article) %>
+            <span><%= item.author&.name %><br><%= item.author&.email %></span>
+          <% else %>
+            <span><%= { "pending" => "На модерации", "draft" => "Черновик", "published" => "Опубликован" }[item.publication_status] %></span>
+          <% end %>
+        <% else %>
+          <span><%= item.published_at? && item.published_at <= Time.current ? "Опубликовано" : (item.submission_status == "pending" ? "На модерации" : "Черновик") %></span>
+        <% end %>
+        <% if can?(:update, item) || can?(:destroy, item) %>
+          <details class="pm-row-menu" data-controller="navigation" data-action="keydown.esc->navigation#close click@window->navigation#outside focusin@window->navigation#outside">
+            <summary aria-label="Действия: <%= item.title %>">···</summary>
+            <div>
+              <%= link_to "Открыть", item %>
+              <% if admin && current_user.access_role_admin? %>
+                <% if item.is_a?(Article) && (!item.published_at? || item.published_at.future?) %>
+                  <%= button_to "Опубликовать", admin_publish_article_path(item.id), method: :patch %>
+                <% elsif item.is_a?(ScreeningTest) && !item.published? %>
+                  <%= button_to "Опубликовать", admin_publish_test_path(item), method: :patch %>
+                <% end %>
+              <% end %>
+              <% if can?(:update, item) %><%= link_to "Редактировать", edit_polymorphic_path(item) %><% end %>
+              <% if can?(:destroy, item) %>
+                <%= button_to "Удалить", polymorphic_path(item), method: :delete, form: { data: { turbo_confirm: "Удалить «#{item.title}»?" } } %>
+              <% end %>
+            </div>
+          </details>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p>Пока ничего нет.</p>
+<% end %>

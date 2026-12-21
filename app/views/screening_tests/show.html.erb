@@ -1,6 +1,19 @@
 <% content_for :title, "#{@screening_test.title} — Polar" %>
 <section class="pm-container pm-questionnaire">
   <%= render "heading" %>
-  <div class="pm-questionnaire__intro"><%= simple_format @screening_test.description %><p>Отвечайте так, как чувствуете сейчас. Это инструмент самонаблюдения, а не диагноз.</p></div>
-  <% if @questions.any? %><%= link_to "Начать", take_screening_test_path(@screening_test), class: "pm-button pm-questionnaire__start" %><% else %><p class="pm-notice">Вопросы ещё готовятся к публикации. Вы можете вернуться к каталогу и выбрать доступный опросник.</p><%= link_to "К опросникам", screening_tests_path, class: "pm-button pm-questionnaire__start" %><% end %>
+  <div class="pm-questionnaire__intro">
+    <% if @screening_test.asrm? %>
+      <p class="pm-small">1–2 минуты · 5 вопросов</p>
+      <p>Altman Self-Rating Mania Scale — короткая шкала для самооценки маниакальных и гипоманиакальных симптомов прямо сейчас (за последнюю неделю). Создана Edward Altman (1997), валидирована для самостоятельного применения.</p>
+    <% else %>
+      <%= simple_format @screening_test.description %>
+      <p>Отвечайте так, как чувствуете сейчас. Это инструмент самонаблюдения, а не диагноз.</p>
+    <% end %>
+  </div>
+  <% if @screening_test.ready_to_take?(@questions) %>
+    <%= link_to "Начать", take_screening_test_path(@screening_test), class: "pm-button pm-button--secondary pm-questionnaire__start" %>
+  <% else %>
+    <p class="pm-notice">Вопросы ещё готовятся к публикации.</p>
+    <%= link_to "К опросникам", screening_tests_path, class: "pm-button pm-button--secondary pm-questionnaire__start" %>
+  <% end %>
 </section>
