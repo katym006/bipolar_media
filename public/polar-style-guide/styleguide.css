@@ -14,7 +14,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-off
 .guide-footer [data-name=footer-menu]{cursor:default}
 .guide-section-copy{max-width:100%}
 @media (max-width: 1260px){
-  .brand-guide{--guide-gutter:clamp(var(--polar-space-4),5vw,var(--polar-space-12));--guide-section-gap:clamp(72px,12vw,200px);min-height:0;overflow:hidden}
+  .brand-guide{--guide-gutter:clamp(var(--polar-space-4),5vw,var(--polar-space-12));--guide-section-gap:clamp(72px,12vw,200px);min-height:0;overflow:clip}
   .brand-guide .guide-header{padding-inline:var(--guide-gutter);flex-wrap:wrap;column-gap:var(--polar-space-4)}
   .guide-content{max-width:var(--guide-inner);margin-inline:auto;padding-inline:var(--guide-gutter)}
   .brand-guide .guide-hero{position:relative;transform:none;inset:auto;width:min(426px,78vw);height:auto;aspect-ratio:426.281/439.718;margin:var(--polar-space-10) auto 0}
@@ -84,7 +84,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-off
 @media (max-width: 400px){
   .brand-guide :is([data-node-id="906:7597"],[data-node-id="906:7614"]){zoom:.68}
 }
-.brand-guide{position:relative;width:100%;isolation:isolate;overflow:hidden}
+.brand-guide{position:relative;width:100%;isolation:isolate;overflow:clip}
 @media (min-width:1261px){
   .brand-guide .guide-title{left:max(var(--polar-space-6),calc((100% - var(--guide-inner))/2))}
   .brand-guide .guide-header{padding-inline:max(var(--polar-space-6),calc((100% - var(--guide-inner))/2))}
